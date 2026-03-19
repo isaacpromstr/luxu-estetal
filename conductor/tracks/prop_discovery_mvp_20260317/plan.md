@@ -33,7 +33,7 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
     - [ ] Implement "Load more properties" button with loading state.
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Property Cards & Listing Grids' (Protocol in workflow.md) (97b729d)
 
-## Phase 4: Advanced Filtering & Details
+## Phase 4: Advanced Filtering & Details [checkpoint: 0c6fcea]
 - [x] Task: Implement Filter Modal (TDD) (edacfac)
     - [ ] Write tests for filtering logic (price, type, category).
     - [ ] Implement Filter UI using `Dialog`/`Sheet` from shadcn.
