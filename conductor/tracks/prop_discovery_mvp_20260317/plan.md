@@ -22,7 +22,7 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
 - [x] Task: Conductor - User Manual Verification 'Phase 2: UI Shell & Global Components' (Protocol in workflow.md) (c741388)
 
 ## Phase 3: Property Cards & Listing Grids
-- [ ] Task: Implement Property Card components (TDD)
+- [x] Task: Implement Property Card components (TDD) (b53ed9c)
     - [ ] Create `FeaturedPropertyCard` for the "Featured Collections" section (large layout).
     - [ ] Create `PropertyCard` for the "New in Market" grid (standard layout).
     - [ ] Ensure `images[0]` is used for the cover.
