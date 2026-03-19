@@ -15,7 +15,7 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
 ## Phase 2: UI Shell & Global Components
 - [x] Task: Create Navigation Bar (TDD) (93f3676)
     - [ ] Implement logo, navigation links, and action icons.
-- [ ] Task: Create Hero & Search Section (TDD)
+- [x] Task: Create Hero & Search Section (TDD) (833db59)
     - [ ] Implement the centered headline with stylized "sanctuary".
     - [ ] Build the Search Bar with icon and "Search" button.
     - [ ] Implement Category Quick-Filter (Pills) for property types.
