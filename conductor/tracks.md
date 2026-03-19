@@ -4,5 +4,5 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 ---
 
-- [ ] **Track: Implement Property Discovery MVP (Web)**
+- [x] **Track: Implement Property Discovery MVP (Web)**
   *Link: [./tracks/prop_discovery_mvp_20260317/](./tracks/prop_discovery_mvp_20260317/)*
