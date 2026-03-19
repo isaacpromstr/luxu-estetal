@@ -21,7 +21,7 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
     - [ ] Implement Category Quick-Filter (Pills) for property types.
 - [x] Task: Conductor - User Manual Verification 'Phase 2: UI Shell & Global Components' (Protocol in workflow.md) (c741388)
 
-## Phase 3: Property Cards & Listing Grids
+## Phase 3: Property Cards & Listing Grids [checkpoint: 97b729d]
 - [x] Task: Implement Property Card components (TDD) (b53ed9c)
     - [ ] Create `FeaturedPropertyCard` for the "Featured Collections" section (large layout).
     - [ ] Create `PropertyCard` for the "New in Market" grid (standard layout).
@@ -31,7 +31,7 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
     - [ ] Build "New in Market" section with price-first cards, sub-filtering tabs (All/Buy/Rent), and 4-column grid.
 - [x] Task: Implement Pagination (TDD) (431189d)
     - [ ] Implement "Load more properties" button with loading state.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Property Cards & Listing Grids' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Property Cards & Listing Grids' (Protocol in workflow.md) (97b729d)
 
 ## Phase 4: Advanced Filtering & Details
 - [ ] Task: Implement Filter Modal (TDD)
