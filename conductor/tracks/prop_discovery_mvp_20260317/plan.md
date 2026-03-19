@@ -26,7 +26,7 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
     - [ ] Create `FeaturedPropertyCard` for the "Featured Collections" section (large layout).
     - [ ] Create `PropertyCard` for the "New in Market" grid (standard layout).
     - [ ] Ensure `images[0]` is used for the cover.
-- [ ] Task: Implement Listing Sections
+- [x] Task: Implement Listing Sections (58e3bf6)
     - [ ] Build "Featured Collections" section with title, subtitle, and horizontal list.
     - [ ] Build "New in Market" section with price-first cards, sub-filtering tabs (All/Buy/Rent), and 4-column grid.
 - [ ] Task: Implement Pagination (TDD)
