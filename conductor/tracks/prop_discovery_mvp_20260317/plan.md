@@ -29,7 +29,7 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
 - [x] Task: Implement Listing Sections (58e3bf6)
     - [ ] Build "Featured Collections" section with title, subtitle, and horizontal list.
     - [ ] Build "New in Market" section with price-first cards, sub-filtering tabs (All/Buy/Rent), and 4-column grid.
-- [ ] Task: Implement Pagination (TDD)
+- [x] Task: Implement Pagination (TDD) (431189d)
     - [ ] Implement "Load more properties" button with loading state.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Property Cards & Listing Grids' (Protocol in workflow.md)
 
