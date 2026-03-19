@@ -12,14 +12,14 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
     - [ ] Implement a `useProperties` hook to retrieve and filter mock data.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Mock Data' (Protocol in workflow.md) (2eb50d0)
 
-## Phase 2: UI Shell & Global Components
+## Phase 2: UI Shell & Global Components [checkpoint: c741388]
 - [x] Task: Create Navigation Bar (TDD) (93f3676)
     - [ ] Implement logo, navigation links, and action icons.
 - [x] Task: Create Hero & Search Section (TDD) (833db59)
     - [ ] Implement the centered headline with stylized "sanctuary".
     - [ ] Build the Search Bar with icon and "Search" button.
     - [ ] Implement Category Quick-Filter (Pills) for property types.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: UI Shell & Global Components' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: UI Shell & Global Components' (Protocol in workflow.md) (c741388)
 
 ## Phase 3: Property Cards & Listing Grids
 - [ ] Task: Implement Property Card components (TDD)
