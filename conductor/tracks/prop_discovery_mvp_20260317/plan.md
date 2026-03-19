@@ -13,7 +13,7 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Mock Data' (Protocol in workflow.md) (2eb50d0)
 
 ## Phase 2: UI Shell & Global Components
-- [ ] Task: Create Navigation Bar (TDD)
+- [x] Task: Create Navigation Bar (TDD) (93f3676)
     - [ ] Implement logo, navigation links, and action icons.
 - [ ] Task: Create Hero & Search Section (TDD)
     - [ ] Implement the centered headline with stylized "sanctuary".
