@@ -40,4 +40,4 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
 - [x] Task: Implement Property Details Page (TDD) (9a5016d)
     - [ ] Write tests for dynamic routing and data fetching.
     - [ ] Implement the Property Details view showing all images in a gallery format.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Advanced Filtering & Details' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Advanced Filtering & Details' (Protocol in workflow.md) (174ba72)
