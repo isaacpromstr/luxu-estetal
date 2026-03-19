@@ -68,6 +68,13 @@ export function PropertyListing() {
             <PropertyCard key={property.id} property={property} />
           ))}
         </div>
+
+        {/* Pagination */}
+        <div className="flex justify-center pt-8">
+          <Button variant="outline" size="lg" className="rounded-full px-12 h-12 border-muted hover:border-primary hover:text-primary transition-all">
+            Load more properties
+          </Button>
+        </div>
       </section>
     </div>
   )

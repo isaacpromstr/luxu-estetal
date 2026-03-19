@@ -21,4 +21,9 @@ describe('PropertyListing', () => {
     expect(screen.getByRole('tab', { name: /buy/i })).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: /rent/i })).toBeInTheDocument()
   })
+
+  it('renders "Load more properties" button', () => {
+    render(<PropertyListing />)
+    expect(screen.getByRole('button', { name: /load more properties/i })).toBeInTheDocument()
+  })
 })
