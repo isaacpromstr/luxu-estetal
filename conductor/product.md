@@ -11,7 +11,7 @@ To provide a seamless property management and discovery experience across deskto
 - **Property Managers:** Professionals responsible for managing property listings, user directories, and viewing analytics.
 
 ## Core Features
-- **Discovery & Listing:** A powerful property search engine with advanced filters and comprehensive property detail screens.
+- **Discovery & Listing:** A functional Web MVP with a powerful property search engine, advanced filters (price, type, beds), and comprehensive property detail screens with image galleries and inquiry forms.
 - **User Experience:** Personalized user profiles, favorites lists, and an integrated system for scheduling property visits.
 - **Dual-Interface Management:**
     - **Web-First (Next.js):** The primary user-facing platform for searching and interacting with listings.

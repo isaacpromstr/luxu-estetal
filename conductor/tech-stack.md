@@ -16,4 +16,7 @@
 - **Library:** React 19.2.3
 - **Language:** TypeScript 5.x
 - **Styling:** Tailwind CSS 4.x
+- **UI Components:**
+    - `shadcn/ui`: A collection of reusable components built with Tailwind CSS and Radix UI.
+    - `lucide-react`: Modern icon library for React applications.
 - **Architecture:** Server-side rendering (SSR) and Client-side components.
