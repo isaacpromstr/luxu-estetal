@@ -2,7 +2,7 @@
 
 This plan outlines the steps to build the Property Discovery MVP for the web application, following TDD principles and leveraging `shadcn/ui` components.
 
-## Phase 1: Foundation, Styling & Mock Data
+## Phase 1: Foundation, Styling & Mock Data [checkpoint: 2eb50d0]
 - [x] Task: Initialize `shadcn/ui` and install base components (a2418d7)
     - [ ] Run `npx shadcn@latest init` in the `my-app` directory.
     - [ ] Install necessary components: `button`, `input`, `badge`, `card`, `tabs`, `avatar`, `separator`, `dialog`, `label`.
@@ -10,7 +10,7 @@ This plan outlines the steps to build the Property Discovery MVP for the web app
     - [ ] Configure Vitest/Jest for the Next.js app.
     - [ ] Create a `mock-properties.ts` utility that generates/contains **at least 25 properties** following the `Property` interface in `spec.md`. Ensure varied types (House, Villa, etc.) and categories (Buy, Rent).
     - [ ] Implement a `useProperties` hook to retrieve and filter mock data.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Mock Data' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Mock Data' (Protocol in workflow.md) (2eb50d0)
 
 ## Phase 2: UI Shell & Global Components
 - [ ] Task: Create Navigation Bar (TDD)
