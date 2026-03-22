@@ -1,0 +1,43 @@
+# Implementation Plan - Property Details Screen
+
+## Phase 1: Setup & Data Layer
+- [ ] Task: Create feature branch `feat/property-details`
+- [ ] Task: Define TypeScript interfaces for `Property`, `Agent`, `Amenity`, `Location`
+- [ ] Task: Create `mock-data/properties.ts` with comprehensive mock data matching the design (for initial dev/testing)
+- [ ] Task: Create API service functions to fetch property details (swappable between mock/real)
+    - [ ] Sub-task: Write tests for API service (mocking fetch)
+    - [ ] Sub-task: Implement `fetchPropertyById` service
+- [ ] Task: Conductor - User Manual Verification 'Phase 1' (Protocol in workflow.md)
+
+## Phase 2: Page Skeleton & Routing
+- [ ] Task: Create `app/property/[id]/page.tsx`
+    - [ ] Sub-task: Implement `generateMetadata` for dynamic SEO titles
+    - [ ] Sub-task: Implement basic server component data fetching
+    - [ ] Sub-task: Handle 404/Not Found states
+- [ ] Task: Create `app/property/[id]/loading.tsx` and `error.tsx`
+- [ ] Task: Conductor - User Manual Verification 'Phase 2' (Protocol in workflow.md)
+
+## Phase 3: UI Components - Main Layout & Images
+- [ ] Task: Implement `PropertyImageGallery` component
+    - [ ] Sub-task: Write tests for gallery interaction (if any) or rendering
+    - [ ] Sub-task: Build main image display
+    - [ ] Sub-task: Build scrollable thumbnail strip
+- [ ] Task: Implement `PropertyHeader` component (Price, Address, Stats)
+- [ ] Task: Conductor - User Manual Verification 'Phase 3' (Protocol in workflow.md)
+
+## Phase 4: UI Components - Details & Agent
+- [ ] Task: Implement `PropertyDescription` component
+    - [ ] Sub-task: Add "Read more" toggle functionality
+- [ ] Task: Implement `AgentCard` component
+    - [ ] Sub-task: Style agent avatar, badges, and action buttons
+- [ ] Task: Implement `AmenitiesGrid` component
+- [ ] Task: Conductor - User Manual Verification 'Phase 4' (Protocol in workflow.md)
+
+## Phase 5: UI Components - Map & Final Polish
+- [ ] Task: Implement `PropertyMap` component
+    - [ ] Sub-task: Embed Google Maps iframe or use a map library (e.g., `react-google-maps` or simple iframe for MVP)
+- [ ] Task: Assemble all components into `app/property/[id]/page.tsx`
+- [ ] Task: Verify Responsive Design (Mobile/Tablet/Desktop)
+    - [ ] Sub-task: Fix any layout issues on small screens
+- [ ] Task: Accessibility Audit (ARIA labels, keyboard nav)
+- [ ] Task: Conductor - User Manual Verification 'Phase 5' (Protocol in workflow.md)
