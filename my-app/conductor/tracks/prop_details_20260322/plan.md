@@ -10,12 +10,12 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1' (Protocol in workflow.md) 2b27576
 
 ## Phase 2: Page Skeleton & Routing
-- [ ] Task: Create `app/property/[id]/page.tsx`
-    - [ ] Sub-task: Implement `generateMetadata` for dynamic SEO titles
-    - [ ] Sub-task: Implement basic server component data fetching
-    - [ ] Sub-task: Handle 404/Not Found states
-- [ ] Task: Create `app/property/[id]/loading.tsx` and `error.tsx`
-- [ ] Task: Conductor - User Manual Verification 'Phase 2' (Protocol in workflow.md)
+- [x] Task: Create `app/property/[id]/page.tsx` c0199b4
+    - [x] Sub-task: Implement `generateMetadata` for dynamic SEO titles
+    - [x] Sub-task: Implement basic server component data fetching
+    - [x] Handle 404/Not Found states
+- [x] Task: Create `app/property/[id]/loading.tsx` and `error.tsx` 1c3890f
+- [~] Task: Conductor - User Manual Verification 'Phase 2' (Protocol in workflow.md)
 
 ## Phase 3: UI Components - Main Layout & Images
 - [ ] Task: Implement `PropertyImageGallery` component
