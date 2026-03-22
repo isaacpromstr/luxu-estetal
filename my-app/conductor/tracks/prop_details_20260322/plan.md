@@ -1,13 +1,13 @@
 # Implementation Plan - Property Details Screen
 
-## Phase 1: Setup & Data Layer
+## Phase 1: Setup & Data Layer [checkpoint: 2b27576]
 - [x] Task: Create feature branch `feat/property-details`
 - [x] Task: Define TypeScript interfaces for `Property`, `Agent`, `Amenity`, `Location` 87c567d
 - [x] Task: Create `mock-data/properties.ts` with comprehensive mock data matching the design (for initial dev/testing) cc9c00e
 - [x] Task: Create API service functions to fetch property details (swappable between mock/real) ffc8e23
     - [x] Sub-task: Write tests for API service (mocking fetch)
     - [x] Sub-task: Implement `fetchPropertyById` service
-- [ ] Task: Conductor - User Manual Verification 'Phase 1' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1' (Protocol in workflow.md) 2b27576
 
 ## Phase 2: Page Skeleton & Routing
 - [ ] Task: Create `app/property/[id]/page.tsx`
