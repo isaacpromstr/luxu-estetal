@@ -10,7 +10,7 @@ export interface Location {
   address: string;
   city: string;
   state: string;
-  zipCode: string;
+  zipCode?: string;
   coordinates?: {
     lat: number;
     lng: number;
@@ -28,8 +28,14 @@ export interface Property {
   title: string;
   description: string;
   price: number;
-  location: Location;
-  stats: {
+  priceDisplay: string;
+  location: Location | string;
+  propertyType: 'House' | 'Apartment' | 'Villa' | 'Penthouse'; // Rename to avoid conflict
+  type: 'sale' | 'rent'; // sale/rent
+  beds: number;
+  baths: number;
+  area: number;
+  stats?: {
     sqm: number;
     bedrooms: number;
     bathrooms: number;
@@ -38,8 +44,10 @@ export interface Property {
   images: string[];
   agent: Agent;
   amenities: Amenity[];
-  type: 'sale' | 'rent';
+  category: 'Buy' | 'Rent';
+  badges: string[];
   isPremium?: boolean;
   isNew?: boolean;
+  isFavorite?: boolean;
   createdAt: string;
 }

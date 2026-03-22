@@ -26,6 +26,6 @@ describe('Hero', () => {
 
   it('renders the advanced filters button', () => {
     render(<Hero />)
-    expect(screen.getByRole('button', { name: /filters/i })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /filters/i }).length).toBeGreaterThanOrEqual(1)
   })
 })

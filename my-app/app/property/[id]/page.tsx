@@ -29,6 +29,8 @@ export default async function PropertyDetailsPage({ params }: PropertyPageProps)
     )
   }
 
+  const locationString = typeof property.location === 'string' ? property.location : `${property.location.city}, ${property.location.state}`
+
   return (
     <div className="container max-w-7xl mx-auto px-4 py-8">
       {/* Back button */}
@@ -94,7 +96,7 @@ export default async function PropertyDetailsPage({ params }: PropertyPageProps)
                 <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">{property.title}</h1>
                 <div className="flex items-center text-muted-foreground gap-1">
                   <MapPin className="size-4" />
-                  <span>{property.location}</span>
+                  <span>{typeof property.location === 'string' ? property.location : `${property.location.address}, ${property.location.city}, ${property.location.state}`}</span>
                 </div>
               </div>
               <div className="text-right">
@@ -127,7 +129,7 @@ export default async function PropertyDetailsPage({ params }: PropertyPageProps)
             </div>
             <div className="flex flex-col items-center justify-center gap-1">
               <MapPin className="size-5 text-primary" />
-              <span className="font-bold">{property.type}</span>
+              <span className="font-bold">{property.propertyType}</span>
               <span className="text-xs text-muted-foreground uppercase tracking-wider">Type</span>
             </div>
           </div>
@@ -136,7 +138,7 @@ export default async function PropertyDetailsPage({ params }: PropertyPageProps)
           <div className="space-y-4">
             <h2 className="text-2xl font-bold">About this property</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Experience unparalleled luxury in this stunning {property.type.toLowerCase()} located in the heart of {property.location}. 
+              Experience unparalleled luxury in this stunning {property.propertyType.toLowerCase()} located in the heart of {locationString}. 
               This meticulously designed residence offers {property.beds} bedrooms and {property.baths} bathrooms, 
               providing a perfect balance of comfort and sophistication across its {property.area} square feet.
             </p>

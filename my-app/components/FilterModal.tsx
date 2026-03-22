@@ -30,7 +30,7 @@ interface FilterModalProps {
   /**
    * Callback function called when filters are applied.
    */
-  onApply: (filters: FilterValues) => void;
+  onApply?: (filters: FilterValues) => void;
 }
 
 /**
@@ -54,7 +54,7 @@ export function FilterModal({ onApply }: FilterModalProps) {
   }
 
   const handleApply = () => {
-    onApply({
+    onApply?.({
       priceRange,
       propertyTypes,
       beds,
@@ -76,12 +76,12 @@ export function FilterModal({ onApply }: FilterModalProps) {
             variant="ghost"
             size="sm"
             className="rounded-full gap-2 text-muted-foreground hover:text-foreground"
-          />
+          >
+            <SlidersHorizontal className="size-4" />
+            <span>Filters</span>
+          </Button>
         }
-      >
-        <SlidersHorizontal className="size-4" />
-        <span>Filters</span>
-      </DialogTrigger>
+      />
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>Filter Properties</DialogTitle>
@@ -104,7 +104,7 @@ export function FilterModal({ onApply }: FilterModalProps) {
               value={priceRange}
               max={10000000}
               step={50000}
-              onValueChange={setPriceRange}
+              onValueChange={(val) => setPriceRange(Array.isArray(val) ? [...val] : [val])}
               className="py-4"
             />
           </div>
