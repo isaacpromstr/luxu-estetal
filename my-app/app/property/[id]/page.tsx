@@ -1,15 +1,36 @@
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { ArrowLeft, Bed, Bath, Maximize, MapPin, Share2, Heart } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import { mockProperties } from '@/data/mock-properties'
+import { fetchPropertyById } from '@/lib/api'
 
 interface PropertyPageProps {
   params: Promise<{ id: string }>
+}
+
+/**
+ * Generates dynamic metadata for the property details page.
+ */
+export async function generateMetadata({ params }: PropertyPageProps) {
+  const { id } = await params
+  const property = await fetchPropertyById(id)
+
+  if (!property) {
+    return {
+      title: 'Property Not Found | LuxeEstate',
+      description: 'The property you are looking for does not exist or has been removed.',
+    }
+  }
+
+  return {
+    title: `${property.title} | LuxeEstate`,
+    description: property.description,
+  }
 }
 
 /**
@@ -17,16 +38,10 @@ interface PropertyPageProps {
  */
 export default async function PropertyDetailsPage({ params }: PropertyPageProps) {
   const { id } = await params
-  const property = mockProperties.find(p => p.id === id)
+  const property = await fetchPropertyById(id)
 
   if (!property) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <h1 className="text-2xl font-bold">Property not found</h1>
-        <p className="text-muted-foreground">The property you are looking for does not exist or has been removed.</p>
-        <Button render={<Link href="/" />} nativeButton={false}>Back to Listings</Button>
-      </div>
-    )
+    notFound()
   }
 
   const locationString = typeof property.location === 'string' ? property.location : `${property.location.city}, ${property.location.state}`
@@ -134,19 +149,14 @@ export default async function PropertyDetailsPage({ params }: PropertyPageProps)
             </div>
           </div>
 
-          {/* Description Placeholder */}
+          {/* Description */}
           <div className="space-y-4">
             <h2 className="text-2xl font-bold">About this property</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              Experience unparalleled luxury in this stunning {property.propertyType.toLowerCase()} located in the heart of {locationString}. 
-              This meticulously designed residence offers {property.beds} bedrooms and {property.baths} bathrooms, 
-              providing a perfect balance of comfort and sophistication across its {property.area} square feet.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              From the expansive living areas filled with natural light to the high-end finishes throughout, 
-              every detail has been carefully curated to provide an exceptional living experience. 
-              The property features modern amenities, beautiful views, and is situated in one of the most desirable neighborhoods.
-            </p>
+            <div className="text-muted-foreground leading-relaxed space-y-4">
+              {property.description.split('\n').map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
           </div>
         </div>
 

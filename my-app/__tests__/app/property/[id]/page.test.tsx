@@ -3,6 +3,13 @@ import PropertyDetailsPage from '@/app/property/[id]/page'
 import { describe, it, expect, vi } from 'vitest'
 import { mockProperties } from '@/data/mock-properties'
 
+// Mocking next/navigation
+vi.mock('next/navigation', () => ({
+  notFound: vi.fn(() => {
+    throw new Error('NEXT_NOT_FOUND')
+  }),
+}))
+
 // Mocking useProperties hook if needed
 vi.mock('@/hooks/useProperties', () => ({
   useProperties: () => ({
@@ -14,7 +21,7 @@ describe('PropertyDetailsPage', () => {
   it('renders property details correctly', async () => {
     // Correct params type for Next.js 15+
     const params = Promise.resolve({ id: '1' })
-    
+
     // @ts-ignore - Next.js page components as server components
     const page = await PropertyDetailsPage({ params })
     render(page)
@@ -31,26 +38,26 @@ describe('PropertyDetailsPage', () => {
     expect(screen.getAllByText(/sqft area/i).length).toBeGreaterThanOrEqual(1)
   })
 
-  it('renders "Property not found" for non-existent ID', async () => {
+  it('renders "Property not found" (calls notFound)', async () => {
     const params = Promise.resolve({ id: '999' })
-    
-    // @ts-ignore
-    const page = await PropertyDetailsPage({ params })
-    render(page)
+    const { notFound } = await import('next/navigation')
 
-    expect(screen.getByText(/property not found/i)).toBeDefined()
+    // @ts-ignore
+    await expect(PropertyDetailsPage({ params })).rejects.toThrow('NEXT_NOT_FOUND')
+    expect(notFound).toHaveBeenCalled()
   })
 
   it('renders a gallery with all property images', async () => {
     const params = Promise.resolve({ id: '1' })
-    
+
     // @ts-ignore
     const page = await PropertyDetailsPage({ params })
     render(page)
 
     // Check if images are rendered (by alt text or count)
     const images = screen.getAllByRole('img')
-    // Property 1 has 1 image now in my update (I should probably add more)
-    expect(images.length).toBeGreaterThanOrEqual(1)
+    // Property 1 now has 5 images in my update
+    expect(images.length).toBeGreaterThanOrEqual(5)
   })
 })
+
