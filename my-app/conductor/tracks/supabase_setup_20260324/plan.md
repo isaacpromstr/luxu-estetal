@@ -1,0 +1,26 @@
+# Implementation Plan: Supabase Integration & Property Schema
+
+## Phase 1: Environment & Setup
+- [ ] Task: Link Supabase MCP using `.env.local`
+- [ ] Task: Install `@supabase/supabase-js` dependency
+- [ ] Task: Create Supabase client utility in `lib/supabase.ts`
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Environment & Setup' (Protocol in workflow.md)
+
+## Phase 2: Database Schema & Storage
+- [ ] Task: Create SQL migration for `properties` table schema
+- [ ] Task: Create `property-images` bucket in Supabase Storage
+- [ ] Task: Set up RLS (Row Level Security) for public read access on `properties` and `storage.objects`
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Database Schema & Storage' (Protocol in workflow.md)
+
+## Phase 3: Data Seeding
+- [ ] Task: Create seeding migration with 8+ featured properties
+    - [ ] Extract data from `prd/resources/`
+    - [ ] Ensure 5+ image paths per property
+    - [ ] Include geolocation (Lat/Long) and amenities (JSONB)
+- [ ] Task: Apply seeding migration to Supabase
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Data Seeding' (Protocol in workflow.md)
+
+## Phase 4: Infrastructure Verification
+- [ ] Task: Create `verify-data.ts` script to test data retrieval
+- [ ] Task: Implement a basic API route `app/api/properties/[slug]/route.ts` for testing
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Infrastructure Verification' (Protocol in workflow.md)

@@ -11,3 +11,8 @@ This file tracks all major tracks for the project. Each track has its own detail
 
 - [~] **Track: Implement Property Details Screen**
   *Link: [./tracks/prop_details_20260322/](./tracks/prop_details_20260322/)*
+
+---
+
+- [ ] **Track: Supabase Integration & Property Schema**
+  *Link: [./tracks/supabase_setup_20260324/](./tracks/supabase_setup_20260324/)*
