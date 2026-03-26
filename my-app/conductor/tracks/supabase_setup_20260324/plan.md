@@ -7,7 +7,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Environment & Setup' (Protocol in workflow.md) 323381f
 
 ## Phase 2: Database Schema & Storage
-- [ ] Task: Create SQL migration for `properties` table schema
+- [x] Task: Create SQL migration for `properties` table schema 981349c
 - [ ] Task: Create `property-images` bucket in Supabase Storage
 - [ ] Task: Set up RLS (Row Level Security) for public read access on `properties` and `storage.objects`
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Database Schema & Storage' (Protocol in workflow.md)
