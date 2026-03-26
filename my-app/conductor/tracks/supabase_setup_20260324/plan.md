@@ -14,10 +14,10 @@
 
 ## Phase 3: Data Seeding
 - [x] Task: Create seeding migration with 8+ featured properties be8f120
-    - [ ] Extract data from `prd/resources/`
-    - [ ] Ensure 5+ image paths per property
-    - [ ] Include geolocation (Lat/Long) and amenities (JSONB)
-- [~] Task: Apply seeding migration to Supabase
+    - [x] Extract data from `prd/resources/`
+    - [x] Ensure 5+ image paths per property
+    - [x] Include geolocation (Lat/Long) and amenities (JSONB)
+- [x] Task: Apply seeding migration to Supabase a120dfc
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Data Seeding' (Protocol in workflow.md)
 
 ## Phase 4: Infrastructure Verification
