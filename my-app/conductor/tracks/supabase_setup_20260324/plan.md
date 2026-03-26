@@ -3,7 +3,7 @@
 ## Phase 1: Environment & Setup
 - [x] Task: Link Supabase MCP using `.env.local` c0e67cf
 - [x] Task: Install `@supabase/supabase-js` dependency 8697d17
-- [ ] Task: Create Supabase client utility in `lib/supabase.ts`
+- [x] Task: Create Supabase client utility in `lib/supabase.ts` 1541b7d
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Environment & Setup' (Protocol in workflow.md)
 
 ## Phase 2: Database Schema & Storage
