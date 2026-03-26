@@ -48,7 +48,7 @@ This track focuses on establishing the core data infrastructure for the LuxeEsta
 - Use `supabase-js` client for data fetching in Next.js.
 
 ### 4. Data Seeding
-- Create a migration file that populates the `properties` table with at least 8 featured listings.
+- Create a migration file that populates the `properties` table with at least 25 featured listings.
 - Mock listings must use real-world-like data based on `prd/resources/`.
 
 ## Non-Functional Requirements

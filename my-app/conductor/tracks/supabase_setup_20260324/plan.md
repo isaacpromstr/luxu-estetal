@@ -17,7 +17,7 @@
     - [ ] Extract data from `prd/resources/`
     - [ ] Ensure 5+ image paths per property
     - [ ] Include geolocation (Lat/Long) and amenities (JSONB)
-- [ ] Task: Apply seeding migration to Supabase
+- [~] Task: Apply seeding migration to Supabase
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Data Seeding' (Protocol in workflow.md)
 
 ## Phase 4: Infrastructure Verification

@@ -1,0 +1,22 @@
+# Technology Stack: Real Estate Platform
+
+## Desktop Application (WinUI 3)
+- **Framework:** WinUI 3 (Windows App SDK 1.x)
+- **Runtime:** .NET 10.0
+- **Language:** C#
+- **UI:** XAML (Extensible Application Markup Language)
+- **State Management:** MVVM (Model-View-ViewModel) pattern recommended.
+- **Key Dependencies:**
+    - `Microsoft.WindowsAppSDK`: Core WinUI 3 functionality.
+    - `Microsoft.Web.WebView2`: For rendering web content within the desktop app.
+    - `DotNetEnv`: To manage environment variables via `.env` file.
+
+## Web Application (Next.js)
+- **Framework:** Next.js 16.1.7 (App Router)
+- **Library:** React 19.2.3
+- **Language:** TypeScript 5.x
+- **Styling:** Tailwind CSS 4.x
+- **UI Components:**
+    - `shadcn/ui`: A collection of reusable components built with Tailwind CSS and Radix UI.
+    - `lucide-react`: Modern icon library for React applications.
+- **Architecture:** Server-side rendering (SSR) and Client-side components.

@@ -1,0 +1,22 @@
+# Product Guide: Real Estate Platform
+
+## Initial Concept
+A dual-architecture real estate platform comprising a **WinUI 3** desktop application for administrative and property management tasks, and a **Next.js 16** web application for property discovery and user engagement.
+
+## Vision
+To provide a seamless property management and discovery experience across desktop and web, catering to both home seekers and property managers.
+
+## Target Audience
+- **Home Seekers:** Individuals looking for properties to buy or rent, focused on property search, favorites, and scheduling visits.
+- **Property Managers:** Professionals responsible for managing property listings, user directories, and viewing analytics.
+
+## Core Features
+- **Discovery & Listing:** A functional Web MVP with a powerful property search engine, advanced filters (price, type, beds), and comprehensive property detail screens with image galleries and inquiry forms.
+- **User Experience:** Personalized user profiles, favorites lists, and an integrated system for scheduling property visits.
+- **Dual-Interface Management:**
+    - **Web-First (Next.js):** The primary user-facing platform for searching and interacting with listings.
+    - **Desktop (WinUI 3):** An administrative tool for property managers to handle backend data and system configurations.
+
+## Architecture & Deployment
+- **Web App:** Next.js 16 with React 19, TypeScript, and Tailwind CSS 4.
+- **Desktop App:** WinUI 3 with .NET 10.0 and C#, utilizing WebView2 for potential web-content integration.
