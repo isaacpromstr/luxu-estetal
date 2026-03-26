@@ -1,10 +1,10 @@
 # Implementation Plan: Supabase Integration & Property Schema
 
-## Phase 1: Environment & Setup
+## Phase 1: Environment & Setup [checkpoint: 323381f]
 - [x] Task: Link Supabase MCP using `.env.local` c0e67cf
 - [x] Task: Install `@supabase/supabase-js` dependency 8697d17
 - [x] Task: Create Supabase client utility in `lib/supabase.ts` 1541b7d
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Environment & Setup' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Environment & Setup' (Protocol in workflow.md) 323381f
 
 ## Phase 2: Database Schema & Storage
 - [ ] Task: Create SQL migration for `properties` table schema
