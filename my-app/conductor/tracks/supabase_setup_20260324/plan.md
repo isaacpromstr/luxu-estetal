@@ -13,7 +13,7 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Database Schema & Storage' (Protocol in workflow.md) 1cbd793
 
 ## Phase 3: Data Seeding
-- [ ] Task: Create seeding migration with 8+ featured properties
+- [x] Task: Create seeding migration with 8+ featured properties be8f120
     - [ ] Extract data from `prd/resources/`
     - [ ] Ensure 5+ image paths per property
     - [ ] Include geolocation (Lat/Long) and amenities (JSONB)
