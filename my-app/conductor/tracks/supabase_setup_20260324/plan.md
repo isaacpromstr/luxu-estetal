@@ -12,13 +12,13 @@
 - [x] Task: Set up RLS (Row Level Security) for public read access on `properties` and `storage.objects` 5e89aae
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Database Schema & Storage' (Protocol in workflow.md) 1cbd793
 
-## Phase 3: Data Seeding
+## Phase 3: Data Seeding [checkpoint: 4e2113c]
 - [x] Task: Create seeding migration with 8+ featured properties be8f120
     - [x] Extract data from `prd/resources/`
     - [x] Ensure 5+ image paths per property
     - [x] Include geolocation (Lat/Long) and amenities (JSONB)
 - [x] Task: Apply seeding migration to Supabase a120dfc
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Data Seeding' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Data Seeding' (Protocol in workflow.md) be8f120
 
 ## Phase 4: Infrastructure Verification
 - [ ] Task: Create `verify-data.ts` script to test data retrieval
