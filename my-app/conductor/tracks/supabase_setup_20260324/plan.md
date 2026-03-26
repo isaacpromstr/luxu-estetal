@@ -6,11 +6,11 @@
 - [x] Task: Create Supabase client utility in `lib/supabase.ts` 1541b7d
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Environment & Setup' (Protocol in workflow.md) 323381f
 
-## Phase 2: Database Schema & Storage
+## Phase 2: Database Schema & Storage [checkpoint: 1cbd793]
 - [x] Task: Create SQL migration for `properties` table schema 981349c
 - [x] Task: Create `property-images` bucket in Supabase Storage 79284d3
 - [x] Task: Set up RLS (Row Level Security) for public read access on `properties` and `storage.objects` 5e89aae
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Database Schema & Storage' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Database Schema & Storage' (Protocol in workflow.md) 1cbd793
 
 ## Phase 3: Data Seeding
 - [ ] Task: Create seeding migration with 8+ featured properties
