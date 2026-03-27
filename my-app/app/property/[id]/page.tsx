@@ -11,6 +11,7 @@ import { fetchPropertyById } from '@/lib/api'
 import { PropertyDescription } from '@/components/PropertyDescription'
 import { AgentCard } from '@/components/AgentCard'
 import { AmenitiesGrid } from '@/components/AmenitiesGrid'
+import { PropertyMap } from '@/components/PropertyMap'
 
 interface PropertyPageProps {
   params: Promise<{ id: string }>
@@ -157,6 +158,9 @@ export default async function PropertyDetailsPage({ params }: PropertyPageProps)
 
           {/* Amenities */}
           <AmenitiesGrid amenities={property.amenities} />
+
+          {/* Map */}
+          <PropertyMap location={property.location} />
         </div>
 
         {/* Right Column: Contact Card */}
