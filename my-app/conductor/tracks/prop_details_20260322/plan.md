@@ -34,10 +34,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 4' (Protocol in workflow.md) 6d56501
 
 ## Phase 5: UI Components - Map & Final Polish
-- [ ] Task: Implement `PropertyMap` component
-    - [ ] Sub-task: Embed Google Maps iframe or use a map library (e.g., `react-google-maps` or simple iframe for MVP)
-- [ ] Task: Assemble all components into `app/property/[id]/page.tsx`
-- [ ] Task: Verify Responsive Design (Mobile/Tablet/Desktop)
-    - [ ] Sub-task: Fix any layout issues on small screens
-- [ ] Task: Accessibility Audit (ARIA labels, keyboard nav)
+- [x] Task: Implement `PropertyMap` component b6f2e84
+    - [x] Sub-task: Embed Google Maps iframe or use a map library (e.g., `react-google-maps` or simple iframe for MVP)
+- [x] Task: Assemble all components into `app/property/[id]/page.tsx` d0198e4
+- [x] Task: Verify Responsive Design (Mobile/Tablet/Desktop) d0198e4
+    - [x] Sub-task: Fix any layout issues on small screens
+- [x] Task: Accessibility Audit (ARIA labels, keyboard nav) d0198e4
 - [ ] Task: Conductor - User Manual Verification 'Phase 5' (Protocol in workflow.md)
