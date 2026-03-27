@@ -26,11 +26,11 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3' (Protocol in workflow.md) 528e47f
 
 ## Phase 4: UI Components - Details & Agent
-- [ ] Task: Implement `PropertyDescription` component
-    - [ ] Sub-task: Add "Read more" toggle functionality
-- [ ] Task: Implement `AgentCard` component
-    - [ ] Sub-task: Style agent avatar, badges, and action buttons
-- [ ] Task: Implement `AmenitiesGrid` component
+- [x] Task: Implement `PropertyDescription` component a558698
+    - [x] Sub-task: Add "Read more" toggle functionality
+- [x] Task: Implement `AgentCard` component b942406
+    - [x] Sub-task: Style agent avatar, badges, and action buttons
+- [x] Task: Implement `AmenitiesGrid` component fad4353
 - [ ] Task: Conductor - User Manual Verification 'Phase 4' (Protocol in workflow.md)
 
 ## Phase 5: UI Components - Map & Final Polish
