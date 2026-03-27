@@ -8,6 +8,9 @@ import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { fetchPropertyById } from '@/lib/api'
+import { PropertyDescription } from '@/components/PropertyDescription'
+import { AgentCard } from '@/components/AgentCard'
+import { AmenitiesGrid } from '@/components/AmenitiesGrid'
 
 interface PropertyPageProps {
   params: Promise<{ id: string }>
@@ -150,18 +153,16 @@ export default async function PropertyDetailsPage({ params }: PropertyPageProps)
           </div>
 
           {/* Description */}
-          <div className="space-y-4">
-            <h2 className="text-2xl font-bold">About this property</h2>
-            <div className="text-muted-foreground leading-relaxed space-y-4">
-              {property.description.split('\n').map((paragraph, i) => (
-                <p key={i}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
+          <PropertyDescription description={property.description} />
+
+          {/* Amenities */}
+          <AmenitiesGrid amenities={property.amenities} />
         </div>
 
         {/* Right Column: Contact Card */}
         <div className="space-y-6">
+          <AgentCard agent={property.agent} />
+
           <Card className="p-6 sticky top-8 shadow-xl border-foreground/5 bg-card/50 backdrop-blur-sm">
             <h3 className="text-xl font-bold mb-6">Interested in this property?</h3>
             
