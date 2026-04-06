@@ -20,3 +20,4 @@ To provide a seamless property management and discovery experience across deskto
 ## Architecture & Deployment
 - **Web App:** Next.js 16 with React 19, TypeScript, and Tailwind CSS 4.
 - **Desktop App:** WinUI 3 with .NET 10.0 and C#, utilizing WebView2 for potential web-content integration.
+- **Backend:** Supabase (PostgreSQL, Storage) for centralized data management across platforms.

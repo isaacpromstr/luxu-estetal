@@ -19,4 +19,7 @@
 - **UI Components:**
     - `shadcn/ui`: A collection of reusable components built with Tailwind CSS and Radix UI.
     - `lucide-react`: Modern icon library for React applications.
+- **Data & Infrastructure:**
+    - **Supabase:** Backend-as-a-Service providing PostgreSQL database, authentication, and storage.
+    - **Supabase JS Client:** For data fetching and real-time updates.
 - **Architecture:** Server-side rendering (SSR) and Client-side components.
