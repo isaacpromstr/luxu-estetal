@@ -21,6 +21,6 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Data Seeding' (Protocol in workflow.md) be8f120
 
 ## Phase 4: Infrastructure Verification
-- [ ] Task: Create `verify-data.ts` script to test data retrieval
-- [ ] Task: Implement a basic API route `app/api/properties/[slug]/route.ts` for testing
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Infrastructure Verification' (Protocol in workflow.md)
+- [x] Task: Create `verify-data.ts` script to test data retrieval 48ccb98
+- [x] Task: Implement a basic API route `app/api/properties/[slug]/route.ts` for testing 36823d4
+- [~] Task: Conductor - User Manual Verification 'Phase 4: Infrastructure Verification' (Protocol in workflow.md)

@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Heart, Bed, Bath, Maximize } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -14,7 +15,8 @@ interface PropertyCardProps {
 
 export function PropertyCard({ property }: PropertyCardProps) {
   return (
-    <Card className="overflow-hidden border-none shadow-none hover:shadow-md transition-shadow group h-full bg-transparent">
+    <Link href={`/property/${property.id}`} className="block h-full transition-transform duration-300 hover:-translate-y-1">
+      <Card className="overflow-hidden border-none shadow-none hover:shadow-md transition-shadow group h-full bg-transparent">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
         {/* Badges - Top Left */}
         <div className="absolute top-3 left-3 flex flex-col gap-2 z-10">
@@ -78,11 +80,13 @@ export function PropertyCard({ property }: PropertyCardProps) {
         </div>
       </CardContent>
     </Card>
+    </Link>
   )
 }
 
 export function FeaturedPropertyCard({ property }: PropertyCardProps) {
   return (
+    <Link href={`/property/${property.id}`} className="block h-full transition-transform duration-300 hover:-translate-y-1">
     <Card className="overflow-hidden border-none shadow-none hover:shadow-md transition-shadow group flex flex-col h-full bg-white rounded-3xl">
       <div className="relative w-full aspect-[16/9] md:aspect-[1.8/1] overflow-hidden rounded-3xl">
         {/* Badges */}
@@ -138,5 +142,6 @@ export function FeaturedPropertyCard({ property }: PropertyCardProps) {
         </div>
       </CardContent>
     </Card>
+    </Link>
   )
 }
