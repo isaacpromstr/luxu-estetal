@@ -1,0 +1,34 @@
+# Implementation Plan: Property Management Dashboard
+
+## Phase 1: Foundation & Data Fetching
+- [ ] Task: Create new page component at `app/dashboard/properties/page.tsx`
+    - [ ] Write failing test for page rendering and access control.
+    - [ ] Implement basic page structure with "My Properties" heading.
+- [ ] Task: Implement `getPropertiesByOwner` in `lib/api.ts`
+    - [ ] Write failing test for retrieving properties by owner ID.
+    - [ ] Implement Supabase query to filter properties by `owner_id`.
+- [ ] Task: Update `Navbar` to include "My Properties" link
+    - [ ] Write failing test for Navbar link existence.
+    - [ ] Add the link to the navigation menu.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Data Fetching' (Protocol in workflow.md)
+
+## Phase 2: UI Implementation (Management Cards)
+- [ ] Task: Create `ManagementPropertyCard` component
+    - [ ] Write failing test for card rendering with "Edit" action.
+    - [ ] Implement the card UI based on `PropertyCard` but adding management actions.
+- [ ] Task: Integrate `ManagementPropertyCard` into the Dashboard page
+    - [ ] Write failing test for list rendering with mock data.
+    - [ ] Implement the list mapping and pass property data to cards.
+- [ ] Task: Handle Empty State
+    - [ ] Write failing test for empty list display.
+    - [ ] Implement "No properties found" message with a CTA to add a property.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: UI Implementation (Management Cards)' (Protocol in workflow.md)
+
+## Phase 3: Routing & Refinement
+- [ ] Task: Setup navigation to Edit form
+    - [ ] Write failing test for "Edit" button navigation.
+    - [ ] Ensure the "Edit" button links to `/property/[id]/edit` (or similar).
+- [ ] Task: Final UI Polish & Responsive Check
+    - [ ] Write failing tests for mobile-specific layout constraints.
+    - [ ] Refine Tailwind classes for optimal display on all screen sizes.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Routing & Refinement' (Protocol in workflow.md)
