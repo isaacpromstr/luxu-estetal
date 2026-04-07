@@ -1,9 +1,9 @@
 # Implementation Plan: Property Management Dashboard
 
 ## Phase 1: Foundation & Data Fetching
-- [ ] Task: Create new page component at `app/dashboard/properties/page.tsx`
-    - [ ] Write failing test for page rendering and access control.
-    - [ ] Implement basic page structure with "My Properties" heading.
+- [x] Task: Create new page component at `app/dashboard/properties/page.tsx` (81e1dde)
+    - [x] Write failing test for page rendering and access control.
+    - [x] Implement basic page structure with "My Properties" heading.
 - [ ] Task: Implement `getPropertiesByOwner` in `lib/api.ts`
     - [ ] Write failing test for retrieving properties by owner ID.
     - [ ] Implement Supabase query to filter properties by `owner_id`.
