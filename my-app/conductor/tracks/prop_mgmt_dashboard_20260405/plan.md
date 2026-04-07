@@ -13,9 +13,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Data Fetching' (Protocol in workflow.md) (aa63d46)
 
 ## Phase 2: UI Implementation (Management Cards)
-- [ ] Task: Create `ManagementPropertyCard` component
-    - [ ] Write failing test for card rendering with "Edit" action.
-    - [ ] Implement the card UI based on `PropertyCard` but adding management actions.
+- [x] Task: Create `ManagementPropertyCard` component (da02300)
+    - [x] Write failing test for card rendering with "Edit" action.
+    - [x] Implement the card UI based on `PropertyCard` but adding management actions.
 - [ ] Task: Integrate `ManagementPropertyCard` into the Dashboard page
     - [ ] Write failing test for list rendering with mock data.
     - [ ] Implement the list mapping and pass property data to cards.
