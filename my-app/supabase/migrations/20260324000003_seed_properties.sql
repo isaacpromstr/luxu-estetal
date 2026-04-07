@@ -27,11 +27,11 @@ VALUES
     3800000, 'Penthouse', 'FOR SALE', '789 Skyview Terrace', 'Vancouver', 'BC',
     49.2827, -123.1207, 3, 3, 195, 
     ARRAY[
-        'https://images.unsplash.com/photo-1512918766775-256e1141932f?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1600566753190-17f0bb2a6c3e?auto=format&fit=crop&w=1200&q=80'
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
     ],
     '["Concierge", "Sky Lounge", "Infinity Pool"]'::JSONB,
     true
@@ -77,7 +77,7 @@ VALUES
     ARRAY[
         'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1472224311443-94627a14a48a?auto=format&fit=crop&w=1200&q=80',
-        '//images.unsplash.com/photo-1449156001437-1234b6fa6454?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1600585154340-be6199bc12a1?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1500382017468-9049fee5c9ce?auto=format&fit=crop&w=1200&q=80'
     ],
@@ -123,7 +123,7 @@ VALUES
     6800000, 'House', 'FOR SALE', '3200 Lakeview Dr', 'Seattle', 'WA',
     47.6062, -122.3321, 5, 5, 550, 
     ARRAY[
-        'https://images.unsplash.com/photo-1449156001437-1234b6fa6454?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1600585154340-be6199bc12a1?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1500382017468-9049fee5c9ce?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1416331108676-a22ccb276e35?auto=format&fit=crop&w=1200&q=80',

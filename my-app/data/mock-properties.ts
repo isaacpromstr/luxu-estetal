@@ -90,7 +90,7 @@ export const mockProperties: Property[] = [
       garage: 3,
     },
     images: [
-      'https://images.unsplash.com/photo-1512918766775-256e1141932f?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80',
     ],
