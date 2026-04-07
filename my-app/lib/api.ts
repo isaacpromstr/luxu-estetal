@@ -17,6 +17,19 @@ export async function fetchPropertyById(id: string): Promise<Property | undefine
 }
 
 /**
+ * Fetches properties belonging to a specific owner.
+ * Currently uses mock data.
+ */
+export async function fetchPropertiesByOwner(ownerId: string): Promise<Property[]> {
+  // Simulate network delay
+  await new Promise(resolve => setTimeout(resolve, 100))
+  
+  const properties = mockProperties.filter(p => p.ownerId === ownerId)
+  
+  return JSON.parse(JSON.stringify(properties))
+}
+
+/**
  * Fetches all properties.
  * Currently uses mock data.
  */

@@ -50,4 +50,5 @@ export interface Property {
   isNew?: boolean;
   isFavorite?: boolean;
   createdAt: string;
+  ownerId?: string;
 }
