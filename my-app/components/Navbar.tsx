@@ -31,6 +31,9 @@ export function Navbar() {
         <Link href="/saved" className="text-[15px] font-medium text-muted-foreground hover:text-foreground transition-colors pb-1 border-b-2 border-transparent">
           Saved Homes
         </Link>
+        <Link href="/dashboard/properties" className="text-[15px] font-medium text-muted-foreground hover:text-foreground transition-colors pb-1 border-b-2 border-transparent">
+          My Properties
+        </Link>
       </div>
 
       {/* Actions */}

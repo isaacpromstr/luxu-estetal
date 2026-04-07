@@ -14,6 +14,7 @@ describe('Navbar', () => {
     expect(screen.getByText(/Rent/i)).toBeInTheDocument()
     expect(screen.getByText(/Sell/i)).toBeInTheDocument()
     expect(screen.getByText(/Saved Homes/i)).toBeInTheDocument()
+    expect(screen.getByText(/My Properties/i)).toBeInTheDocument()
   })
 
   it('renders action icons/buttons', () => {
