@@ -7,9 +7,9 @@
 - [x] Task: Implement `getPropertiesByOwner` in `lib/api.ts` (2292a6b)
     - [x] Write failing test for retrieving properties by owner ID.
     - [x] Implement Supabase query to filter properties by `owner_id`.
-- [ ] Task: Update `Navbar` to include "My Properties" link
-    - [ ] Write failing test for Navbar link existence.
-    - [ ] Add the link to the navigation menu.
+- [x] Task: Update `Navbar` to include "My Properties" link (3703f80)
+    - [x] Write failing test for Navbar link existence.
+    - [x] Add the link to the navigation menu.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Data Fetching' (Protocol in workflow.md)
 
 ## Phase 2: UI Implementation (Management Cards)
