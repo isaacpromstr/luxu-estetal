@@ -16,12 +16,12 @@
 - [x] Task: Create `ManagementPropertyCard` component (da02300)
     - [x] Write failing test for card rendering with "Edit" action.
     - [x] Implement the card UI based on `PropertyCard` but adding management actions.
-- [ ] Task: Integrate `ManagementPropertyCard` into the Dashboard page
-    - [ ] Write failing test for list rendering with mock data.
-    - [ ] Implement the list mapping and pass property data to cards.
-- [ ] Task: Handle Empty State
-    - [ ] Write failing test for empty list display.
-    - [ ] Implement "No properties found" message with a CTA to add a property.
+- [x] Task: Integrate `ManagementPropertyCard` into the Dashboard page (c93ff5b)
+    - [x] Write failing test for list rendering with mock data.
+    - [x] Implement the list mapping and pass property data to cards.
+- [x] Task: Handle Empty State (c93ff5b)
+    - [x] Write failing test for empty list display.
+    - [x] Implement "No properties found" message with a CTA to add a property.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: UI Implementation (Management Cards)' (Protocol in workflow.md)
 
 ## Phase 3: Routing & Refinement
