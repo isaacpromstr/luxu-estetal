@@ -13,6 +13,7 @@ To provide a seamless property management and discovery experience across deskto
 ## Core Features
 - **Discovery & Listing:** A functional Web MVP with a powerful property search engine, advanced filters (price, type, beds), and comprehensive property detail screens with image galleries and inquiry forms.
 - **User Experience:** Personalized user profiles, favorites lists, and an integrated system for scheduling property visits.
+- **Property Management:** A dedicated dashboard for property owners to view and manage their own listings, including quick edit and delete actions.
 - **Dual-Interface Management:**
     - **Web-First (Next.js):** The primary user-facing platform for searching and interacting with listings.
     - **Desktop (WinUI 3):** An administrative tool for property managers to handle backend data and system configurations.
