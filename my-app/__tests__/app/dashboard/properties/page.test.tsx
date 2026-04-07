@@ -51,4 +51,14 @@ describe('Property Management Dashboard Page', () => {
     expect(screen.getByText('Test Property 1')).toBeInTheDocument()
     expect(screen.getByText('$1,000,000')).toBeInTheDocument()
   })
+
+  it('contains the responsive grid layout classes', async () => {
+    const Page = await DashboardPage()
+    render(Page)
+    
+    const grid = screen.getByText('Test Property 1').closest('.grid')
+    expect(grid).toHaveClass('grid-cols-1')
+    expect(grid).toHaveClass('md:grid-cols-2')
+    expect(grid).toHaveClass('lg:grid-cols-3')
+  })
 })
