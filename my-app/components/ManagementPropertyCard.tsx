@@ -61,11 +61,9 @@ export function ManagementPropertyCard({ property }: ManagementPropertyCardProps
 
         {/* Management Actions */}
         <div className="flex items-center gap-2 pt-1">
-          <Button asChild className="flex-1 h-9 rounded-lg gap-2 text-xs font-bold">
-            <Link href={`/property/${property.id}/edit`}>
-              <Edit className="size-3.5" />
-              Edit
-            </Link>
+          <Button render={<Link href={`/property/${property.id}/edit`} />} className="flex-1 h-9 rounded-lg gap-2 text-xs font-bold">
+            <Edit className="size-3.5" />
+            Edit
           </Button>
           <Button variant="outline" className="h-9 w-9 rounded-lg p-0 text-muted-foreground hover:text-red-500 hover:bg-red-50 transition-colors">
             <Trash2 className="size-4" />

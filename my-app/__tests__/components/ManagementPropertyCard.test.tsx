@@ -21,4 +21,10 @@ describe('ManagementPropertyCard', () => {
     render(<ManagementPropertyCard property={testProperty} />)
     expect(screen.getByRole('button', { name: /Delete/i })).toBeInTheDocument()
   })
+
+  it('has a link to the edit page', () => {
+    render(<ManagementPropertyCard property={testProperty} />)
+    const editLink = screen.getByRole('link', { name: /Edit/i })
+    expect(editLink).toHaveAttribute('href', `/property/${testProperty.id}/edit`)
+  })
 })

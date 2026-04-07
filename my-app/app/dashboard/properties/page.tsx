@@ -24,19 +24,17 @@ export default async function DashboardPropertiesPage() {
             <h1 className="text-3xl font-bold tracking-tight">My Properties</h1>
             <p className="text-muted-foreground mt-1">Manage and track your property listings</p>
           </div>
-          <Button asChild className="rounded-full gap-2">
-            <Link href="/sell">
-              <Plus className="size-4" />
-              List a Property
-            </Link>
+          <Button render={<Link href="#" />} className="rounded-full gap-2">
+            <Plus className="size-4" />
+            List a Property
           </Button>
         </div>
 
         {properties.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 bg-muted/20 rounded-3xl border-2 border-dashed border-muted-foreground/20">
             <p className="text-lg font-medium text-muted-foreground mb-4">You don't have any properties for sale yet</p>
-            <Button asChild variant="outline" className="rounded-full">
-              <Link href="/sell">Create your first listing</Link>
+            <Button render={<Link href="#" />} variant="outline" className="rounded-full">
+              Create your first listing
             </Button>
           </div>
         ) : (
