@@ -6,15 +6,25 @@ import { Github, Chrome, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
 
+import { supabase } from '@/lib/supabase'
+
 export default function LoginPage() {
-  const handleGoogleLogin = () => {
-    // To be implemented in next task
-    console.log('Google login clicked')
+  const handleGoogleLogin = async () => {
+    await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    })
   }
 
-  const handleGithubLogin = () => {
-    // To be implemented in next task
-    console.log('Github login clicked')
+  const handleGithubLogin = async () => {
+    await supabase.auth.signInWithOAuth({
+      provider: 'github',
+      options: {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    })
   }
 
   return (
