@@ -1,13 +1,13 @@
 # Implementation Plan: Add/Edit Property Form
 
-## Phase 1: Foundation & Basic Form Structure
+## Phase 1: Foundation & Basic Form Structure [checkpoint: 2d97fa5]
 - [x] Task: Create new page component at `app/dashboard/properties/add/page.tsx` 0574b73
     - [x] Write failing test for page rendering and access control (authenticated users only).
     - [x] Implement basic page structure with "Add New Property" heading.
 - [x] Task: Implement `PropertyForm` component with basic fields 37d80e6
     - [x] Write failing tests for Basic Info fields (Title, Price, Area, Description).
     - [x] Implement fields using `shadcn/ui` input and textarea components.
-- [~] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Basic Form Structure' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Basic Form Structure' (Protocol in workflow.md)
 
 ## Phase 2: Location, Categorization & Amenities
 - [ ] Task: Add Location and Categorization fields to `PropertyForm`
