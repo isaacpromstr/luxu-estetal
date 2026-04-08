@@ -27,7 +27,7 @@
     - [x] Implement Supabase upload logic and error handling.
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Image Upload & Supabase Integration' (Protocol in workflow.md)
 
-## Phase 4: Data Persistence & Edit Mode
+## Phase 4: Data Persistence & Edit Mode [checkpoint: 75f7030]
 - [x] Task: Implement form submission to Supabase `properties` table e8085e7
     - [x] Write failing tests for the `createProperty` API function.
     - [x] Implement data insertion logic with image URLs.
@@ -36,11 +36,11 @@
     - [x] Implement `updateProperty` logic and `/property/[id]/edit` route.
 - [x] Task: Conductor - User Manual Verification 'Phase 4: Data Persistence & Edit Mode' (Protocol in workflow.md)
 
-## Phase 5: Final Refinement & UX
-- [ ] Task: Add client-side validation and error handling
-    - [ ] Write failing tests for invalid input and submission errors.
-    - [ ] Implement `zod` validation and `react-hook-form` integration.
-- [ ] Task: Responsive check and UI polish
-    - [ ] Verify form layout on mobile and tablet.
-    - [ ] Refine styling for consistency with product guidelines.
-- [ ] Task: Conductor - User Manual Verification 'Phase 5: Final Refinement & UX' (Protocol in workflow.md)
+## Phase 5: Final Refinement & UX [checkpoint: 7689b98]
+- [x] Task: Add client-side validation and error handling d7a6af2
+    - [x] Write failing tests for invalid input and submission errors.
+    - [x] Implement `zod` validation and `react-hook-form` integration.
+- [x] Task: Responsive check and UI polish d7a6af2
+    - [x] Verify form layout on mobile and tablet.
+    - [x] Refine styling for consistency with product guidelines.
+- [x] Task: Conductor - User Manual Verification 'Phase 5: Final Refinement & UX' (Protocol in workflow.md)
