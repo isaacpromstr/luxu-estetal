@@ -1,5 +1,33 @@
 import { mockProperties } from '@/data/mock-properties'
 import { Property } from './types'
+import { supabase } from './supabase'
+
+/**
+ * Uploads multiple images to Supabase Storage and returns their public URLs.
+ */
+export async function uploadImages(files: File[]): Promise<string[]> {
+  const uploadPromises = files.map(async (file) => {
+    const fileExt = file.name.split('.').pop()
+    const fileName = `${Math.random().toString(36).substring(2)}-${Date.now()}.${fileExt}`
+    const filePath = `property-images/${fileName}`
+
+    const { data, error } = await supabase.storage
+      .from('property-images')
+      .upload(filePath, file)
+
+    if (error) {
+      throw error
+    }
+
+    const { data: { publicUrl } } = supabase.storage
+      .from('property-images')
+      .getPublicUrl(filePath)
+
+    return publicUrl
+  })
+
+  return Promise.all(uploadPromises)
+}
 
 /**
  * Fetches a property by its ID.
