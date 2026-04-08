@@ -60,6 +60,67 @@ export function PropertyForm() {
         </div>
       </section>
 
+      {/* Location Section */}
+      <section className="space-y-6">
+        <h2 className="text-xl font-semibold border-b pb-2">Location</h2>
+        
+        <div className="grid grid-cols-1 gap-6">
+          <div className="space-y-2">
+            <Label htmlFor="address">Address</Label>
+            <Input 
+              id="address" 
+              placeholder="Enter full address" 
+              required 
+            />
+          </div>
+          
+          <div className="space-y-2">
+            <Label htmlFor="city">City</Label>
+            <Input 
+              id="city" 
+              placeholder="e.g. New York" 
+              required 
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Categorization Section */}
+      <section className="space-y-6">
+        <h2 className="text-xl font-semibold border-b pb-2">Categorization</h2>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="space-y-2">
+            <Label htmlFor="propertyType">Property Type</Label>
+            <select 
+              id="propertyType"
+              className="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:ring-offset-zinc-950 dark:focus:ring-zinc-300"
+              required
+            >
+              <option value="">Select type</option>
+              <option value="House">House</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Villa">Villa</option>
+              <option value="Penthouse">Penthouse</option>
+              <option value="Condo">Condo</option>
+            </select>
+          </div>
+          
+          <div className="space-y-2">
+            <Label htmlFor="category">Category</Label>
+            <select 
+              id="category"
+              className="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:ring-offset-zinc-950 dark:focus:ring-zinc-300"
+              required
+            >
+              <option value="">Select category</option>
+              <option value="Buy">Buy</option>
+              <option value="Rent">Rent</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
       <div className="flex justify-end pt-4">
         <Button type="submit" className="rounded-full px-12 h-12 text-base font-bold">
           Save Property

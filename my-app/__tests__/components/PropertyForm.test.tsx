@@ -20,4 +20,20 @@ describe('PropertyForm', () => {
     expect(screen.getByPlaceholderText(/e.g. 150/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/Describe your property/i)).toBeInTheDocument()
   })
+
+  it('renders location and categorization fields', () => {
+    render(<PropertyForm />)
+    
+    expect(screen.getByLabelText(/Address/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/City/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/Property Type/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/Category/i)).toBeInTheDocument()
+  })
+
+  it('renders placeholders for location fields', () => {
+    render(<PropertyForm />)
+    
+    expect(screen.getByPlaceholderText(/Enter full address/i)).toBeInTheDocument()
+    expect(screen.getByPlaceholderText(/e.g. New York/i)).toBeInTheDocument()
+  })
 })
