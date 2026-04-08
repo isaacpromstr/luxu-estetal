@@ -10,13 +10,13 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Basic Form Structure' (Protocol in workflow.md)
 
 ## Phase 2: Location, Categorization & Amenities
-- [ ] Task: Add Location and Categorization fields to `PropertyForm`
-    - [ ] Write failing tests for Address, City, Property Type, and Category fields.
-    - [ ] Implement fields with appropriate validation and select components.
-- [ ] Task: Implement Amenities multi-select/checkbox section
-    - [ ] Write failing tests for amenity selection and state management.
-    - [ ] Implement the amenities list with checkboxes.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Location, Categorization & Amenities' (Protocol in workflow.md)
+- [x] Task: Add Location and Categorization fields to `PropertyForm` 26278e2
+    - [x] Write failing tests for Address, City, Property Type, and Category fields.
+    - [x] Implement fields with appropriate validation and select components.
+- [x] Task: Implement Amenities multi-select/checkbox section 4a28960
+    - [x] Write failing tests for amenity selection and state management.
+    - [x] Implement the amenities list with checkboxes.
+- [~] Task: Conductor - User Manual Verification 'Phase 2: Location, Categorization & Amenities' (Protocol in workflow.md)
 
 ## Phase 3: Image Upload & Supabase Integration
 - [ ] Task: Implement multiple image upload component
