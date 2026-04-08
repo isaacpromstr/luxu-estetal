@@ -28,7 +28,7 @@
 - [x] Task: Setup navigation to Edit form (1652832)
     - [x] Write failing test for "Edit" button navigation.
     - [x] Ensure the "Edit" button links to `/property/[id]/edit` (or similar).
-- [~] Task: Final UI Polish & Responsive Check
-    - [ ] Write failing tests for mobile-specific layout constraints.
-    - [ ] Refine Tailwind classes for optimal display on all screen sizes.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Routing & Refinement' (Protocol in workflow.md)
+- [x] Task: Final UI Polish & Responsive Check (a6538cc)
+    - [x] Write failing tests for mobile-specific layout constraints.
+    - [x] Refine Tailwind classes for optimal display on all screen sizes.
+- [~] Task: Conductor - User Manual Verification 'Phase 3: Routing & Refinement' (Protocol in workflow.md)

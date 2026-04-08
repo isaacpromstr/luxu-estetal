@@ -14,7 +14,7 @@ describe('ManagementPropertyCard', () => {
 
   it('renders management actions like Edit', () => {
     render(<ManagementPropertyCard property={testProperty} />)
-    expect(screen.getByRole('link', { name: /Edit/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Edit/i })).toBeInTheDocument()
   })
 
   it('renders delete action', () => {
@@ -24,7 +24,7 @@ describe('ManagementPropertyCard', () => {
 
   it('has a link to the edit page', () => {
     render(<ManagementPropertyCard property={testProperty} />)
-    const editLink = screen.getByRole('link', { name: /Edit/i })
+    const editLink = screen.getByRole('button', { name: /Edit/i })
     expect(editLink).toHaveAttribute('href', `/property/${testProperty.id}/edit`)
   })
 })
