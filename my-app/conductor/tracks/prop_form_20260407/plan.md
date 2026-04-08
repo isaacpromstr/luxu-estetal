@@ -28,13 +28,13 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Image Upload & Supabase Integration' (Protocol in workflow.md)
 
 ## Phase 4: Data Persistence & Edit Mode
-- [ ] Task: Implement form submission to Supabase `properties` table
-    - [ ] Write failing tests for the `createProperty` API function.
-    - [ ] Implement data insertion logic with image URLs.
-- [ ] Task: Implement Edit Mode and pre-population
-    - [ ] Write failing tests for fetching and pre-filling existing property data.
-    - [ ] Implement `updateProperty` logic and `/property/[id]/edit` route.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Data Persistence & Edit Mode' (Protocol in workflow.md)
+- [x] Task: Implement form submission to Supabase `properties` table e8085e7
+    - [x] Write failing tests for the `createProperty` API function.
+    - [x] Implement data insertion logic with image URLs.
+- [x] Task: Implement Edit Mode and pre-population e8085e7
+    - [x] Write failing tests for fetching and pre-filling existing property data. 2b3c4d5
+    - [x] Implement `updateProperty` logic and `/property/[id]/edit` route.
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Data Persistence & Edit Mode' (Protocol in workflow.md)
 
 ## Phase 5: Final Refinement & UX
 - [ ] Task: Add client-side validation and error handling
