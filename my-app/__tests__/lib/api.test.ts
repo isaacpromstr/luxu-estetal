@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { fetchPropertyById, uploadImages } from '@/lib/api'
+import { fetchPropertyById, uploadImages, createProperty } from '@/lib/api'
 import { mockProperties } from '@/data/mock-properties'
+import { Property } from '@/lib/types'
 
 // Mock Supabase
 vi.mock('@/lib/supabase', () => ({
@@ -11,24 +12,71 @@ vi.mock('@/lib/supabase', () => ({
         getPublicUrl: vi.fn(),
       })),
     },
+    from: vi.fn(() => ({
+      insert: vi.fn(() => ({
+        select: vi.fn(() => ({
+          single: vi.fn(),
+        })),
+      })),
+      select: vi.fn(() => ({
+        single: vi.fn(),
+      })),
+    })),
   },
 }))
 
 describe('api service', () => {
   beforeEach(() => {
     vi.resetAllMocks()
-    // By default, we might use mock data in tests unless we explicitly mock fetch
   })
 
   describe('fetchPropertyById', () => {
-    it('should return a property when given a valid ID', async () => {
+    it('should return a mapped property when given a valid ID', async () => {
+      const { supabase } = await import('@/lib/supabase')
+      const mockDbProperty = {
+        id: '1',
+        title: 'Villa Test',
+        description: 'Desc',
+        price: 100000,
+        type: 'Villa',
+        status: 'FOR SALE',
+        address: 'Addr',
+        city: 'City',
+        state: 'ST',
+        beds: 2,
+        baths: 1,
+        sqft: 100,
+        images: ['img1'],
+        amenities: '["Pool"]',
+        created_at: new Date().toISOString(),
+        owner_id: 'owner1'
+      }
+
+      const mockSingle = vi.fn().mockResolvedValue({ data: mockDbProperty, error: null })
+      const mockEq = vi.fn().mockReturnValue({ single: mockSingle })
+      const mockSelect = vi.fn().mockReturnValue({ eq: mockEq })
+      
+      vi.mocked(supabase.from).mockReturnValue({
+        select: mockSelect,
+      } as any)
+
       const property = await fetchPropertyById('1')
       expect(property).toBeDefined()
       expect(property?.id).toBe('1')
-      expect(property?.title).toBe(mockProperties[0].title)
+      expect(property?.title).toBe('Villa Test')
+      expect(property?.amenities[0].name).toBe('Pool')
     })
 
-    it('should return undefined when given an invalid ID', async () => {
+    it('should return undefined when property is not found', async () => {
+      const { supabase } = await import('@/lib/supabase')
+      const mockSingle = vi.fn().mockResolvedValue({ data: null, error: { code: 'PGRST116' } })
+      const mockEq = vi.fn().mockReturnValue({ single: mockSingle })
+      const mockSelect = vi.fn().mockReturnValue({ eq: mockEq })
+      
+      vi.mocked(supabase.from).mockReturnValue({
+        select: mockSelect,
+      } as any)
+
       const property = await fetchPropertyById('non-existent')
       expect(property).toBeUndefined()
     })
@@ -63,6 +111,65 @@ describe('api service', () => {
 
       const files = [new File([''], 'test1.jpg')]
       await expect(uploadImages(files)).rejects.toThrow('Upload failed')
+    })
+  })
+
+  describe('createProperty', () => {
+    it('should insert a new property and return the created record', async () => {
+      const { supabase } = await import('@/lib/supabase')
+      const mockPropertyData: Partial<Property> = {
+        title: 'New Luxury Villa',
+        description: 'A beautiful villa',
+        price: 1500000,
+        propertyType: 'Villa',
+        category: 'Buy',
+        location: {
+          address: '123 Test St',
+          city: 'Test City',
+          state: 'TS'
+        },
+        beds: 4,
+        baths: 3,
+        area: 350,
+        images: ['url1', 'url2'],
+        amenities: [{ id: '1', name: 'Pool' }, { id: '2', name: 'Gym' }]
+      }
+
+      const mockResponse = { ...mockPropertyData, id: 'new-id', createdAt: new Date().toISOString() }
+      
+      const mockSingle = vi.fn().mockResolvedValue({ data: mockResponse, error: null })
+      const mockSelect = vi.fn().mockReturnValue({ single: mockSingle })
+      const mockInsert = vi.fn().mockReturnValue({ select: mockSelect })
+      
+      vi.mocked(supabase.from).mockReturnValue({
+        insert: mockInsert,
+      } as any)
+
+      const result = await createProperty(mockPropertyData)
+
+      expect(result).toEqual(mockResponse)
+      expect(mockInsert).toHaveBeenCalledWith([expect.objectContaining({
+        title: 'New Luxury Villa',
+        price: 1500000,
+        type: 'Villa',
+        status: 'FOR SALE',
+        address: '123 Test St',
+        city: 'Test City',
+        sqft: 350,
+      })])
+    })
+
+    it('should throw an error if insertion fails', async () => {
+      const { supabase } = await import('@/lib/supabase')
+      const mockSingle = vi.fn().mockResolvedValue({ data: null, error: new Error('Database error') })
+      const mockSelect = vi.fn().mockReturnValue({ single: mockSingle })
+      const mockInsert = vi.fn().mockReturnValue({ select: mockSelect })
+      
+      vi.mocked(supabase.from).mockReturnValue({
+        insert: mockInsert,
+      } as any)
+
+      await expect(createProperty({})).rejects.toThrow('Database error')
     })
   })
 })
