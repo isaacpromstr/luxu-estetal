@@ -1,0 +1,35 @@
+# Implementation Plan: Social Login and Registration
+
+## Phase 1: Supabase Configuration & Database Setup
+- [ ] Task: Create `profiles` table and configure RLS
+    - [ ] Write migration to create `profiles` table (id, full_name, avatar_url, email).
+    - [ ] Set up RLS policies for owner-only access (select/update).
+    - [ ] Create a Supabase function and trigger to automatically create a profile when a new user signs up via Auth.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Supabase Configuration & Database Setup' (Protocol in workflow.md)
+
+## Phase 2: Login UI & OAuth Integration
+- [ ] Task: Create `/login` page with Google and GitHub buttons
+    - [ ] Write failing test for login page rendering and provider buttons.
+    - [ ] Implement UI using `shadcn/ui` buttons and social icons.
+- [ ] Task: Implement OAuth redirect logic
+    - [ ] Write failing test for calling `signInWithOAuth` on button click.
+    - [ ] Implement logic to handle redirects and session persistence in the client.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Login UI & OAuth Integration' (Protocol in workflow.md)
+
+## Phase 3: Profile Section Integration & Registration Logic
+- [ ] Task: Update Navbar/Profile section to show Auth state
+    - [ ] Write failing test for switching between "Sign In" button and User Avatar based on session.
+    - [ ] Implement session listener in `Navbar` to update UI automatically.
+- [ ] Task: Implement registration/sync logic on callback
+    - [ ] Write failing test for ensuring profile data is synchronized after login.
+    - [ ] Verify that the trigger created in Phase 1 correctly populates the `profiles` table.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Profile Section Integration & Registration Logic' (Protocol in workflow.md)
+
+## Phase 4: Final Polish & UX
+- [ ] Task: Implement Logout functionality
+    - [ ] Write failing test for the logout action and redirection.
+    - [ ] Implement `signOut` and redirect user to Home page.
+- [ ] Task: Add loading states and error handling
+    - [ ] Implement visual feedback (skeletons or spinners) during the auth transition.
+    - [ ] Verify form responsiveness and UX on mobile devices.
+- [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Polish & UX' (Protocol in workflow.md)
