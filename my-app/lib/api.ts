@@ -33,6 +33,10 @@ export async function uploadImages(files: File[]): Promise<string[]> {
  * Creates a new property record in the 'properties' table.
  */
 export async function createProperty(propertyData: Partial<Property>): Promise<Property> {
+  // Get current session for owner_id
+  const { data: { session } } = await supabase.auth.getSession()
+  const owner_id = session?.user?.id || propertyData.ownerId
+
   // Map data to match database column names
   const dbData = {
     title: propertyData.title,
@@ -49,6 +53,7 @@ export async function createProperty(propertyData: Partial<Property>): Promise<P
     images: propertyData.images,
     amenities: JSON.stringify(propertyData.amenities?.map(a => a.name) || []),
     slug: (propertyData.title || '').toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '') + '-' + Date.now(),
+    owner_id,
   }
 
   const { data, error } = await supabase
@@ -61,7 +66,7 @@ export async function createProperty(propertyData: Partial<Property>): Promise<P
     throw error
   }
 
-  return data as any
+  return mapDbToProperty(data)
 }
 
 /**
@@ -83,6 +88,11 @@ export async function updateProperty(id: string, propertyData: Partial<Property>
     amenities: JSON.stringify(propertyData.amenities?.map(a => a.name) || []),
   }
 
+  // Only update owner_id if explicitly provided
+  if (propertyData.ownerId) {
+    dbData.owner_id = propertyData.ownerId
+  }
+
   const { data, error } = await supabase
     .from('properties')
     .update(dbData)
@@ -94,7 +104,7 @@ export async function updateProperty(id: string, propertyData: Partial<Property>
     throw error
   }
 
-  return data as any
+  return mapDbToProperty(data)
 }
 
 /**
