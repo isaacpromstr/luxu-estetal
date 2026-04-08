@@ -1,6 +1,7 @@
 import React from 'react'
 import { Navbar } from '@/components/Navbar'
 import { supabase } from '@/lib/supabase'
+import { PropertyForm } from '@/components/PropertyForm'
 
 /**
  * Add Property Page
@@ -30,9 +31,8 @@ export default async function AddPropertyPage() {
           <p className="text-muted-foreground mt-1">Create a new listing by filling out the form below</p>
         </div>
         
-        {/* Property form will be implemented here */}
         <div className="bg-white rounded-3xl p-8 shadow-sm border border-zinc-100">
-           {/* Form content placeholder */}
+          <PropertyForm />
         </div>
       </main>
     </div>
