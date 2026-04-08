@@ -19,6 +19,9 @@
 - **UI Components:**
     - `shadcn/ui`: A collection of reusable components built with Tailwind CSS and Radix UI.
     - `lucide-react`: Modern icon library for React applications.
+    - **Form Management & Validation:**
+        - `react-hook-form`: Performance-oriented and extensible forms.
+        - `zod`: TypeScript-first schema declaration and validation.
 - **Data & Infrastructure:**
     - **Supabase:** Backend-as-a-Service providing PostgreSQL database, authentication, and storage.
     - **Supabase JS Client:** For data fetching and real-time updates.
