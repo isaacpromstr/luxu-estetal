@@ -94,7 +94,7 @@ describe('PropertyForm', () => {
     fireEvent.change(screen.getByLabelText(/^Property Title$/i), { target: { value: 'Test Villa' } })
     fireEvent.change(screen.getByLabelText(/^Price \(\$\)$/i), { target: { value: '500000' } })
     fireEvent.change(screen.getByLabelText(/^Area \(m²\)$/i), { target: { value: '200' } })
-    fireEvent.change(screen.getByLabelText(/^Description$/i), { target: { value: 'Nice place' } })
+    fireEvent.change(screen.getByLabelText(/^Description$/i), { target: { value: 'This is a very nice villa with plenty of space and modern amenities for a comfortable lifestyle.' } })
 
     // Fill Location
     fireEvent.change(screen.getByLabelText(/^Address$/i), { target: { value: '123 Test Rd' } })
@@ -116,7 +116,7 @@ describe('PropertyForm', () => {
         title: 'Test Villa',
         price: 500000,
         area: 200,
-        description: 'Nice place',
+        description: 'This is a very nice villa with plenty of space and modern amenities for a comfortable lifestyle.',
         location: expect.objectContaining({
           address: '123 Test Rd',
           city: 'Test City',
@@ -170,5 +170,27 @@ describe('PropertyForm', () => {
     // Check amenity
     const gymCheckbox = screen.getByRole('checkbox', { name: /^Gym$/i })
     expect(gymCheckbox).toHaveAttribute('aria-checked', 'true')
+  })
+
+  it('shows validation errors for required fields', async () => {
+    render(<PropertyForm />)
+    
+    // Submit without filling required fields
+    fireEvent.click(screen.getByText(/Save Property/i))
+
+    // Messages should match zod schema
+    expect(await screen.findByText(/Title must be at least 5 characters/i)).toBeInTheDocument()
+    expect(await screen.findByText(/Price must be at least 1/i)).toBeInTheDocument()
+  })
+
+  it('shows validation error for invalid price', async () => {
+    render(<PropertyForm />)
+    
+    fireEvent.change(screen.getByLabelText(/^Property Title$/i), { target: { value: 'Test Villa' } })
+    fireEvent.change(screen.getByLabelText(/^Price \(\$\)$/i), { target: { value: '0' } })
+    
+    fireEvent.click(screen.getByText(/Save Property/i))
+
+    expect(await screen.findByText(/Price must be at least 1/i)).toBeInTheDocument()
   })
 })

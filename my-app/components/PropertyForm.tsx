@@ -1,13 +1,32 @@
 'use client'
 
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import * as z from 'zod'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { ImagePlus, X, Loader2 } from 'lucide-react'
 import { createProperty, updateProperty, uploadImages, Property } from '@/lib/api'
+
+// Define validation schema
+const propertySchema = z.object({
+  title: z.string().min(5, 'Title must be at least 5 characters').max(100),
+  price: z.preprocess((val) => Number(val), z.number().min(1, 'Price must be at least 1')),
+  area: z.preprocess((val) => Number(val), z.number().min(1, 'Area must be at least 1')),
+  description: z.string().min(20, 'Description must be at least 20 characters'),
+  address: z.string().min(5, 'Address is required'),
+  city: z.string().min(2, 'City is required'),
+  propertyType: z.enum(['House', 'Apartment', 'Villa', 'Penthouse', 'Condo']),
+  category: z.enum(['Buy', 'Rent']),
+  beds: z.preprocess((val) => Number(val), z.number().min(0)),
+  baths: z.preprocess((val) => Number(val), z.number().min(0)),
+})
+
+type PropertyFormData = z.infer<typeof propertySchema>
 
 interface PropertyFormProps {
   property?: Property
@@ -22,29 +41,34 @@ export function PropertyForm({ property }: PropertyFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const isEditMode = !!property
   
-  // Basic Info State
-  const [title, setTitle] = useState(property?.title || '')
-  const [price, setPrice] = useState(property?.price?.toString() || '')
-  const [area, setArea] = useState(property?.area?.toString() || '')
-  const [description, setDescription] = useState(property?.description || '')
-  
-  // Location & Categorization State
-  const [address, setAddress] = useState(property?.location?.address || '')
-  const [city, setCity] = useState(property?.location?.city || '')
-  const [propertyType, setPropertyType] = useState(property?.propertyType || 'House')
-  const [category, setCategory] = useState(property?.category || 'Buy')
-  
-  // Features State
-  const [beds, setBeds] = useState(property?.beds?.toString() || '1')
-  const [baths, setBaths] = useState(property?.baths?.toString() || '1')
-  
-  // Amenities & Images State
+  // Amenities & Images State (kept separate from react-hook-form for simplicity with complex types)
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>(
     property?.amenities?.map(a => a.name) || []
   )
   const [images, setImages] = useState<File[]>([])
   const [imagePreviews, setImagePreviews] = useState<string[]>(property?.images || [])
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    watch,
+  } = useForm<PropertyFormData>({
+    resolver: zodResolver(propertySchema),
+    defaultValues: {
+      title: property?.title || '',
+      price: property?.price || 0,
+      area: property?.area || 0,
+      description: property?.description || '',
+      address: typeof property?.location === 'object' ? property?.location.address : property?.location || '',
+      city: typeof property?.location === 'object' ? property?.location.city : '',
+      propertyType: property?.propertyType || 'House',
+      category: property?.category || 'Buy',
+      beds: property?.beds || 1,
+      baths: property?.baths || 1,
+    },
+  })
 
   const amenitiesOptions = [
     'Gym', 'Pool', 'Spa', 'Parking', 'Backyard', 
@@ -71,8 +95,6 @@ export function PropertyForm({ property }: PropertyFormProps) {
   }
 
   const removeImage = (index: number) => {
-    // If it's a new image (from the images state)
-    const newImagesCount = images.length
     const existingImagesCount = (property?.images?.length || 0)
     
     if (index >= existingImagesCount) {
@@ -81,7 +103,6 @@ export function PropertyForm({ property }: PropertyFormProps) {
     }
     
     setImagePreviews(prev => {
-      // Only revoke if it's a blob URL
       if (prev[index].startsWith('blob:')) {
         URL.revokeObjectURL(prev[index])
       }
@@ -89,8 +110,7 @@ export function PropertyForm({ property }: PropertyFormProps) {
     })
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const onSubmit = async (data: PropertyFormData) => {
     setIsSubmitting(true)
 
     try {
@@ -108,19 +128,19 @@ export function PropertyForm({ property }: PropertyFormProps) {
 
       // 3. Prepare property data
       const propertyData: Partial<Property> = {
-        title,
-        price: parseFloat(price),
-        area: parseFloat(area),
-        description,
+        title: data.title,
+        price: data.price,
+        area: data.area,
+        description: data.description,
         location: {
-          address,
-          city,
-          state: property?.location?.state || '',
+          address: data.address,
+          city: data.city,
+          state: typeof property?.location === 'object' ? property?.location.state : '',
         },
-        propertyType: propertyType as any,
-        category: category as any,
-        beds: parseInt(beds),
-        baths: parseFloat(baths),
+        propertyType: data.propertyType,
+        category: data.category,
+        beds: data.beds,
+        baths: data.baths,
         images: finalImages,
         amenities: selectedAmenities.map(name => ({ id: name.toLowerCase().replace(/ /g, '-'), name })),
       }
@@ -144,7 +164,7 @@ export function PropertyForm({ property }: PropertyFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
       {/* Basic Information Section */}
       <section className="space-y-6">
         <h2 className="text-xl font-semibold border-b pb-2">Basic Information</h2>
@@ -155,10 +175,10 @@ export function PropertyForm({ property }: PropertyFormProps) {
             <Input 
               id="title" 
               placeholder="Enter property title" 
-              required 
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              {...register('title')}
+              aria-invalid={!!errors.title}
             />
+            {errors.title && <p className="text-sm text-red-500 font-medium">{errors.title.message}</p>}
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -168,10 +188,10 @@ export function PropertyForm({ property }: PropertyFormProps) {
                 id="price" 
                 type="number" 
                 placeholder="e.g. 500000" 
-                required 
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
+                {...register('price')}
+                aria-invalid={!!errors.price}
               />
+              {errors.price && <p className="text-sm text-red-500 font-medium">{errors.price.message}</p>}
             </div>
             
             <div className="space-y-2">
@@ -180,10 +200,10 @@ export function PropertyForm({ property }: PropertyFormProps) {
                 id="area" 
                 type="number" 
                 placeholder="e.g. 150" 
-                required 
-                value={area}
-                onChange={(e) => setArea(e.target.value)}
+                {...register('area')}
+                aria-invalid={!!errors.area}
               />
+              {errors.area && <p className="text-sm text-red-500 font-medium">{errors.area.message}</p>}
             </div>
           </div>
           
@@ -191,12 +211,11 @@ export function PropertyForm({ property }: PropertyFormProps) {
             <Label htmlFor="description">Description</Label>
             <textarea 
               id="description" 
-              className="flex min-h-[120px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300" 
+              className={`flex min-h-[120px] w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:ring-offset-zinc-950 dark:placeholder:text-zinc-400 dark:focus-visible:ring-zinc-300 ${errors.description ? 'border-red-500 focus-visible:ring-red-500' : ''}`} 
               placeholder="Describe your property"
-              required
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              {...register('description')}
             />
+            {errors.description && <p className="text-sm text-red-500 font-medium">{errors.description.message}</p>}
           </div>
         </div>
       </section>
@@ -211,10 +230,10 @@ export function PropertyForm({ property }: PropertyFormProps) {
             <Input 
               id="address" 
               placeholder="Enter full address" 
-              required 
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
+              {...register('address')}
+              aria-invalid={!!errors.address}
             />
+            {errors.address && <p className="text-sm text-red-500 font-medium">{errors.address.message}</p>}
           </div>
           
           <div className="space-y-2">
@@ -222,10 +241,10 @@ export function PropertyForm({ property }: PropertyFormProps) {
             <Input 
               id="city" 
               placeholder="e.g. New York" 
-              required 
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
+              {...register('city')}
+              aria-invalid={!!errors.city}
             />
+            {errors.city && <p className="text-sm text-red-500 font-medium">{errors.city.message}</p>}
           </div>
         </div>
       </section>
@@ -240,9 +259,7 @@ export function PropertyForm({ property }: PropertyFormProps) {
             <select 
               id="propertyType"
               className="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:ring-offset-zinc-950 dark:focus:ring-zinc-300"
-              required
-              value={propertyType}
-              onChange={(e) => setPropertyType(e.target.value)}
+              {...register('propertyType')}
             >
               <option value="House">House</option>
               <option value="Apartment">Apartment</option>
@@ -257,9 +274,7 @@ export function PropertyForm({ property }: PropertyFormProps) {
             <select 
               id="category"
               className="flex h-10 w-full rounded-md border border-zinc-200 bg-white px-3 py-2 text-sm ring-offset-white focus:outline-none focus:ring-2 focus:ring-zinc-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:ring-offset-zinc-950 dark:focus:ring-zinc-300"
-              required
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
+              {...register('category')}
             >
               <option value="Buy">Buy</option>
               <option value="Rent">Rent</option>
@@ -272,9 +287,7 @@ export function PropertyForm({ property }: PropertyFormProps) {
               id="beds" 
               type="number" 
               min="0"
-              required 
-              value={beds}
-              onChange={(e) => setBeds(e.target.value)}
+              {...register('beds')}
             />
           </div>
 
@@ -285,9 +298,7 @@ export function PropertyForm({ property }: PropertyFormProps) {
               type="number" 
               min="0"
               step="0.5"
-              required 
-              value={baths}
-              onChange={(e) => setBaths(e.target.value)}
+              {...register('baths')}
             />
           </div>
         </div>
