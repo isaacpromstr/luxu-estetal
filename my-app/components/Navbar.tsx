@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 export function Navbar() {
   return (
-    <nav className="flex items-center justify-between px-8 py-5 bg-background sticky top-0 z-50">
+    <nav className="flex items-center justify-between px-4 md:px-8 py-5 bg-background sticky top-0 z-50">
       {/* Logo */}
       <div className="flex items-center gap-2">
         <Link href="/" className="text-2xl font-bold tracking-tight text-foreground flex items-center gap-2">
