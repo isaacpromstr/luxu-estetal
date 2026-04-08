@@ -6,10 +6,10 @@ describe('PropertyForm', () => {
   it('renders all basic info fields', () => {
     render(<PropertyForm />)
     
-    expect(screen.getByLabelText(/Property Title/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/Price/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/Area/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/Description/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Property Title$/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Price \(\$\)$/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Area \(m²\)$/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Description$/i)).toBeInTheDocument()
   })
 
   it('renders placeholders for basic info fields', () => {
@@ -24,10 +24,10 @@ describe('PropertyForm', () => {
   it('renders location and categorization fields', () => {
     render(<PropertyForm />)
     
-    expect(screen.getByLabelText(/Address/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/City/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/Property Type/i)).toBeInTheDocument()
-    expect(screen.getByLabelText(/Category/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Address$/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^City$/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Property Type$/i)).toBeInTheDocument()
+    expect(screen.getByLabelText(/^Category$/i)).toBeInTheDocument()
   })
 
   it('renders placeholders for location fields', () => {
@@ -35,5 +35,20 @@ describe('PropertyForm', () => {
     
     expect(screen.getByPlaceholderText(/Enter full address/i)).toBeInTheDocument()
     expect(screen.getByPlaceholderText(/e.g. New York/i)).toBeInTheDocument()
+  })
+
+  it('renders all amenity checkboxes', () => {
+    render(<PropertyForm />)
+    
+    const amenities = [
+      'Gym', 'Pool', 'Spa', 'Parking', 'Backyard', 
+      'Play Area', 'Smart Home', 'High-Speed Internet', 
+      'Heating', 'AC', 'Security System'
+    ]
+    
+    amenities.forEach(amenity => {
+      // Use getByText for the label since shadcn Checkbox might have complex label association
+      expect(screen.getByText(new RegExp(`^${amenity}$`, 'i'))).toBeInTheDocument()
+    })
   })
 })

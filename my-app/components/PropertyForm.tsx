@@ -1,15 +1,32 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 
 /**
  * Property Form Component
  * Handles input for property basic info, location, features, and images.
  */
 export function PropertyForm() {
+  const [selectedAmenities, setSelectedAmenities] = useState<string[]>([])
+
+  const amenitiesOptions = [
+    'Gym', 'Pool', 'Spa', 'Parking', 'Backyard', 
+    'Play Area', 'Smart Home', 'High-Speed Internet', 
+    'Heating', 'AC', 'Security System'
+  ]
+
+  const toggleAmenity = (amenity: string) => {
+    setSelectedAmenities(prev => 
+      prev.includes(amenity) 
+        ? prev.filter(a => a !== amenity) 
+        : [...prev, amenity]
+    )
+  }
+
   return (
     <form className="space-y-8">
       {/* Basic Information Section */}
@@ -118,6 +135,28 @@ export function PropertyForm() {
               <option value="Rent">Rent</option>
             </select>
           </div>
+        </div>
+      </section>
+
+      {/* Amenities Section */}
+      <section className="space-y-6">
+        <h2 className="text-xl font-semibold border-b pb-2">Amenities</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {amenitiesOptions.map((amenity) => (
+            <div key={amenity} className="flex items-center space-x-3 bg-zinc-50 p-3 rounded-xl border border-zinc-100 hover:border-zinc-200 transition-colors">
+              <Checkbox 
+                id={`amenity-${amenity}`} 
+                checked={selectedAmenities.includes(amenity)}
+                onCheckedChange={() => toggleAmenity(amenity)}
+              />
+              <Label 
+                htmlFor={`amenity-${amenity}`}
+                className="text-sm font-medium leading-none cursor-pointer select-none"
+              >
+                {amenity}
+              </Label>
+            </div>
+          ))}
         </div>
       </section>
 
