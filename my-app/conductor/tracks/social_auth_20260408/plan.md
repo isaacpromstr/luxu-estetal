@@ -1,7 +1,7 @@
 # Implementation Plan: Social Login and Registration
 
 ## Phase 1: Supabase Configuration & Database Setup
-- [ ] Task: Create `profiles` table and configure RLS
+- [x] Task: Create `profiles` table and configure RLS (0a3c175)
     - [ ] Write migration to create `profiles` table (id, full_name, avatar_url, email).
     - [ ] Set up RLS policies for owner-only access (select/update).
     - [ ] Create a Supabase function and trigger to automatically create a profile when a new user signs up via Auth.
