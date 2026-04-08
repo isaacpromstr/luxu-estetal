@@ -19,13 +19,13 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Location, Categorization & Amenities' (Protocol in workflow.md)
 
 ## Phase 3: Image Upload & Supabase Integration
-- [ ] Task: Implement multiple image upload component
-    - [ ] Write failing tests for image selection and preview.
-    - [ ] Implement file selection logic and UI.
-- [ ] Task: Integrate Supabase Storage for image uploads
-    - [ ] Write failing tests for the `uploadImages` utility function.
-    - [ ] Implement Supabase upload logic and error handling.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Image Upload & Supabase Integration' (Protocol in workflow.md)
+- [x] Task: Implement multiple image upload component 8a6dc82
+    - [x] Write failing tests for image selection and preview.
+    - [x] Implement file selection logic and UI.
+- [x] Task: Integrate Supabase Storage for image uploads 4e2f986
+    - [x] Write failing tests for the `uploadImages` utility function.
+    - [x] Implement Supabase upload logic and error handling.
+- [~] Task: Conductor - User Manual Verification 'Phase 3: Image Upload & Supabase Integration' (Protocol in workflow.md)
 
 ## Phase 4: Data Persistence & Edit Mode
 - [ ] Task: Implement form submission to Supabase `properties` table
