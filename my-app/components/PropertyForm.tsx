@@ -1,10 +1,11 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useRef } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { ImagePlus, X } from 'lucide-react'
 
 /**
  * Property Form Component
@@ -12,6 +13,9 @@ import { Checkbox } from '@/components/ui/checkbox'
  */
 export function PropertyForm() {
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([])
+  const [images, setImages] = useState<File[]>([])
+  const [imagePreviews, setImagePreviews] = useState<string[]>([])
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const amenitiesOptions = [
     'Gym', 'Pool', 'Spa', 'Parking', 'Backyard', 
@@ -25,6 +29,24 @@ export function PropertyForm() {
         ? prev.filter(a => a !== amenity) 
         : [...prev, amenity]
     )
+  }
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || [])
+    if (files.length === 0) return
+
+    setImages(prev => [...prev, ...files])
+
+    const newPreviews = files.map(file => URL.createObjectURL(file))
+    setImagePreviews(prev => [...prev, ...newPreviews])
+  }
+
+  const removeImage = (index: number) => {
+    setImages(prev => prev.filter((_, i) => i !== index))
+    setImagePreviews(prev => {
+      URL.revokeObjectURL(prev[index])
+      return prev.filter((_, i) => i !== index)
+    })
   }
 
   return (
@@ -157,6 +179,53 @@ export function PropertyForm() {
               </Label>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Image Upload Section */}
+      <section className="space-y-6">
+        <h2 className="text-xl font-semibold border-b pb-2">Property Images</h2>
+        
+        <div className="space-y-4">
+          <div 
+            onClick={() => fileInputRef.current?.click()}
+            className="border-2 border-dashed border-zinc-200 rounded-3xl p-12 flex flex-col items-center justify-center cursor-pointer hover:bg-zinc-50 transition-colors group"
+          >
+            <input 
+              type="file" 
+              ref={fileInputRef}
+              onChange={handleImageChange}
+              multiple 
+              accept="image/*" 
+              className="hidden" 
+            />
+            <div className="size-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+              <ImagePlus className="size-6" />
+            </div>
+            <p className="text-lg font-semibold">Upload Images</p>
+            <p className="text-sm text-muted-foreground mt-1">JPG, PNG or WebP up to 5MB</p>
+          </div>
+
+          {imagePreviews.length > 0 && (
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 mt-6">
+              {imagePreviews.map((preview, index) => (
+                <div key={index} className="relative aspect-square rounded-2xl overflow-hidden group border border-zinc-100">
+                  <img 
+                    src={preview} 
+                    alt={`Preview ${index}`} 
+                    className="w-full h-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeImage(index)}
+                    className="absolute top-2 right-2 size-8 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center text-zinc-900 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-500 hover:text-white"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

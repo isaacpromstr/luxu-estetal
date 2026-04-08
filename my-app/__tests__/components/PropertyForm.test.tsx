@@ -51,4 +51,12 @@ describe('PropertyForm', () => {
       expect(screen.getByText(new RegExp(`^${amenity}$`, 'i'))).toBeInTheDocument()
     })
   })
+
+  it('renders image upload section', () => {
+    render(<PropertyForm />)
+    
+    expect(screen.getByText(/Property Images/i)).toBeInTheDocument()
+    expect(screen.getByText(/Upload Images/i)).toBeInTheDocument()
+    expect(screen.getByText(/JPG, PNG or WebP up to 5MB/i)).toBeInTheDocument()
+  })
 })
