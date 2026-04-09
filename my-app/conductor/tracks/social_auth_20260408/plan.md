@@ -16,7 +16,7 @@
     - [ ] Implement logic to handle redirects and session persistence in the client.
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Login UI & OAuth Integration' (Protocol in workflow.md)
 
-## Phase 3: Profile Section Integration & Registration Logic
+## Phase 3: Profile Section Integration & Registration Logic [checkpoint: 0ff0397]
 - [x] Task: Update Navbar/Profile section to show Auth state (bc461a8)
     - [ ] Write failing test for switching between "Sign In" button and User Avatar based on session.
     - [ ] Implement session listener in `Navbar` to update UI automatically.
