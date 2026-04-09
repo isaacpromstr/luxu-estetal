@@ -31,6 +31,7 @@ BEGIN
 END;
 $$ language 'plpgsql';
 
+DROP TRIGGER IF EXISTS update_properties_updated_at ON public.properties;
 CREATE TRIGGER update_properties_updated_at
     BEFORE UPDATE ON public.properties
     FOR EACH ROW

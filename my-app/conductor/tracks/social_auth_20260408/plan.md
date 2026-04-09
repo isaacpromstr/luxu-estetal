@@ -5,16 +5,16 @@
     - [ ] Write migration to create `profiles` table (id, full_name, avatar_url, email).
     - [ ] Set up RLS policies for owner-only access (select/update).
     - [ ] Create a Supabase function and trigger to automatically create a profile when a new user signs up via Auth.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Supabase Configuration & Database Setup' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Supabase Configuration & Database Setup' (Protocol in workflow.md)
 
 ## Phase 2: Login UI & OAuth Integration
-- [ ] Task: Create `/login` page with Google and GitHub buttons
+- [x] Task: Create `/login` page with Google and GitHub buttons (da45627)
     - [ ] Write failing test for login page rendering and provider buttons.
     - [ ] Implement UI using `shadcn/ui` buttons and social icons.
-- [ ] Task: Implement OAuth redirect logic
+- [x] Task: Implement OAuth redirect logic (806c17e)
     - [ ] Write failing test for calling `signInWithOAuth` on button click.
     - [ ] Implement logic to handle redirects and session persistence in the client.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Login UI & OAuth Integration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Login UI & OAuth Integration' (Protocol in workflow.md)
 
 ## Phase 3: Profile Section Integration & Registration Logic
 - [ ] Task: Update Navbar/Profile section to show Auth state

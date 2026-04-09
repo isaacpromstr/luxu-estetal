@@ -31,7 +31,7 @@ VALUES
         'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80',
         'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80'
     ],
     '["Concierge", "Sky Lounge", "Infinity Pool"]'::JSONB,
     true
@@ -131,4 +131,5 @@ VALUES
     ],
     '["Private Dock", "Home Gym", "Smart Home"]'::JSONB,
     false
-);
+)
+ON CONFLICT (slug) DO NOTHING;
