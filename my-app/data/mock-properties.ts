@@ -19,7 +19,7 @@ const defaultAmenities: Amenity[] = [
 
 export const mockProperties: Property[] = [
   {
-    id: '1',
+    id: '550e8400-e29b-41d4-a716-446655440001',
     title: 'Modern Luxury Home in Palo Alto',
     description: 'Experience modern luxury in this architecturally stunning home located in the heart of Palo Alto. Designed with an emphasis on indoor-outdoor living, the residence features floor-to-ceiling glass walls that flood the interiors with natural light. The open-concept kitchen is equipped with top-of-the-line appliances and custom cabinetry, perfect for culinary enthusiasts. Retreat to the primary suite, a sanctuary of relaxation with a spa-inspired bath and private balcony.',
     location: {
@@ -62,7 +62,7 @@ export const mockProperties: Property[] = [
     createdAt: new Date().toISOString(),
   },
   {
-    id: '2',
+    id: '550e8400-e29b-41d4-a716-446655440002',
     title: 'Azure Heights Penthouse',
     description: 'A stunning penthouse with panoramic views of the city skyline. This residence offers the ultimate in urban living with high ceilings, floor-to-ceiling windows, and a private terrace overlooking the city.',
     location: {
@@ -100,14 +100,14 @@ export const mockProperties: Property[] = [
     isFavorite: false,
     createdAt: new Date().toISOString(),
   },
-  ...Array.from({ length: 23 }).map((_, i) => {
+  ...Array.from({ length: 6 }).map((_, i) => {
     const propertyType = (['House', 'Apartment', 'Villa', 'Penthouse'][(i % 4)]) as any;
     const category = (i % 2 === 0 ? 'Buy' : 'Rent') as 'Buy' | 'Rent';
-    const id = `${i + 3}`;
+    const id = `550e8400-e29b-41d4-a716-44665544000${i + 3}`;
 
     return {
       id,
-      title: `Property ${id}`,
+      title: `Property ${i + 3}`,
       description: `Detailed description for property ${id}. This beautiful ${propertyType.toLowerCase()} offers great value and modern features in a desirable neighborhood.`,
       location: {
         address: `${100 + i * 5} Maple Avenue`,

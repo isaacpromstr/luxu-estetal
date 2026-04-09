@@ -1,41 +1,42 @@
-import { createClient } from '@supabase/supabase-js'
 import * as dotenv from 'dotenv'
-import path from 'path'
+dotenv.config({ path: '.env.local' })
 
-// Load environment variables from .env.local
-dotenv.config({ path: path.resolve(process.cwd(), '.env.local') })
+import { createClient } from '@supabase/supabase-js'
+import { mockProperties } from './data/mock-properties'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.error('❌ Missing Supabase environment variables')
+  console.error('Missing Supabase environment variables in .env.local')
   process.exit(1)
 }
 
 const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
 async function verifyData() {
-  console.log('🔍 Verifying Supabase data retrieval...')
+  console.log('Checking properties in database...')
   
   const { data, error } = await supabase
     .from('properties')
-    .select('*')
-    .limit(5)
-
+    .select('id, title')
+  
   if (error) {
-    console.error('❌ Error fetching properties:', error.message)
-    process.exit(1)
+    console.error('Error fetching properties:', error)
+    return
   }
 
-  if (!data || data.length === 0) {
-    console.warn('⚠️ No properties found in the database.')
-  } else {
-    console.log(`✅ Successfully fetched ${data.length} properties:`)
-    data.forEach((property, index) => {
-      console.log(`${index + 1}. ${property.title} (${property.slug}) - $${property.price}`)
-    })
-  }
+  console.log(`Found ${data?.length || 0} properties in database.`)
+  
+  const dbIds = new Set((data || []).map(p => p.id))
+  
+  mockProperties.forEach(p => {
+    if (dbIds.has(p.id)) {
+      console.log(`✅ Property found: ${p.title} (${p.id})`)
+    } else {
+      console.log(`❌ Property MISSING: ${p.title} (${p.id})`)
+    }
+  })
 }
 
 verifyData()

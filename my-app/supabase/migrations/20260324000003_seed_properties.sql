@@ -1,10 +1,11 @@
 -- Seed properties table with 8 featured listings
 INSERT INTO public.properties (
-    title, slug, description, price, type, status, address, city, state, 
+    id, title, slug, description, price, type, status, address, city, state, 
     latitude, longitude, beds, baths, sqft, images, amenities, featured
 )
 VALUES 
 (
+    '550e8400-e29b-41d4-a716-446655440001',
     'Modern Luxury Home in Palo Alto', 
     'modern-luxury-home-palo-alto',
     'Experience modern luxury in this architecturally stunning home located in the heart of Palo Alto. Designed with an emphasis on indoor-outdoor living, the residence features floor-to-ceiling glass walls that flood the interiors with natural light.',
@@ -21,6 +22,7 @@ VALUES
     true
 ),
 (
+    '550e8400-e29b-41d4-a716-446655440002',
     'Azure Heights Penthouse', 
     'azure-heights-penthouse',
     'A stunning penthouse with panoramic views of the city skyline. This residence offers the ultimate in urban living with high ceilings, floor-to-ceiling windows, and a private terrace overlooking the city.',
@@ -37,6 +39,7 @@ VALUES
     true
 ),
 (
+    '550e8400-e29b-41d4-a716-446655440003',
     'Ocean View Villa', 
     'ocean-view-villa-malibu',
     'Experience the best of Malibu living in this breathtaking oceanfront villa. Features an expansive deck and private beach access.',
@@ -53,6 +56,7 @@ VALUES
     true
 ),
 (
+    '550e8400-e29b-41d4-a716-446655440004',
     'Industrial Chic Loft', 
     'industrial-chic-loft-brooklyn',
     'A beautifully converted industrial space in Brooklyn. High ceilings, exposed brick, and modern finishes.',
@@ -69,6 +73,7 @@ VALUES
     false
 ),
 (
+    '550e8400-e29b-41d4-a716-446655440005',
     'Alpine Retreat Chalet', 
     'alpine-retreat-chalet-aspen',
     'Luxurious mountain retreat in the heart of Aspen. Perfect for ski-in/ski-out access and cozy winter evenings.',
@@ -85,6 +90,7 @@ VALUES
     true
 ),
 (
+    '550e8400-e29b-41d4-a716-446655440006',
     'Modernist Desert Oasis', 
     'modernist-desert-oasis-palm-springs',
     'Stunning mid-century modern oasis in Palm Springs. Featuring iconic architecture and a private pool.',
@@ -101,6 +107,7 @@ VALUES
     false
 ),
 (
+    '550e8400-e29b-41d4-a716-446655440007',
     'Tudor Revival Manor', 
     'tudor-revival-manor-greenwich',
     'Elegant Tudor Revival estate in Greenwich. Manicured gardens and classic architectural details.',
@@ -117,6 +124,7 @@ VALUES
     true
 ),
 (
+    '550e8400-e29b-41d4-a716-446655440008',
     'Lakefront Modern Estate', 
     'lakefront-modern-estate-seattle',
     'Contemporary lakefront estate with private dock and expansive views of Lake Washington.',

@@ -215,7 +215,12 @@ export async function addFavorite(userId: string, propertyId: string): Promise<v
   if (error) {
     // If it's a unique constraint violation, it's already a favorite, so we ignore
     if (error.code === '23505') return
-    console.error('Error adding favorite:', error)
+    console.error('Error adding favorite:', {
+      message: error.message,
+      code: error.code,
+      details: error.details,
+      hint: error.hint
+    })
     throw error
   }
 }
@@ -231,7 +236,12 @@ export async function removeFavorite(userId: string, propertyId: string): Promis
     .eq('property_id', propertyId)
 
   if (error) {
-    console.error('Error removing favorite:', error)
+    console.error('Error removing favorite:', {
+      message: error.message,
+      code: error.code,
+      details: error.details,
+      hint: error.hint
+    })
     throw error
   }
 }
@@ -327,6 +337,19 @@ export async function fetchAllProperties(): Promise<Property[]> {
  * Helper function to map database record to Property type.
  */
 function mapDbToProperty(data: any): Property {
+  // Handle amenities which might be a JSON string or already an array (Supabase often auto-parses JSONB)
+  let amenitiesList: string[] = []
+  try {
+    if (Array.isArray(data.amenities)) {
+      amenitiesList = data.amenities
+    } else if (typeof data.amenities === 'string') {
+      amenitiesList = JSON.parse(data.amenities)
+    }
+  } catch (e) {
+    console.error('Error parsing amenities:', e, data.amenities)
+    amenitiesList = []
+  }
+
   return {
     id: data.id,
     title: data.title,
@@ -344,7 +367,7 @@ function mapDbToProperty(data: any): Property {
     baths: data.baths || 0,
     area: data.sqft || 0,
     images: data.images || [],
-    amenities: (JSON.parse(data.amenities || '[]') as string[]).map(name => ({ id: name.toLowerCase().replace(/ /g, '-'), name })),
+    amenities: amenitiesList.map(name => ({ id: name.toLowerCase().replace(/ /g, '-'), name })),
     createdAt: data.created_at,
     ownerId: data.owner_id || 'agent1', // Fallback to agent1 if column missing
     agent: { id: 'agent1', name: 'John Doe', avatarUrl: '/agent1.jpg', rating: 4.5, isTopRated: true },

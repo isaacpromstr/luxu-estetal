@@ -52,7 +52,18 @@ export function useFavorites() {
   }, [loadFavorites])
 
   const toggleFavorite = async (propertyId: string) => {
-    if (!userId) return
+    if (!userId) {
+      alert('Debes iniciar sesión para guardar favoritos.')
+      return
+    }
+
+    // Basic UUID validation to prevent API errors with mock data
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+    if (!uuidRegex.test(propertyId)) {
+      console.warn('Cannot favorite mock property with invalid UUID:', propertyId)
+      alert(`ID de propiedad inválido: ${propertyId}. Esta es una propiedad de prueba.`)
+      return
+    }
 
     const isFav = favorites.some(p => p.id === propertyId)
 
@@ -62,13 +73,18 @@ export function useFavorites() {
         setFavorites(prev => prev.filter(p => p.id !== propertyId))
       } else {
         await addFavorite(userId, propertyId)
-        // In a real app, we'd probably want to fetch the property details to add it to the list
-        // Or just let the page re-render if it's already there.
-        // For now, we'll just re-fetch the whole list to be safe and simple.
+        // Optimistically update or re-fetch
         await loadFavorites(userId)
       }
-    } catch (error) {
-      console.error('Error toggling favorite:', error)
+    } catch (error: any) {
+      console.error('Error toggling favorite:', {
+        message: error.message,
+        code: error.code,
+        details: error.details,
+        hint: error.hint,
+        error
+      })
+      alert(`Hubo un error: ${error.message || 'Error desconocido'}. Por favor intenta de nuevo.`)
     }
   }
 
