@@ -1,0 +1,40 @@
+# Implementation Plan: Favorites List Screen (Saved Homes)
+
+## Phase 1: Database & Data Access Layer
+1.  **[ ] Task: Database Schema Update**
+    - [ ] Create migration file for `favorites` table (id, user_id, property_id, created_at).
+    - [ ] Setup RLS (Row Level Security) policies to ensure users only see their own favorites.
+2.  **[ ] Task: API Functions Implementation**
+    - [ ] Implement `fetchFavorites` in `lib/api.ts`.
+    - [ ] Implement `addFavorite` and `removeFavorite` in `lib/api.ts`.
+    - [ ] Write unit tests for these API functions.
+3.  **[ ] Task: Conductor - User Manual Verification 'Data Access Layer' (Protocol in workflow.md)**
+
+## Phase 2: State Management & Component Updates
+1.  **[ ] Task: Custom Hook for Favorites**
+    - [ ] Create `hooks/useFavorites.ts` to manage fetching and toggling logic globally.
+    - [ ] Write unit tests for the hook.
+2.  **[ ] Task: Update PropertyCard Component**
+    - [ ] Add favorite heart toggle to `PropertyCard`.
+    - [ ] Connect the heart toggle to `useFavorites` hook.
+    - [ ] Ensure visual feedback (active/inactive state).
+3.  **[ ] Task: Conductor - User Manual Verification 'Favorites Interaction' (Protocol in workflow.md)**
+
+## Phase 3: Saved Homes Page Development
+1.  **[ ] Task: Page Layout & Routing**
+    - [ ] Create `app/saved/page.tsx` with authentication protection.
+    - [ ] Implement the header and empty state according to PRD designs.
+2.  **[ ] Task: List/Grid Views & Controls**
+    - [ ] Add toggle for Grid vs List view.
+    - [ ] Implement filtering (Buy/Rent) and sorting.
+    - [ ] Map favorite data to property listings.
+3.  **[ ] Task: Conductor - User Manual Verification 'Saved Homes UI' (Protocol in workflow.md)**
+
+## Phase 4: Integration & Polish
+1.  **[ ] Task: Navigation Updates**
+    - [ ] Update `Navbar` to link "Saved Homes" correctly to `/saved`.
+    - [ ] Ensure consistent favorite state across the app.
+2.  **[ ] Task: Final QA & Cleanup**
+    - [ ] Verify responsive behavior on mobile.
+    - [ ] Perform cross-browser testing for the Grid/List toggle.
+3.  **[ ] Task: Conductor - User Manual Verification 'Full Integration' (Protocol in workflow.md)**

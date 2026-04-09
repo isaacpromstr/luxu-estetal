@@ -7,3 +7,8 @@
 
 - [x] **Track: Add/Edit Property Form**
 *Link: [./tracks/prop_form_20260407/](./tracks/prop_form_20260407/)*
+
+---
+
+- [ ] **Track: Implement Favorites List Screen (Saved Homes)**
+*Link: [./tracks/favorites_list_20260408/](./tracks/favorites_list_20260408/)*

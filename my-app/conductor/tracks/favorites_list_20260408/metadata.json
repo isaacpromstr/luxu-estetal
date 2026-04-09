@@ -1,0 +1,8 @@
+{
+  "track_id": "favorites_list_20260408",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-04-08T23:15:00Z",
+  "updated_at": "2026-04-08T23:15:00Z",
+  "description": "Implement Favorites List Screen (Saved Homes) with Supabase persistence and personalized lists per user."
+}
