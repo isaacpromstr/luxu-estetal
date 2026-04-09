@@ -21,6 +21,11 @@ To provide a seamless property management and discovery experience across deskto
     - **Creation & Modification:** A comprehensive single-page form for adding and editing properties with validation.
     - **Integrated Storage:** Direct integration with Supabase Storage for multiple image uploads and URL management.
     - **Quick Actions:** Easy access to edit and delete actions directly from the owner dashboard.
+- **Roles & Account Management:**
+    - **Granular Role System:** Multi-tier access control including Owner, Administrator, Agent, Broker, Repairman, and Viewer roles.
+    - **Admin User Directory:** A centralized dashboard for platform owners and admins to oversee all registered users, monitor performance metrics (sales, listings), and manage account statuses.
+    - **Account Suspension:** Robust safety system allowing administrators to temporarily suspend user access, providing a dedicated support channel for appeals.
+    - **Owner-Exclusive Actions:** Critical operations like administrative role assignments and global system overrides are reserved for the platform owner.
 - **Dual-Interface Management:**
     - **Web-First (Next.js):** The primary user-facing platform for searching and interacting with listings.
     - **Desktop (WinUI 3):** An administrative tool for property managers to handle backend data and system configurations.

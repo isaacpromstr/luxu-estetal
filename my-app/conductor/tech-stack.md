@@ -26,5 +26,9 @@
     - **Supabase:** Backend-as-a-Service providing PostgreSQL database, authentication, and storage.
     - **Supabase Auth:** OAuth integration (Google, GitHub) with PKCE flow.
     - **Supabase JS Client:** For data fetching and real-time updates.
+- **Authorization & RLS:**
+    - **Advanced Row Level Security (RLS):** Policies enforced based on user email (Owner) and assigned roles (`admin`, `agent`, etc.) to protect profile data and property management actions.
+    - **Role-Based Access Control (RBAC):** Hierarchical permission model implemented across both client-side components and Supabase database policies.
+    - **Real-time Status Monitoring:** Integrated account status checks to restrict access for suspended users globally.
 - **Architecture:** Server-side rendering (SSR) and Client-side components.
     - **Auth Callbacks:** Server-side Route Handlers for secure session exchange.
