@@ -7,7 +7,7 @@
     - [ ] Create a Supabase function and trigger to automatically create a profile when a new user signs up via Auth.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Supabase Configuration & Database Setup' (Protocol in workflow.md)
 
-## Phase 2: Login UI & OAuth Integration
+## Phase 2: Login UI & OAuth Integration [checkpoint: 83329ba]
 - [x] Task: Create `/login` page with Google and GitHub buttons (da45627)
     - [ ] Write failing test for login page rendering and provider buttons.
     - [ ] Implement UI using `shadcn/ui` buttons and social icons.
