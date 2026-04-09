@@ -13,7 +13,11 @@ To provide a seamless property management and discovery experience across deskto
 ## Core Features
 - **Discovery & Listing:** A functional Web MVP with a powerful property search engine, advanced filters (price, type, beds), and comprehensive property detail screens with image galleries and inquiry forms.
 - **User Experience:** Personalized user profiles, favorites lists, and an integrated system for scheduling property visits.
-- **Property Management:** A dedicated dashboard for property owners to view and manage their own listings, including:
+- **Authentication & Registration:**
+    - **Social Login:** Secure sign-in using Google and GitHub via Supabase Auth.
+    - **Automatic Profiling:** Seamless user registration with automatic profile creation upon first login.
+- **Property Management:**
+ A dedicated dashboard for property owners to view and manage their own listings, including:
     - **Creation & Modification:** A comprehensive single-page form for adding and editing properties with validation.
     - **Integrated Storage:** Direct integration with Supabase Storage for multiple image uploads and URL management.
     - **Quick Actions:** Easy access to edit and delete actions directly from the owner dashboard.

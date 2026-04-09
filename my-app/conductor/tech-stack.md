@@ -24,5 +24,7 @@
         - `zod`: TypeScript-first schema declaration and validation.
 - **Data & Infrastructure:**
     - **Supabase:** Backend-as-a-Service providing PostgreSQL database, authentication, and storage.
+    - **Supabase Auth:** OAuth integration (Google, GitHub) with PKCE flow.
     - **Supabase JS Client:** For data fetching and real-time updates.
 - **Architecture:** Server-side rendering (SSR) and Client-side components.
+    - **Auth Callbacks:** Server-side Route Handlers for secure session exchange.
