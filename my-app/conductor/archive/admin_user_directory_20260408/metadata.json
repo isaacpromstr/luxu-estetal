@@ -1,0 +1,8 @@
+{
+  "track_id": "admin_user_directory_20260408",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-04-08T12:00:00Z",
+  "updated_at": "2026-04-08T12:00:00Z",
+  "description": "Panel exclusivo de gestión de usuarios para el propietario y administradores con buscador global y control de roles."
+}
