@@ -25,7 +25,7 @@
     - [ ] Verify that the trigger created in Phase 1 correctly populates the `profiles` table.
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Profile Section Integration & Registration Logic' (Protocol in workflow.md)
 
-## Phase 4: Final Polish & UX
+## Phase 4: Final Polish & UX [checkpoint: c34f38c]
 - [x] Task: Implement Logout functionality (2e6139f)
     - [ ] Write failing test for the logout action and redirection.
     - [ ] Implement `signOut` and redirect user to Home page.
