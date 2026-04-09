@@ -26,10 +26,10 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 3: Profile Section Integration & Registration Logic' (Protocol in workflow.md)
 
 ## Phase 4: Final Polish & UX
-- [ ] Task: Implement Logout functionality
+- [x] Task: Implement Logout functionality (2e6139f)
     - [ ] Write failing test for the logout action and redirection.
     - [ ] Implement `signOut` and redirect user to Home page.
-- [ ] Task: Add loading states and error handling
+- [x] Task: Add loading states and error handling (1113148)
     - [ ] Implement visual feedback (skeletons or spinners) during the auth transition.
     - [ ] Verify form responsiveness and UX on mobile devices.
-- [ ] Task: Conductor - User Manual Verification 'Phase 4: Final Polish & UX' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 4: Final Polish & UX' (Protocol in workflow.md)
