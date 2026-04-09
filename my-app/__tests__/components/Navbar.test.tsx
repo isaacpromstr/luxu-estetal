@@ -8,6 +8,7 @@ vi.mock('@/lib/supabase', () => ({
   supabase: {
     auth: {
       getSession: vi.fn(),
+      signOut: vi.fn(),
       onAuthStateChange: vi.fn(() => ({
         data: { subscription: { unsubscribe: vi.fn() } },
       })),
@@ -23,6 +24,7 @@ describe('Navbar', () => {
       data: { session: null },
       error: null,
     })
+    vi.mocked(supabase.auth.signOut).mockResolvedValue({ error: null })
   })
 
   it('renders the brand logo', () => {
@@ -73,5 +75,32 @@ describe('Navbar', () => {
     
     // Optionally check for user name if displayed
     // expect(screen.getByText(/Test User/i)).toBeInTheDocument()
+  })
+
+  it('calls signOut when logout button is clicked', async () => {
+    // Mock authenticated session
+    vi.mocked(supabase.auth.getSession).mockResolvedValue({
+      data: {
+        session: {
+          user: {
+            id: 'user-123',
+            email: 'test@example.com',
+            user_metadata: {
+              full_name: 'Test User'
+            }
+          }
+        } as any
+      },
+      error: null,
+    })
+
+    const { fireEvent } = await import('@testing-library/react')
+    render(<Navbar />)
+    
+    // Find logout button - it might be inside a dropdown, but for now I'll assume it's visible or findable
+    const logoutButton = await screen.findByRole('button', { name: /logout/i })
+    fireEvent.click(logoutButton)
+    
+    expect(supabase.auth.signOut).toHaveBeenCalled()
   })
 })

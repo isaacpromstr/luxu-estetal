@@ -29,6 +29,10 @@ export function Navbar() {
     }
   }, [])
 
+  const handleLogout = async () => {
+    await supabase.auth.signOut()
+  }
+
   return (
     <nav className="flex items-center justify-between px-4 md:px-8 py-5 bg-background sticky top-0 z-50">
       {/* Logo */}
@@ -71,14 +75,19 @@ export function Navbar() {
         {!loading && (
           <>
             {session ? (
-              <Button variant="ghost" size="icon" className="rounded-full ring-1 ring-zinc-200 p-0.5 hover:bg-muted" aria-label="Profile">
-                <Avatar className="size-9">
-                  <AvatarImage src={session.user.user_metadata.avatar_url} alt={session.user.user_metadata.full_name || 'User'} />
-                  <AvatarFallback className="bg-orange-100 text-orange-800">
-                    <User className="size-5" />
-                  </AvatarFallback>
-                </Avatar>
-              </Button>
+              <div className="flex items-center gap-4">
+                <Button variant="ghost" size="icon" className="rounded-full ring-1 ring-zinc-200 p-0.5 hover:bg-muted" aria-label="Profile">
+                  <Avatar className="size-9">
+                    <AvatarImage src={session.user.user_metadata.avatar_url} alt={session.user.user_metadata.full_name || 'User'} />
+                    <AvatarFallback className="bg-orange-100 text-orange-800">
+                      <User className="size-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                </Button>
+                <Button variant="outline" size="sm" className="rounded-full" onClick={handleLogout} aria-label="Logout">
+                  Logout
+                </Button>
+              </div>
             ) : (
               <Button variant="default" className="rounded-full px-6">
                 <Link href="/login">Sign In</Link>
