@@ -11,7 +11,7 @@
 3.  **[x] Task: Conductor - User Manual Verification 'Data Access Layer' (Protocol in workflow.md)** [3f48f69]
 
 ## Phase 2: State Management & Component Updates
-1.  **[ ] Task: Custom Hook for Favorites**
+1.  **[x] Task: Custom Hook for Favorites** [a41a20d]
     - [ ] Create `hooks/useFavorites.ts` to manage fetching and toggling logic globally.
     - [ ] Write unit tests for the hook.
 2.  **[ ] Task: Update PropertyCard Component**
