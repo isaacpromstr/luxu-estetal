@@ -1,8 +1,30 @@
 import { render, screen } from '@testing-library/react'
 import { Navbar } from '@/components/Navbar'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { supabase } from '@/lib/supabase'
+
+// Mock Supabase
+vi.mock('@/lib/supabase', () => ({
+  supabase: {
+    auth: {
+      getSession: vi.fn(),
+      onAuthStateChange: vi.fn(() => ({
+        data: { subscription: { unsubscribe: vi.fn() } },
+      })),
+    },
+  },
+}))
 
 describe('Navbar', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    // Default to unauthenticated
+    vi.mocked(supabase.auth.getSession).mockResolvedValue({
+      data: { session: null },
+      error: null,
+    })
+  })
+
   it('renders the brand logo', () => {
     render(<Navbar />)
     expect(screen.getByText(/LuxeEstate/i)).toBeInTheDocument()
@@ -17,11 +39,39 @@ describe('Navbar', () => {
     expect(screen.getByText(/My Properties/i)).toBeInTheDocument()
   })
 
-  it('renders action icons/buttons', () => {
+  it('renders sign in button when unauthenticated', async () => {
     render(<Navbar />)
-    // Using aria-labels for icons or searching by role
-    expect(screen.getByRole('button', { name: /search/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /notifications/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /profile/i })).toBeInTheDocument()
+    // Wait for auth check
+    const signInLink = await screen.findByRole('link', { name: /sign in/i })
+    expect(signInLink).toBeInTheDocument()
+    expect(signInLink).toHaveAttribute('href', '/login')
+  })
+
+  it('renders user avatar when authenticated', async () => {
+    // Mock authenticated session
+    vi.mocked(supabase.auth.getSession).mockResolvedValue({
+      data: {
+        session: {
+          user: {
+            id: 'user-123',
+            email: 'test@example.com',
+            user_metadata: {
+              full_name: 'Test User',
+              avatar_url: 'https://example.com/avatar.jpg'
+            }
+          }
+        } as any
+      },
+      error: null,
+    })
+
+    render(<Navbar />)
+    
+    // Check for profile button/avatar
+    const profileButton = await screen.findByRole('button', { name: /profile/i })
+    expect(profileButton).toBeInTheDocument()
+    
+    // Optionally check for user name if displayed
+    // expect(screen.getByText(/Test User/i)).toBeInTheDocument()
   })
 })

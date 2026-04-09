@@ -1,12 +1,34 @@
 'use client'
 
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Search, Bell, User } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { supabase } from '@/lib/supabase'
+import { Session } from '@supabase/supabase-js'
 
 export function Navbar() {
+  const [session, setSession] = useState<Session | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    // Get initial session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session)
+      setLoading(false)
+    })
+
+    // Listen for auth changes
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session)
+    })
+
+    return () => {
+      subscription.unsubscribe()
+    }
+  }, [])
+
   return (
     <nav className="flex items-center justify-between px-4 md:px-8 py-5 bg-background sticky top-0 z-50">
       {/* Logo */}
@@ -36,21 +58,34 @@ export function Navbar() {
         </Link>
       </div>
 
-      {/* Actions */}
+      {/* Action Icons & Profile */}
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" aria-label="Search" className="rounded-full hover:bg-muted">
+        <Button variant="ghost" size="icon" className="rounded-full hover:bg-muted" aria-label="Search">
           <Search className="size-5 text-foreground" />
         </Button>
-        <Button variant="ghost" size="icon" aria-label="Notifications" className="relative rounded-full hover:bg-muted">
+        <Button variant="ghost" size="icon" className="relative rounded-full hover:bg-muted" aria-label="Notifications">
           <Bell className="size-5 text-foreground" />
           <span className="absolute top-2 right-2.5 size-2 bg-red-500 rounded-full border-2 border-background"></span>
         </Button>
-        <Button variant="ghost" size="icon" aria-label="Profile" className="rounded-full ring-1 ring-zinc-200 p-0.5">
-          <Avatar className="size-9">
-            <AvatarImage src="/avatar-placeholder.png" alt="User" />
-            <AvatarFallback className="bg-orange-100 text-orange-800"><User className="size-5" /></AvatarFallback>
-          </Avatar>
-        </Button>
+        
+        {!loading && (
+          <>
+            {session ? (
+              <Button variant="ghost" size="icon" className="rounded-full ring-1 ring-zinc-200 p-0.5 hover:bg-muted" aria-label="Profile">
+                <Avatar className="size-9">
+                  <AvatarImage src={session.user.user_metadata.avatar_url} alt={session.user.user_metadata.full_name || 'User'} />
+                  <AvatarFallback className="bg-orange-100 text-orange-800">
+                    <User className="size-5" />
+                  </AvatarFallback>
+                </Avatar>
+              </Button>
+            ) : (
+              <Button asChild variant="default" className="rounded-full px-6">
+                <Link href="/login">Sign In</Link>
+              </Button>
+            )}
+          </>
+        )}
       </div>
     </nav>
   )
