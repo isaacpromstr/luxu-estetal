@@ -4,7 +4,7 @@
 1.  **[x] Task: Database Schema Update** [2d92e1b]
     - [ ] Create migration file for `favorites` table (id, user_id, property_id, created_at).
     - [ ] Setup RLS (Row Level Security) policies to ensure users only see their own favorites.
-2.  **[ ] Task: API Functions Implementation**
+2.  **[x] Task: API Functions Implementation** [2acc99c]
     - [ ] Implement `fetchFavorites` in `lib/api.ts`.
     - [ ] Implement `addFavorite` and `removeFavorite` in `lib/api.ts`.
     - [ ] Write unit tests for these API functions.
