@@ -1,6 +1,6 @@
 # Implementation Plan: Favorites List Screen (Saved Homes)
 
-## Phase 1: Database & Data Access Layer
+## Phase 1: Database & Data Access Layer [checkpoint: 3f48f69]
 1.  **[x] Task: Database Schema Update** [2d92e1b]
     - [ ] Create migration file for `favorites` table (id, user_id, property_id, created_at).
     - [ ] Setup RLS (Row Level Security) policies to ensure users only see their own favorites.
@@ -8,7 +8,7 @@
     - [ ] Implement `fetchFavorites` in `lib/api.ts`.
     - [ ] Implement `addFavorite` and `removeFavorite` in `lib/api.ts`.
     - [ ] Write unit tests for these API functions.
-3.  **[~] Task: Conductor - User Manual Verification 'Data Access Layer' (Protocol in workflow.md)**
+3.  **[x] Task: Conductor - User Manual Verification 'Data Access Layer' (Protocol in workflow.md)** [3f48f69]
 
 ## Phase 2: State Management & Component Updates
 1.  **[ ] Task: Custom Hook for Favorites**
