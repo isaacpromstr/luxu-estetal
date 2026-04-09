@@ -14,7 +14,7 @@
 1.  **[x] Task: Custom Hook for Favorites** [a41a20d]
     - [ ] Create `hooks/useFavorites.ts` to manage fetching and toggling logic globally.
     - [ ] Write unit tests for the hook.
-2.  **[ ] Task: Update PropertyCard Component**
+2.  **[x] Task: Update PropertyCard Component** [e5f1d93]
     - [ ] Add favorite heart toggle to `PropertyCard`.
     - [ ] Connect the heart toggle to `useFavorites` hook.
     - [ ] Ensure visual feedback (active/inactive state).
