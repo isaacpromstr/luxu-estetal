@@ -36,8 +36,9 @@ describe('api service', () => {
   describe('fetchPropertyById', () => {
     it('should return a mapped property when given a valid ID', async () => {
       const { supabase } = await import('@/lib/supabase')
+      const mockId = '550e8400-e29b-41d4-a716-446655440000'
       const mockDbProperty = {
-        id: '1',
+        id: mockId,
         title: 'Villa Test',
         description: 'Desc',
         price: 100000,
@@ -63,15 +64,16 @@ describe('api service', () => {
         select: mockSelect,
       } as any)
 
-      const property = await fetchPropertyById('1')
+      const property = await fetchPropertyById(mockId)
       expect(property).toBeDefined()
-      expect(property?.id).toBe('1')
+      expect(property?.id).toBe(mockId)
       expect(property?.title).toBe('Villa Test')
       expect(property?.amenities[0].name).toBe('Pool')
     })
 
     it('should return undefined when property is not found', async () => {
       const { supabase } = await import('@/lib/supabase')
+      const mockId = '550e8400-e29b-41d4-a716-446655440001'
       const mockSingle = vi.fn().mockResolvedValue({ data: null, error: { code: 'PGRST116' } })
       const mockEq = vi.fn().mockReturnValue({ single: mockSingle })
       const mockSelect = vi.fn().mockReturnValue({ eq: mockEq })
@@ -80,7 +82,7 @@ describe('api service', () => {
         select: mockSelect,
       } as any)
 
-      const property = await fetchPropertyById('non-existent')
+      const property = await fetchPropertyById(mockId)
       expect(property).toBeUndefined()
     })
   })
@@ -120,6 +122,13 @@ describe('api service', () => {
   describe('createProperty', () => {
     it('should insert a new property and return the created record', async () => {
       const { supabase } = await import('@/lib/supabase')
+      
+      // Mock session for createProperty
+      vi.mocked(supabase.auth.getSession).mockResolvedValue({
+        data: { session: { user: { id: 'test-user' } } as any },
+        error: null
+      })
+
       const mockPropertyData: Partial<Property> = {
         title: 'New Luxury Villa',
         description: 'A beautiful villa',
@@ -180,6 +189,13 @@ describe('api service', () => {
 
     it('should throw an error if insertion fails', async () => {
       const { supabase } = await import('@/lib/supabase')
+      
+      // Mock session for createProperty
+      vi.mocked(supabase.auth.getSession).mockResolvedValue({
+        data: { session: { user: { id: 'test-user' } } as any },
+        error: null
+      })
+
       const mockSingle = vi.fn().mockResolvedValue({ data: null, error: new Error('Database error') })
       const mockSelect = vi.fn().mockReturnValue({ single: mockSingle })
       const mockInsert = vi.fn().mockReturnValue({ select: mockSelect })

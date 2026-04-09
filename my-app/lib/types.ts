@@ -1,3 +1,19 @@
+export type UserRole = 'admin' | 'agent' | 'broker' | 'repairman' | 'viewer';
+export type UserStatus = 'active' | 'suspended';
+
+export interface UserProfile {
+  id: string;
+  updatedAt?: string;
+  fullName: string;
+  avatarUrl: string;
+  email: string;
+  role: UserRole;
+  status: UserStatus;
+  totalSales: number;
+  propertiesSold: number;
+  isConnected?: boolean;
+}
+
 export interface Agent {
   id: string;
   name: string;

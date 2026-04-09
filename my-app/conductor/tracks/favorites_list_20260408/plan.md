@@ -8,7 +8,7 @@
     - [ ] Implement `fetchFavorites` in `lib/api.ts`.
     - [ ] Implement `addFavorite` and `removeFavorite` in `lib/api.ts`.
     - [ ] Write unit tests for these API functions.
-3.  **[ ] Task: Conductor - User Manual Verification 'Data Access Layer' (Protocol in workflow.md)**
+3.  **[~] Task: Conductor - User Manual Verification 'Data Access Layer' (Protocol in workflow.md)**
 
 ## Phase 2: State Management & Component Updates
 1.  **[ ] Task: Custom Hook for Favorites**

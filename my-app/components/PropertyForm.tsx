@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { ImagePlus, X, Loader2 } from 'lucide-react'
 import { createProperty, updateProperty, uploadImages, Property } from '@/lib/api'
+import { Session } from '@supabase/supabase-js'
 
 // Define validation schema
 const propertySchema = z.object({
@@ -30,13 +31,14 @@ type PropertyFormData = z.infer<typeof propertySchema>
 
 interface PropertyFormProps {
   property?: Property
+  session?: Session | null
 }
 
 /**
  * Property Form Component
  * Handles input for property basic info, location, features, and images.
  */
-export function PropertyForm({ property }: PropertyFormProps) {
+export function PropertyForm({ property, session }: PropertyFormProps) {
   const router = useRouter()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const isEditMode = !!property
@@ -143,6 +145,7 @@ export function PropertyForm({ property }: PropertyFormProps) {
         baths: data.baths,
         images: finalImages,
         amenities: selectedAmenities.map(name => ({ id: name.toLowerCase().replace(/ /g, '-'), name })),
+        ownerId: session?.user?.id, // Explicitly pass the current user's ID
       }
 
       // 4. Save to database

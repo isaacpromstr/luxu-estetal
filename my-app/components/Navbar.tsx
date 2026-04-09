@@ -2,37 +2,92 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Search, Bell, User } from 'lucide-react'
+import { Search, Bell, User, Shield } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { supabase } from '@/lib/supabase'
 import { Session } from '@supabase/supabase-js'
 import { Skeleton } from '@/components/ui/skeleton'
+import { fetchUserProfiles } from '@/lib/api'
+import { usePathname, useRouter } from 'next/navigation'
 
 export function Navbar() {
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
+  const pathname = usePathname()
+  const router = useRouter()
 
   useEffect(() => {
+    let profileSubscription: any = null
+
     // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    supabase.auth.getSession().then(async ({ data: { session } }) => {
       setSession(session)
+      
+      if (session) {
+        const profiles = await fetchUserProfiles(session.user.id)
+        if (profiles.length > 0) {
+          if (profiles[0].status === 'suspended' && pathname !== '/suspended') {
+            router.push('/suspended')
+          }
+
+          // REAL-TIME: Listen for changes to THIS user's profile
+          profileSubscription = supabase
+            .channel(`profile:${session.user.id}`)
+            .on(
+              'postgres_changes',
+              {
+                event: 'UPDATE',
+                schema: 'public',
+                table: 'profiles',
+                filter: `id=eq.${session.user.id}`
+              },
+              (payload) => {
+                if (payload.new.status === 'suspended' && pathname !== '/suspended') {
+                  router.push('/suspended')
+                }
+              }
+            )
+            .subscribe()
+        }
+      }
+      
       setLoading(false)
     })
 
     // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       setSession(session)
+      
+      // Cleanup old subscription on sign out
+      if (event === 'SIGNED_OUT' && profileSubscription) {
+        supabase.removeChannel(profileSubscription)
+      }
+
+      if (session && pathname !== '/suspended') {
+        const profiles = await fetchUserProfiles(session.user.id)
+        if (profiles.length > 0 && profiles[0].status === 'suspended') {
+          router.push('/suspended')
+        }
+      }
     })
 
     return () => {
       subscription.unsubscribe()
+      if (profileSubscription) {
+        supabase.removeChannel(profileSubscription)
+      }
     }
-  }, [])
+  }, [pathname, router])
 
   const handleLogout = async () => {
     await supabase.auth.signOut()
+    window.location.href = '/'
   }
+
+  const isOwner = session?.user.email === 'isaac.jz2007@gmail.com'
+  // Note: We don't have the role here unless we fetch it, but we can show it for the owner email immediately
+  // and for admins once they are verified.
 
   return (
     <nav className="flex items-center justify-between px-4 md:px-8 py-5 bg-background sticky top-0 z-50">
@@ -46,7 +101,7 @@ export function Navbar() {
 
       {/* Navigation Links - Centered */}
       <div className="hidden md:flex items-center gap-10">
-        <Link href="/buy" className="text-[15px] font-semibold text-foreground border-b-2 border-primary pb-1">
+        <Link href="/" className="text-[15px] font-semibold text-foreground border-b-2 border-primary pb-1">
           Buy
         </Link>
         <Link href="/rent" className="text-[15px] font-medium text-muted-foreground hover:text-foreground transition-colors pb-1 border-b-2 border-transparent">
@@ -61,6 +116,12 @@ export function Navbar() {
         <Link href="/dashboard/properties" className="text-[15px] font-medium text-muted-foreground hover:text-foreground transition-colors pb-1 border-b-2 border-transparent">
           My Properties
         </Link>
+        {isOwner && (
+          <Link href="/dashboard/users" className="text-[15px] font-bold text-orange-600 hover:text-orange-700 transition-colors pb-1 border-b-2 border-transparent flex items-center gap-1">
+            <Shield className="size-4" />
+            Users
+          </Link>
+        )}
       </div>
 
       {/* Action Icons & Profile */}

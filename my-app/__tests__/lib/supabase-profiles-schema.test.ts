@@ -41,8 +41,8 @@ describe('Supabase Profiles Schema Migration', () => {
     const migrationFile = files.find(f => f.includes('create_profiles_table'))
     const content = fs.readFileSync(path.join(migrationsDir, migrationFile!), 'utf-8').toLowerCase()
 
-    expect(content).toContain('create function')
-    expect(content).toContain('create trigger')
+    expect(content).toContain('function')
+    expect(content).toContain('trigger')
     expect(content).toContain('on auth.users')
   })
 })

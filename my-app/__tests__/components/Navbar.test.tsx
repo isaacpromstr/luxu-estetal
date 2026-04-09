@@ -13,7 +13,25 @@ vi.mock('@/lib/supabase', () => ({
         data: { subscription: { unsubscribe: vi.fn() } },
       })),
     },
+    channel: vi.fn(() => ({
+      on: vi.fn().mockReturnThis(),
+      subscribe: vi.fn().mockReturnThis(),
+    })),
+    removeChannel: vi.fn(),
   },
+}))
+
+// Mock next/navigation
+vi.mock('next/navigation', () => ({
+  usePathname: vi.fn(() => '/'),
+  useRouter: vi.fn(() => ({
+    push: vi.fn(),
+  })),
+}))
+
+// Mock API
+vi.mock('@/lib/api', () => ({
+  fetchUserProfiles: vi.fn(() => Promise.resolve([])),
 }))
 
 describe('Navbar', () => {
@@ -70,11 +88,8 @@ describe('Navbar', () => {
     render(<Navbar />)
     
     // Check for profile button/avatar
-    const profileButton = await screen.findByRole('button', { name: /profile/i })
+    const profileButton = await screen.findByRole('button', { name: /Profile/i })
     expect(profileButton).toBeInTheDocument()
-    
-    // Optionally check for user name if displayed
-    // expect(screen.getByText(/Test User/i)).toBeInTheDocument()
   })
 
   it('calls signOut when logout button is clicked', async () => {
@@ -86,7 +101,8 @@ describe('Navbar', () => {
             id: 'user-123',
             email: 'test@example.com',
             user_metadata: {
-              full_name: 'Test User'
+              full_name: 'Test User',
+              avatar_url: 'https://example.com/avatar.jpg'
             }
           }
         } as any
@@ -98,7 +114,7 @@ describe('Navbar', () => {
     render(<Navbar />)
     
     // Find logout button - it might be inside a dropdown, but for now I'll assume it's visible or findable
-    const logoutButton = await screen.findByRole('button', { name: /logout/i })
+    const logoutButton = await screen.findByRole('button', { name: /Logout/i })
     fireEvent.click(logoutButton)
     
     expect(supabase.auth.signOut).toHaveBeenCalled()
