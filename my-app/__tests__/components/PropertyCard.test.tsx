@@ -1,11 +1,26 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { PropertyCard, FeaturedPropertyCard } from '@/components/PropertyCard'
 import { mockProperties } from '@/data/mock-properties'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 const testProperty = mockProperties[0]
 
+// Mock useFavorites hook
+const mockToggleFavorite = vi.fn()
+const mockIsFavorite = vi.fn(() => false)
+
+vi.mock('@/hooks/useFavorites', () => ({
+  useFavorites: () => ({
+    toggleFavorite: mockToggleFavorite,
+    isFavorite: mockIsFavorite,
+  }),
+}))
+
 describe('PropertyCard', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
   it('renders property basic info', () => {
     render(<PropertyCard property={testProperty} />)
     expect(screen.getByText(testProperty.title)).toBeInTheDocument()
@@ -32,6 +47,21 @@ describe('PropertyCard', () => {
       expect(screen.getByText(badge)).toBeInTheDocument()
     })
   })
+
+  it('toggles favorite status when heart icon is clicked', () => {
+    render(<PropertyCard property={testProperty} />)
+    const favoriteButton = screen.getByRole('button', { name: /favorite/i })
+    fireEvent.click(favoriteButton)
+    expect(mockToggleFavorite).toHaveBeenCalledWith(testProperty.id)
+  })
+
+  it('shows active heart when property is favorite', () => {
+    mockIsFavorite.mockReturnValue(true)
+    render(<PropertyCard property={testProperty} />)
+    const favoriteButton = screen.getByRole('button', { name: /favorite/i })
+    const heartIcon = favoriteButton.querySelector('svg')
+    expect(heartIcon).toHaveClass('fill-red-500')
+  })
 })
 
 describe('FeaturedPropertyCard', () => {
@@ -46,5 +76,12 @@ describe('FeaturedPropertyCard', () => {
     // Using getAllByText since FeaturedPropertyCard has the location with an emoji
     expect(screen.getByText(new RegExp(locationText))).toBeInTheDocument()
     expect(screen.getByText(testProperty.priceDisplay)).toBeInTheDocument()
+  })
+
+  it('toggles favorite status when heart icon is clicked in featured layout', () => {
+    render(<FeaturedPropertyCard property={testProperty} />)
+    const favoriteButton = screen.getByRole('button', { name: /favorite/i })
+    fireEvent.click(favoriteButton)
+    expect(mockToggleFavorite).toHaveBeenCalledWith(testProperty.id)
   })
 })

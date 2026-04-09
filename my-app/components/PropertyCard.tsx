@@ -7,13 +7,23 @@ import { Heart, Bed, Bath, Maximize } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Property } from '@/data/mock-properties'
+import { Property } from '@/lib/types'
+import { useFavorites } from '@/hooks/useFavorites'
 
 interface PropertyCardProps {
   property: Property
 }
 
 export function PropertyCard({ property }: PropertyCardProps) {
+  const { toggleFavorite, isFavorite } = useFavorites()
+  const active = isFavorite(property.id)
+
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    toggleFavorite(property.id)
+  }
+
   return (
     <Link href={`/property/${property.id}`} className="block h-full transition-transform duration-300 hover:-translate-y-1">
       <Card className="overflow-hidden border-none shadow-none hover:shadow-md transition-shadow group h-full bg-transparent">
@@ -40,9 +50,11 @@ export function PropertyCard({ property }: PropertyCardProps) {
         <Button 
           variant="ghost" 
           size="icon" 
+          onClick={handleFavoriteClick}
+          aria-label="favorite"
           className="absolute top-3 right-3 z-10 size-9 rounded-full bg-white shadow-sm hover:bg-white text-muted-foreground hover:text-red-500 transition-colors"
         >
-          <Heart className={`size-5 ${property.isFavorite ? 'fill-red-500 text-red-500' : ''}`} />
+          <Heart className={`size-5 ${active ? 'fill-red-500 text-red-500' : ''}`} />
         </Button>
 
         {/* Cover Image */}
@@ -85,6 +97,15 @@ export function PropertyCard({ property }: PropertyCardProps) {
 }
 
 export function FeaturedPropertyCard({ property }: PropertyCardProps) {
+  const { toggleFavorite, isFavorite } = useFavorites()
+  const active = isFavorite(property.id)
+
+  const handleFavoriteClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    toggleFavorite(property.id)
+  }
+
   return (
     <Link href={`/property/${property.id}`} className="block h-full transition-transform duration-300 hover:-translate-y-1">
     <Card className="overflow-hidden border-none shadow-none hover:shadow-md transition-shadow group flex flex-col h-full bg-white rounded-3xl">
@@ -102,9 +123,11 @@ export function FeaturedPropertyCard({ property }: PropertyCardProps) {
         <Button 
           variant="ghost" 
           size="icon" 
+          onClick={handleFavoriteClick}
+          aria-label="favorite"
           className="absolute top-4 right-4 z-10 size-10 rounded-full bg-white shadow-sm hover:bg-white text-muted-foreground hover:text-red-500 transition-colors"
         >
-          <Heart className={`size-5 ${property.isFavorite ? 'fill-red-500 text-red-500' : ''}`} />
+          <Heart className={`size-5 ${active ? 'fill-red-500 text-red-500' : ''}`} />
         </Button>
 
         {/* Cover Image */}
