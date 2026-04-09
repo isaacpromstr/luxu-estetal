@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { supabase } from '@/lib/supabase'
 import { Session } from '@supabase/supabase-js'
+import { Skeleton } from '@/components/ui/skeleton'
 
 export function Navbar() {
   const [session, setSession] = useState<Session | null>(null)
@@ -72,7 +73,9 @@ export function Navbar() {
           <span className="absolute top-2 right-2.5 size-2 bg-red-500 rounded-full border-2 border-background"></span>
         </Button>
         
-        {!loading && (
+        {loading ? (
+          <Skeleton className="h-9 w-24 rounded-full" />
+        ) : (
           <>
             {session ? (
               <div className="flex items-center gap-4">

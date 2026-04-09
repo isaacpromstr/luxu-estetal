@@ -1,30 +1,31 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
-import { Github, Chrome, ArrowLeft } from 'lucide-react'
+import { Github, Chrome, ArrowLeft, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card'
-
 import { supabase } from '@/lib/supabase'
 
 export default function LoginPage() {
-  const handleGoogleLogin = async () => {
-    await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-      },
-    })
-  }
+  const [loading, setLoading] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
-  const handleGithubLogin = async () => {
-    await supabase.auth.signInWithOAuth({
-      provider: 'github',
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-      },
-    })
+  const handleLogin = async (provider: 'google' | 'github') => {
+    try {
+      setLoading(provider)
+      setError(null)
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      })
+      if (error) throw error
+    } catch (err: any) {
+      setError(err.message || 'An error occurred during sign in')
+      setLoading(null)
+    }
   }
 
   return (
@@ -42,22 +43,38 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 py-6 px-8">
+          {error && (
+            <div className="bg-destructive/10 border border-destructive/20 text-destructive text-sm p-3 rounded-lg mb-2">
+              {error}
+            </div>
+          )}
+          
           <Button 
             variant="outline" 
             className="w-full h-12 text-base font-medium transition-all hover:bg-muted"
-            onClick={handleGoogleLogin}
+            onClick={() => handleLogin('google')}
+            disabled={!!loading}
             aria-label="Continue with Google"
           >
-            <Chrome className="mr-3 h-5 w-5 text-[#4285F4]" />
+            {loading === 'google' ? (
+              <Loader2 className="mr-3 h-5 w-5 animate-spin" />
+            ) : (
+              <Chrome className="mr-3 h-5 w-5 text-[#4285F4]" />
+            )}
             Continue with Google
           </Button>
           <Button 
             variant="outline" 
             className="w-full h-12 text-base font-medium transition-all hover:bg-muted"
-            onClick={handleGithubLogin}
+            onClick={() => handleLogin('github')}
+            disabled={!!loading}
             aria-label="Continue with GitHub"
           >
-            <Github className="mr-3 h-5 w-5" />
+            {loading === 'github' ? (
+              <Loader2 className="mr-3 h-5 w-5 animate-spin" />
+            ) : (
+              <Github className="mr-3 h-5 w-5" />
+            )}
             Continue with GitHub
           </Button>
         </CardContent>
