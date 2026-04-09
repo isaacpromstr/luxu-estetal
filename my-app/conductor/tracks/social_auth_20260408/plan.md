@@ -17,13 +17,13 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Login UI & OAuth Integration' (Protocol in workflow.md)
 
 ## Phase 3: Profile Section Integration & Registration Logic
-- [ ] Task: Update Navbar/Profile section to show Auth state
+- [x] Task: Update Navbar/Profile section to show Auth state (bc461a8)
     - [ ] Write failing test for switching between "Sign In" button and User Avatar based on session.
     - [ ] Implement session listener in `Navbar` to update UI automatically.
-- [ ] Task: Implement registration/sync logic on callback
+- [x] Task: Implement registration/sync logic on callback (d4b7820)
     - [ ] Write failing test for ensuring profile data is synchronized after login.
     - [ ] Verify that the trigger created in Phase 1 correctly populates the `profiles` table.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Profile Section Integration & Registration Logic' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Profile Section Integration & Registration Logic' (Protocol in workflow.md)
 
 ## Phase 4: Final Polish & UX
 - [ ] Task: Implement Logout functionality

@@ -80,7 +80,7 @@ export function Navbar() {
                 </Avatar>
               </Button>
             ) : (
-              <Button asChild variant="default" className="rounded-full px-6">
+              <Button variant="default" className="rounded-full px-6">
                 <Link href="/login">Sign In</Link>
               </Button>
             )}
