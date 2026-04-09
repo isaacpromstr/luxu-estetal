@@ -1,6 +1,66 @@
 import { mockProperties } from '@/data/mock-properties'
-import { Property } from './types'
+import { Property, UserProfile, UserRole, UserStatus } from './types'
 import { supabase } from './supabase'
+
+/**
+ * Fetches all user profiles with optional search query.
+ */
+export async function fetchUserProfiles(searchQuery?: string): Promise<UserProfile[]> {
+  let query = supabase
+    .from('profiles')
+    .select('*')
+    .order('full_name', { ascending: true })
+
+  if (searchQuery) {
+    query = query.or(`full_name.ilike.%${searchQuery}%,id.eq.${searchQuery},email.ilike.%${searchQuery}%`)
+  }
+
+  const { data, error } = await query
+
+  if (error) {
+    console.error('Error fetching profiles:', error)
+    throw error
+  }
+
+  return (data || []).map(mapDbToUserProfile)
+}
+
+/**
+ * Updates a user profile's role or status.
+ */
+export async function updateUserProfile(id: string, updates: { role?: UserRole, status?: UserStatus }): Promise<UserProfile> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .update(updates)
+    .eq('id', id)
+    .select()
+    .single()
+
+  if (error) {
+    console.error('Error updating profile:', error)
+    throw error
+  }
+
+  return mapDbToUserProfile(data)
+}
+
+/**
+ * Helper function to map database record to UserProfile type.
+ */
+function mapDbToUserProfile(data: any): UserProfile {
+  return {
+    id: data.id,
+    fullName: data.full_name || '',
+    avatarUrl: data.avatar_url || '',
+    email: data.email || '',
+    role: data.role as UserRole,
+    status: data.status as UserStatus,
+    totalSales: data.total_sales || 0,
+    propertiesSold: data.properties_sold || 0,
+    updatedAt: data.updated_at,
+    isConnected: false, // In a real app, this might come from real-time presence
+  }
+}
 
 /**
  * Uploads multiple images to Supabase Storage and returns their public URLs.
@@ -9,13 +69,21 @@ export async function uploadImages(files: File[]): Promise<string[]> {
   const uploadPromises = files.map(async (file) => {
     const fileExt = file.name.split('.').pop()
     const fileName = `${Math.random().toString(36).substring(2)}-${Date.now()}.${fileExt}`
-    const filePath = `property-images/${fileName}`
+    const filePath = `${fileName}` // Upload to root of bucket for simplicity
 
+    console.log(`Attempting to upload: ${filePath} to bucket 'property-images'`)
+    
     const { data, error } = await supabase.storage
       .from('property-images')
       .upload(filePath, file)
 
     if (error) {
+      console.error('Storage upload detailed error:', {
+        name: error.name,
+        message: error.message,
+        statusCode: (error as any).statusCode,
+        originalError: error
+      })
       throw error
     }
 
@@ -33,9 +101,16 @@ export async function uploadImages(files: File[]): Promise<string[]> {
  * Creates a new property record in the 'properties' table.
  */
 export async function createProperty(propertyData: Partial<Property>): Promise<Property> {
-  // Get current session for owner_id
-  const { data: { session } } = await supabase.auth.getSession()
-  const owner_id = session?.user?.id || propertyData.ownerId
+  // Get current session for owner_id if not provided
+  let owner_id = propertyData.ownerId
+  if (!owner_id) {
+    const { data: { session } } = await supabase.auth.getSession()
+    owner_id = session?.user?.id
+  }
+
+  if (!owner_id) {
+    throw new Error('Authentication required to create a property')
+  }
 
   // Map data to match database column names
   const dbData = {
@@ -63,6 +138,7 @@ export async function createProperty(propertyData: Partial<Property>): Promise<P
     .single()
 
   if (error) {
+    console.error('Supabase error:', error)
     throw error
   }
 
@@ -105,6 +181,59 @@ export async function updateProperty(id: string, propertyData: Partial<Property>
   }
 
   return mapDbToProperty(data)
+}
+
+/**
+ * Fetches favorite properties for a specific user.
+ */
+export async function fetchFavorites(userId: string): Promise<Property[]> {
+  const { data, error } = await supabase
+    .from('favorites')
+    .select('property:properties(*)')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+
+  if (error) {
+    console.error('Error fetching favorites:', error)
+    throw error
+  }
+
+  return (data || []).map((item: any) => ({
+    ...mapDbToProperty(item.property),
+    isFavorite: true,
+  }))
+}
+
+/**
+ * Adds a property to a user's favorites.
+ */
+export async function addFavorite(userId: string, propertyId: string): Promise<void> {
+  const { error } = await supabase
+    .from('favorites')
+    .insert([{ user_id: userId, property_id: propertyId }])
+
+  if (error) {
+    // If it's a unique constraint violation, it's already a favorite, so we ignore
+    if (error.code === '23505') return
+    console.error('Error adding favorite:', error)
+    throw error
+  }
+}
+
+/**
+ * Removes a property from a user's favorites.
+ */
+export async function removeFavorite(userId: string, propertyId: string): Promise<void> {
+  const { error } = await supabase
+    .from('favorites')
+    .delete()
+    .eq('user_id', userId)
+    .eq('property_id', propertyId)
+
+  if (error) {
+    console.error('Error removing favorite:', error)
+    throw error
+  }
 }
 
 /**
