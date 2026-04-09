@@ -10,5 +10,5 @@
 
 ---
 
-- [ ] **Track: Implement Favorites List Screen (Saved Homes)**
+- [~] **Track: Implement Favorites List Screen (Saved Homes)**
 *Link: [./tracks/favorites_list_20260408/](./tracks/favorites_list_20260408/)*

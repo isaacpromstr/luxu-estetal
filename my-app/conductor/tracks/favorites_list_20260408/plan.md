@@ -1,7 +1,7 @@
 # Implementation Plan: Favorites List Screen (Saved Homes)
 
 ## Phase 1: Database & Data Access Layer
-1.  **[ ] Task: Database Schema Update**
+1.  **[~] Task: Database Schema Update**
     - [ ] Create migration file for `favorites` table (id, user_id, property_id, created_at).
     - [ ] Setup RLS (Row Level Security) policies to ensure users only see their own favorites.
 2.  **[ ] Task: API Functions Implementation**
