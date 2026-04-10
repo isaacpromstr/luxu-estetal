@@ -12,7 +12,7 @@ This plan outlines the steps to integrate and functionalize the property search 
     - Verify state updates correctly for all filter types. (Covered in Task 1)
 
 ## Phase 2: UI Adaptation (Hero & FilterModal)
-- [ ] Task: Update Hero Component
+- [x] Task: Update Hero Component (896f339)
     - Connect Search input and Category buttons to `FilterContext`.
     - Implement debounced search query update.
 - [ ] Task: Update FilterModal Component
