@@ -10,7 +10,7 @@
     - [ ] Write unit tests for these API functions.
 3.  **[x] Task: Conductor - User Manual Verification 'Data Access Layer' (Protocol in workflow.md)** [3f48f69]
 
-## Phase 2: State Management & Component Updates
+## Phase 2: State Management & Component Updates [checkpoint: 1566a99]
 1.  **[x] Task: Custom Hook for Favorites** [a41a20d]
     - [ ] Create `hooks/useFavorites.ts` to manage fetching and toggling logic globally.
     - [ ] Write unit tests for the hook.
@@ -18,10 +18,11 @@
     - [ ] Add favorite heart toggle to `PropertyCard`.
     - [ ] Connect the heart toggle to `useFavorites` hook.
     - [ ] Ensure visual feedback (active/inactive state).
-3.  **[ ] Task: Conductor - User Manual Verification 'Favorites Interaction' (Protocol in workflow.md)**
+3.  **[x] Task: Conductor - User Manual Verification 'Favorites Interaction' (Protocol in workflow.md)** [1566a99]
+
 
 ## Phase 3: Saved Homes Page Development
-1.  **[ ] Task: Page Layout & Routing**
+1.  **[x] Task: Page Layout & Routing** [be52d69]
     - [ ] Create `app/saved/page.tsx` with authentication protection.
     - [ ] Implement the header and empty state according to PRD designs.
 2.  **[ ] Task: List/Grid Views & Controls**
