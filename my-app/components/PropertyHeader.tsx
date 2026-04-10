@@ -1,6 +1,8 @@
 import React from 'react'
-import { MapPin, Maximize, Bed, Bath, Car } from 'lucide-react'
+import Link from 'next/link'
+import { MapPin, Maximize, Bed, Bath, Car, Calendar } from 'lucide-react'
 import { Property } from '@/lib/types'
+import { Button } from '@/components/ui/button'
 
 interface PropertyHeaderProps {
   property: Property
@@ -16,12 +18,21 @@ export function PropertyHeader({ property }: PropertyHeaderProps) {
   return (
     <div className="space-y-8">
       {/* Price and Address */}
-      <div className="space-y-2">
-        <h1 className="text-4xl font-light text-foreground">{priceDisplay}</h1>
-        <div className="flex items-center gap-1 text-muted-foreground font-medium">
-          <MapPin className="size-4 text-primary" />
-          <span>{address}</span>
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <div className="space-y-2">
+          <h1 className="text-4xl font-light text-foreground">{priceDisplay}</h1>
+          <div className="flex items-center gap-1 text-muted-foreground font-medium">
+            <MapPin className="size-4 text-primary" />
+            <span>{address}</span>
+          </div>
         </div>
+        
+        <Link href={`/property/${property.id}/schedule`}>
+          <Button size="lg" className="h-14 px-8 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold shadow-lg shadow-primary/10 transition-all hover:-translate-y-0.5 active:translate-y-0">
+            <Calendar className="mr-2 size-5" />
+            Schedule a Viewing
+          </Button>
+        </Link>
       </div>
 
       {/* Property Features / Stats */}

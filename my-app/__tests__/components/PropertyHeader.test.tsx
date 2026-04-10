@@ -33,4 +33,12 @@ describe('PropertyHeader', () => {
     expect(screen.getByText('3')).toBeInTheDocument()
     expect(screen.getByText('2')).toBeInTheDocument()
   })
+
+  it('renders schedule a viewing button', () => {
+    // @ts-ignore
+    render(<PropertyHeader property={{ ...mockProperty, id: '123' }} />)
+    const button = screen.getByRole('link', { name: /schedule a viewing/i })
+    expect(button).toBeInTheDocument()
+    expect(button).toHaveAttribute('href', '/property/123/schedule')
+  })
 })
