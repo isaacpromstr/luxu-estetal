@@ -2,7 +2,7 @@ import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Bed, Bath, Maximize, MapPin, Share2, Heart } from 'lucide-react'
+import { ArrowLeft, Bed, Bath, Maximize, MapPin, Share2, Heart, Calendar } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
@@ -53,10 +53,12 @@ export default async function PropertyDetailsPage({ params }: PropertyPageProps)
   return (
     <div className="container max-w-7xl mx-auto px-4 py-8">
       {/* Back button */}
-      <Button variant="ghost" render={<Link href="/" />} nativeButton={false} className="mb-6 -ml-2 gap-2 text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" />
-        Back to Listings
-      </Button>
+      <Link href="/">
+        <Button variant="ghost" className="mb-6 -ml-2 gap-2 text-muted-foreground hover:text-foreground">
+          <ArrowLeft className="size-4" />
+          Back to Listings
+        </Button>
+      </Link>
 
       {/* Hero / Gallery Section */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8 h-[300px] md:h-[500px]">
@@ -118,11 +120,20 @@ export default async function PropertyDetailsPage({ params }: PropertyPageProps)
                   <span>{typeof property.location === 'string' ? property.location : `${property.location.address}, ${property.location.city}, ${property.location.state}`}</span>
                 </div>
               </div>
-              <div className="text-right">
-                <div className="text-3xl font-bold text-primary">{property.priceDisplay}</div>
-                <div className="text-sm text-muted-foreground font-medium">
-                  {property.category === 'Rent' ? 'per month' : 'total price'}
+              <div className="text-right flex flex-col items-end gap-3">
+                <div>
+                  <div className="text-3xl font-bold text-primary">{property.priceDisplay}</div>
+                  <div className="text-sm text-muted-foreground font-medium">
+                    {property.category === 'Rent' ? 'per month' : 'total price'}
+                  </div>
                 </div>
+                
+                <Link href={`/property/${id}/schedule`}>
+                  <Button className="rounded-full h-12 px-6 gap-2 font-bold shadow-lg shadow-primary/20 bg-primary hover:bg-primary-dark">
+                    <Calendar className="size-4" />
+                    Schedule a Viewing
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>

@@ -20,7 +20,7 @@ vi.mock('@/hooks/useProperties', () => ({
 describe('PropertyDetailsPage', () => {
   it('renders property details correctly', async () => {
     // Correct params type for Next.js 15+
-    const params = Promise.resolve({ id: '1' })
+    const params = Promise.resolve({ id: '550e8400-e29b-41d4-a716-446655440001' })
 
     // @ts-ignore - Next.js page components as server components
     const page = await PropertyDetailsPage({ params })
@@ -39,7 +39,7 @@ describe('PropertyDetailsPage', () => {
   })
 
   it('renders "Property not found" (calls notFound)', async () => {
-    const params = Promise.resolve({ id: '999' })
+    const params = Promise.resolve({ id: 'non-existent-uuid-format' })
     const { notFound } = await import('next/navigation')
 
     // @ts-ignore
@@ -48,7 +48,7 @@ describe('PropertyDetailsPage', () => {
   })
 
   it('renders a gallery with all property images', async () => {
-    const params = Promise.resolve({ id: '1' })
+    const params = Promise.resolve({ id: '550e8400-e29b-41d4-a716-446655440001' })
 
     // @ts-ignore
     const page = await PropertyDetailsPage({ params })

@@ -174,17 +174,19 @@ export default function ScheduleViewingPage() {
                 </div>
                 
                 <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant="outline"
-                      className={cn(
-                        "w-full justify-start text-left font-normal h-14 rounded-2xl border-zinc-200 px-6",
-                        !date && "text-muted-foreground"
-                      )}
-                    >
-                      <CalendarIcon className="mr-3 size-4 text-zinc-400" />
-                      {date ? format(date, "PPP") : <span>Pick a date</span>}
-                    </Button>
+                  <PopoverTrigger
+                    render={
+                      <Button
+                        variant="outline"
+                        className={cn(
+                          "w-full justify-start text-left font-normal h-14 rounded-2xl border-zinc-200 px-6",
+                          !date && "text-muted-foreground"
+                        )}
+                      />
+                    }
+                  >
+                    <CalendarIcon className="mr-3 size-4 text-zinc-400" />
+                    {date ? format(date, "PPP") : <span>Pick a date</span>}
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0 rounded-3xl overflow-hidden shadow-2xl border-zinc-100" align="start">
                     <Calendar

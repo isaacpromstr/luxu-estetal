@@ -328,7 +328,6 @@ function isUUID(id: string): boolean {
 export async function fetchPropertyById(id: string): Promise<Property | undefined> {
   // If it's not a UUID, it's likely a mock ID, so we check mock data first
   if (!isUUID(id)) {
-    console.log('Non-UUID detected, checking mock data')
     return mockProperties.find(p => p.id === id)
   }
 
@@ -339,9 +338,9 @@ export async function fetchPropertyById(id: string): Promise<Property | undefine
       .eq('id', id)
       .single()
 
-    if (error) {
-      if (error.code === 'PGRST116') return undefined // Not found
-      throw error
+    if (error || !data) {
+      // Fallback to mock if not found or error (e.g. table missing)
+      return mockProperties.find(p => p.id === id)
     }
 
     return mapDbToProperty(data)

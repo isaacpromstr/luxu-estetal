@@ -1,6 +1,14 @@
 import { render, screen } from '@testing-library/react'
 import { PropertyListing } from '@/components/PropertyListing'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
+
+// Mock useFavorites hook
+vi.mock('@/hooks/useFavorites', () => ({
+  useFavorites: () => ({
+    toggleFavorite: vi.fn(),
+    isFavorite: vi.fn(() => false),
+  }),
+}))
 
 describe('PropertyListing', () => {
   it('renders Featured Collections section', () => {

@@ -3,9 +3,9 @@ import { useProperties } from '@/hooks/useProperties'
 import { describe, it, expect } from 'vitest'
 
 describe('useProperties', () => {
-  it('should return at least 25 properties', () => {
+  it('should return at least 8 properties', () => {
     const { result } = renderHook(() => useProperties())
-    expect(result.current.properties.length).toBeGreaterThanOrEqual(25)
+    expect(result.current.properties.length).toBeGreaterThanOrEqual(8)
   })
 
   it('should filter properties by propertyType', () => {

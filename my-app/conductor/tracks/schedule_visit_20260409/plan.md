@@ -11,18 +11,18 @@
 - [x] **Task: Conductor - User Manual Verification 'Phase 1: Database Schema & API Setup' (Protocol in workflow.md)**
 
 ## Phase 2: User Interface Implementation
-- [ ] **Task: Create the Viewing Page Structure**
-    - [ ] Create a new page `app/property/[id]/schedule/page.tsx`.
-    - [ ] Implement the layout based on `prd/resources/schedule_visit_screen/code.html`.
-    - [ ] Write a simple test to ensure the page renders.
-- [ ] **Task: Implement Date & Time Selection Components**
-    - [ ] Integrate a calendar component (e.g., from `shadcn/ui`) for date selection.
-    - [ ] Create a time slot selection grid.
-    - [ ] Add the message text area.
-    - [ ] Write tests for the interactive components.
-- [ ] **Task: Add Navigation to the Schedule Page**
-    - [ ] Add a "Schedule a Viewing" button to the Property Details page (`app/property/[id]/page.tsx`).
-    - [ ] Write tests to ensure the button navigates to the correct URL.
+- [x] **Task: Create the Viewing Page Structure** 05f9134
+    - [x] Create a new page `app/property/[id]/schedule/page.tsx`.
+    - [x] Implement the layout based on `prd/resources/schedule_visit_screen/code.html`.
+    - [x] Write a simple test to ensure the page renders.
+- [x] **Task: Implement Date & Time Selection Components** 05f9134
+    - [x] Integrate a calendar component (e.g., from `shadcn/ui`) for date selection.
+    - [x] Create a time slot selection grid.
+    - [x] Add the message text area.
+    - [x] Write tests for the interactive components.
+- [x] **Task: Add Navigation to the Schedule Page** 05f9134
+    - [x] Add a "Schedule a Viewing" button to the Property Details page (`app/property/[id]/page.tsx`).
+    - [x] Write tests to ensure the button navigates to the correct URL.
 - [ ] **Task: Conductor - User Manual Verification 'Phase 2: User Interface Implementation' (Protocol in workflow.md)**
 
 ## Phase 3: Business Logic & Integration
