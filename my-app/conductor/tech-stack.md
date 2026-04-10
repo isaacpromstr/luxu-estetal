@@ -32,3 +32,4 @@
     - **Real-time Status Monitoring:** Integrated account status checks to restrict access for suspended users globally.
 - **Architecture:** Server-side rendering (SSR) and Client-side components.
     - **Auth Callbacks:** Server-side Route Handlers for secure session exchange.
+    - **Global State:** React Context API for cross-component state synchronization (e.g., Favorites).
