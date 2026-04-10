@@ -38,4 +38,4 @@
 2.  **[x] Task: Final QA & Cleanup** [779be36]
     - [ ] Verify responsive behavior on mobile.
     - [ ] Perform cross-browser testing for the Grid/List toggle.
-3.  **[ ] Task: Conductor - User Manual Verification 'Full Integration' (Protocol in workflow.md)**
+3.  **[~] Task: Conductor - User Manual Verification 'Full Integration' (Protocol in workflow.md)**
