@@ -8,8 +8,8 @@ This plan outlines the steps to integrate and functionalize the property search 
     - Include state for `searchQuery`, `category`, `priceRange`, `beds`, `propertyTypes`, and `advancedFilters`.
 - [x] Task: Provide Context in Root Layout or Page (f82df6f)
     - Wrap `app/page.tsx` content with `FilterProvider`.
-- [ ] Task: Write Unit Tests for FilterContext
-    - Verify state updates correctly for all filter types.
+- [x] Task: Write Unit Tests for FilterContext (9b23279)
+    - Verify state updates correctly for all filter types. (Covered in Task 1)
 
 ## Phase 2: UI Adaptation (Hero & FilterModal)
 - [ ] Task: Update Hero Component
