@@ -32,7 +32,7 @@
 3.  **[x] Task: Conductor - User Manual Verification 'Saved Homes UI' (Protocol in workflow.md)** [42b0d47]
 
 ## Phase 4: Integration & Polish
-1.  **[~] Task: Navigation Updates**
+1.  **[x] Task: Navigation Updates** [03a2c9b]
     - [ ] Update `Navbar` to link "Saved Homes" correctly to `/saved`.
     - [ ] Ensure consistent favorite state across the app.
 2.  **[ ] Task: Final QA & Cleanup**
