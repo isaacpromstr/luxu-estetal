@@ -10,28 +10,28 @@
     - [x] Write unit tests in `__tests__/lib/api.test.ts` (or similar) to verify the insert functionality.
 - [x] **Task: Conductor - User Manual Verification 'Phase 1: Database Schema & API Setup' (Protocol in workflow.md)**
 
-## Phase 2: User Interface Implementation
-- [x] **Task: Create the Viewing Page Structure** 05f9134
+## Phase 2: User Interface Implementation [checkpoint: b7696cd]
+- [x] **Task: Create the Viewing Page Structure** b7696cd
     - [x] Create a new page `app/property/[id]/schedule/page.tsx`.
     - [x] Implement the layout based on `prd/resources/schedule_visit_screen/code.html`.
     - [x] Write a simple test to ensure the page renders.
-- [x] **Task: Implement Date & Time Selection Components** 05f9134
+- [x] **Task: Implement Date & Time Selection Components** b7696cd
     - [x] Integrate a calendar component (e.g., from `shadcn/ui`) for date selection.
     - [x] Create a time slot selection grid.
     - [x] Add the message text area.
     - [x] Write tests for the interactive components.
-- [x] **Task: Add Navigation to the Schedule Page** 05f9134
+- [x] **Task: Add Navigation to the Schedule Page** b7696cd
     - [x] Add a "Schedule a Viewing" button to the Property Details page (`app/property/[id]/page.tsx`).
     - [x] Write tests to ensure the button navigates to the correct URL.
-- [ ] **Task: Conductor - User Manual Verification 'Phase 2: User Interface Implementation' (Protocol in workflow.md)**
+- [x] **Task: Conductor - User Manual Verification 'Phase 2: User Interface Implementation' (Protocol in workflow.md)** b7696cd
 
 ## Phase 3: Business Logic & Integration
-- [ ] **Task: Implement Form Submission and Persistence**
-    - [ ] Handle the form submission by calling the API helper from Phase 1.
-    - [ ] Implement validation (e.g., ensure date/time are selected) using `zod`.
-    - [ ] Write tests for the form submission and validation logic.
-- [ ] **Task: Implement Redirection to Dashboard**
-    - [ ] After a successful booking, redirect the user to `/dashboard` (or where they can see their viewings).
-    - [ ] Show a success toast or alert.
-    - [ ] Write a test to verify the redirect.
-- [ ] **Task: Conductor - User Manual Verification 'Phase 3: Business Logic & Integration' (Protocol in workflow.md)**
+- [x] **Task: Implement Form Submission and Persistence** 41f2e1a
+    - [x] Handle the form submission by calling the API helper from Phase 1.
+    - [x] Implement validation (e.g., ensure date/time are selected) using `zod`.
+    - [x] Write tests for the form submission and validation logic.
+- [x] **Task: Implement Redirection to Dashboard** 41f2e1a
+    - [x] After a successful booking, redirect the user to `/dashboard` (or where they can see their viewings).
+    - [x] Show a success toast or alert.
+    - [x] Write a test to verify the redirect.
+- [~] **Task: Conductor - User Manual Verification 'Phase 3: Business Logic & Integration' (Protocol in workflow.md)**

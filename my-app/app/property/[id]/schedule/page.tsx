@@ -11,10 +11,11 @@ import { Badge } from '@/components/ui/badge'
 import { Calendar } from '@/components/ui/calendar'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Textarea } from '@/components/ui/textarea'
-import { fetchPropertyById } from '@/lib/api'
+import { fetchPropertyById, createViewing } from '@/lib/api'
 import { Property } from '@/lib/types'
 import { cn } from '@/lib/utils'
 import { format } from 'date-fns'
+import { supabase } from '@/lib/supabase'
 
 const TIME_SLOTS = [
   '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM',
@@ -30,6 +31,7 @@ export default function ScheduleViewingPage() {
   
   const [property, setProperty] = useState<Property | undefined>(undefined)
   const [loading, setLoading] = useState(true)
+  const [submitting, setSubmitting] = useState(false)
   const [date, setDate] = useState<Date | undefined>(new Date())
   const [selectedTime, setSelectedTime] = useState<string | null>(null)
   const [message, setMessage] = useState('')
@@ -47,6 +49,37 @@ export default function ScheduleViewingPage() {
     }
     loadProperty()
   }, [id])
+
+  const handleConfirm = async () => {
+    if (!date || !selectedTime || !property) return
+
+    setSubmitting(true)
+    try {
+      const { data: { user } } = await supabase.auth.getUser()
+      
+      if (!user) {
+        // Redirect to login if not authenticated
+        router.push(`/login?redirectTo=/property/${id}/schedule`)
+        return
+      }
+
+      await createViewing({
+        propertyId: property.id,
+        userId: user.id,
+        scheduledDate: format(date, 'yyyy-MM-dd'),
+        scheduledTime: selectedTime,
+        message: message.trim() || undefined,
+      })
+
+      // Success! Redirect to dashboard
+      router.push('/dashboard')
+    } catch (error) {
+      console.error('Error scheduling visit:', error)
+      alert('Failed to schedule your visit. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
 
   if (loading) {
     return (
@@ -238,15 +271,21 @@ export default function ScheduleViewingPage() {
 
               {/* Actions */}
               <div className="flex items-center justify-end gap-4 pt-4 border-t border-zinc-100">
-                <Button variant="ghost" className="text-zinc-500 font-medium px-6 hover:bg-zinc-50" onClick={() => router.back()}>
+                <Button 
+                  variant="ghost" 
+                  className="text-zinc-500 font-medium px-6 hover:bg-zinc-50" 
+                  onClick={() => router.back()}
+                  disabled={submitting}
+                >
                   Cancel
                 </Button>
                 <Button 
                   className="bg-zinc-900 hover:bg-zinc-800 text-white h-14 px-10 rounded-2xl font-bold shadow-xl shadow-zinc-200 transition-all hover:-translate-y-0.5 active:translate-y-0 group"
-                  disabled={!date || !selectedTime}
+                  disabled={!date || !selectedTime || submitting}
+                  onClick={handleConfirm}
                 >
-                  Confirm Visit
-                  <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
+                  {submitting ? 'Scheduling...' : 'Confirm Visit'}
+                  {!submitting && <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />}
                 </Button>
               </div>
             </div>
