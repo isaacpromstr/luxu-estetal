@@ -20,5 +20,5 @@
 
 ---
 
-- [ ] **Track: Functional Property Search Filters**
+- [x] **Track: Functional Property Search Filters**
 *Link: [./tracks/prop_search_filters_20260410/](./tracks/prop_search_filters_20260410/)*
