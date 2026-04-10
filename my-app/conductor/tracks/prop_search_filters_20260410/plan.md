@@ -19,8 +19,8 @@ This plan outlines the steps to integrate and functionalize the property search 
     - Connect existing filters (Price, Beds, Types) to `FilterContext`.
     - Add UI for Advanced Filters: School Districts, Transit Scores, Amenities, and Building Age.
     - Implement "Apply" and "Reset" logic using context.
-- [ ] Task: Write Tests for Hero and FilterModal
-    - Verify UI interactions trigger context updates.
+- [x] Task: Write Tests for Hero and FilterModal (896f339, 3a6d9a4)
+    - Verify UI interactions trigger context updates. (Covered in Tasks 1 & 2)
 
 ## Phase 3: Filtering Logic & Integration
 - [ ] Task: Enhance `useProperties` Hook
