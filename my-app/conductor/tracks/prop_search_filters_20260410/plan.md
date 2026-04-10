@@ -6,7 +6,7 @@ This plan outlines the steps to integrate and functionalize the property search 
 - [x] Task: Define Filter Types and Context (9b23279)
     - Create `lib/filter-context.tsx` with `FilterState`, `FilterActions`, and `FilterProvider`.
     - Include state for `searchQuery`, `category`, `priceRange`, `beds`, `propertyTypes`, and `advancedFilters`.
-- [ ] Task: Provide Context in Root Layout or Page
+- [x] Task: Provide Context in Root Layout or Page (f82df6f)
     - Wrap `app/page.tsx` content with `FilterProvider`.
 - [ ] Task: Write Unit Tests for FilterContext
     - Verify state updates correctly for all filter types.
