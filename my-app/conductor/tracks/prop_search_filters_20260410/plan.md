@@ -29,7 +29,7 @@ This plan outlines the steps to integrate and functionalize the property search 
 - [x] Task: Update PropertyListing Component (3a98213)
     - Consume `FilterContext` and pass state to `useProperties`.
     - Ensure 'Buy/Rent' tabs work in conjunction with other filters.
-- [ ] Task: Write Integration Tests
+- [x] Task: Write Integration Tests (43b7e23)
     - Verify that changing a filter in the Modal updates the rendered list in `PropertyListing`.
 
 ## Phase 4: Final Verification & Checkpointing
