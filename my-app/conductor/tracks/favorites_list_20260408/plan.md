@@ -31,11 +31,11 @@
     - [ ] Map favorite data to property listings.
 3.  **[x] Task: Conductor - User Manual Verification 'Saved Homes UI' (Protocol in workflow.md)** [42b0d47]
 
-## Phase 4: Integration & Polish
+## Phase 4: Integration & Polish [checkpoint: be2bedf]
 1.  **[x] Task: Navigation Updates** [03a2c9b]
     - [ ] Update `Navbar` to link "Saved Homes" correctly to `/saved`.
     - [ ] Ensure consistent favorite state across the app.
 2.  **[x] Task: Final QA & Cleanup** [779be36]
     - [ ] Verify responsive behavior on mobile.
     - [ ] Perform cross-browser testing for the Grid/List toggle.
-3.  **[~] Task: Conductor - User Manual Verification 'Full Integration' (Protocol in workflow.md)**
+3.  **[x] Task: Conductor - User Manual Verification 'Full Integration' (Protocol in workflow.md)** [be2bedf]
