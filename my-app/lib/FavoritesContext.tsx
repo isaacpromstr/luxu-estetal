@@ -87,11 +87,12 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
         // Re-fetch to get the full property object
         await loadFavorites(userId)
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error toggling favorite:', error)
       // Rollback optimistic update if needed or just re-fetch
       if (userId) await loadFavorites(userId)
-      alert(`Hubo un error: ${error.message || 'Error desconocido'}.`)
+      const errorMessage = error instanceof Error ? error.message : 'Error desconocido'
+      alert(`Hubo un error: ${errorMessage}.`)
     }
   }
 

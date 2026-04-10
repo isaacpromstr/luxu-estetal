@@ -18,7 +18,7 @@ export function Navbar() {
   const router = useRouter()
 
   useEffect(() => {
-    let profileSubscription: any = null
+    let profileSubscription: { unsubscribe: () => void } | null = null
 
     // Get initial session
     supabase.auth.getSession().then(async ({ data: { session } }) => {

@@ -35,7 +35,7 @@
 1.  **[x] Task: Navigation Updates** [03a2c9b]
     - [ ] Update `Navbar` to link "Saved Homes" correctly to `/saved`.
     - [ ] Ensure consistent favorite state across the app.
-2.  **[ ] Task: Final QA & Cleanup**
+2.  **[~] Task: Final QA & Cleanup**
     - [ ] Verify responsive behavior on mobile.
     - [ ] Perform cross-browser testing for the Grid/List toggle.
 3.  **[ ] Task: Conductor - User Manual Verification 'Full Integration' (Protocol in workflow.md)**

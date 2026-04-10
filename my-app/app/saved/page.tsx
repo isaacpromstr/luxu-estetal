@@ -6,7 +6,6 @@ import { Loader2, Heart, Search, LayoutGrid, List, SlidersHorizontal } from 'luc
 import { Navbar } from '@/components/Navbar'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
-import { Property } from '@/lib/types'
 import { Session } from '@supabase/supabase-js'
 import { PropertyCard } from '@/components/PropertyCard'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
