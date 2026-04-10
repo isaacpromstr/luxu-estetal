@@ -15,7 +15,7 @@ This plan outlines the steps to integrate and functionalize the property search 
 - [x] Task: Update Hero Component (896f339)
     - Connect Search input and Category buttons to `FilterContext`.
     - Implement debounced search query update.
-- [ ] Task: Update FilterModal Component
+- [x] Task: Update FilterModal Component (3a6d9a4)
     - Connect existing filters (Price, Beds, Types) to `FilterContext`.
     - Add UI for Advanced Filters: School Districts, Transit Scores, Amenities, and Building Age.
     - Implement "Apply" and "Reset" logic using context.
