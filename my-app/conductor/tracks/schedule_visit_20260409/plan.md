@@ -1,14 +1,14 @@
 # Implementation Plan: Schedule a Viewing
 
-## Phase 1: Database Schema & API Setup
-- [ ] **Task: Define and Create the `viewings` Table in Supabase**
-    - [ ] Write a migration script for the `viewings` table.
-    - [ ] Columns: `id` (uuid), `property_id` (uuid), `user_id` (uuid), `scheduled_date` (date), `scheduled_time` (time), `message` (text), `status` (text, default: 'PENDING'), `created_at` (timestamp).
-    - [ ] Set up Row Level Security (RLS) policies to allow users to insert their own viewings and view their own.
-- [ ] **Task: Create API Helper for Creating Viewings**
-    - [ ] Create a new API function in `lib/api.ts` to insert a viewing into the `viewings` table.
-    - [ ] Write unit tests in `__tests__/lib/api.test.ts` (or similar) to verify the insert functionality.
-- [ ] **Task: Conductor - User Manual Verification 'Phase 1: Database Schema & API Setup' (Protocol in workflow.md)**
+## Phase 1: Database Schema & API Setup [checkpoint: b4b4f66]
+- [x] **Task: Define and Create the `viewings` Table in Supabase** 4c5f27e
+    - [x] Write a migration script for the `viewings` table.
+    - [x] Columns: `id` (uuid), `property_id` (uuid), `user_id` (uuid), `scheduled_date` (date), `scheduled_time` (time), `message` (text), `status` (text, default: 'PENDING'), `created_at` (timestamp).
+    - [x] Set up Row Level Security (RLS) policies to allow users to insert their own viewings and view their own.
+- [x] **Task: Create API Helper for Creating Viewings** 4c5f27e
+    - [x] Create a new API function in `lib/api.ts` to insert a viewing into the `viewings` table.
+    - [x] Write unit tests in `__tests__/lib/api.test.ts` (or similar) to verify the insert functionality.
+- [x] **Task: Conductor - User Manual Verification 'Phase 1: Database Schema & API Setup' (Protocol in workflow.md)**
 
 ## Phase 2: User Interface Implementation
 - [ ] **Task: Create the Viewing Page Structure**
