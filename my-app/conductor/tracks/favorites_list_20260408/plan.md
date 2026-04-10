@@ -29,7 +29,7 @@
     - [ ] Add toggle for Grid vs List view.
     - [ ] Implement filtering (Buy/Rent) and sorting.
     - [ ] Map favorite data to property listings.
-3.  **[ ] Task: Conductor - User Manual Verification 'Saved Homes UI' (Protocol in workflow.md)**
+3.  **[~] Task: Conductor - User Manual Verification 'Saved Homes UI' (Protocol in workflow.md)**
 
 ## Phase 4: Integration & Polish
 1.  **[ ] Task: Navigation Updates**
