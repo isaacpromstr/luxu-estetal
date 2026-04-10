@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Separator } from '@/components/ui/separator'
+import { useFilter, AdvancedFilters } from '@/lib/filter-context'
 
 /**
  * Filter criteria for properties.
@@ -24,6 +25,7 @@ export interface FilterValues {
   priceRange: number[];
   propertyTypes: string[];
   beds: string[];
+  advancedFilters: AdvancedFilters;
 }
 
 interface FilterModalProps {
@@ -34,16 +36,44 @@ interface FilterModalProps {
 }
 
 /**
- * A modal dialog that allows users to filter properties by price, type, and bedrooms.
+ * A modal dialog that allows users to filter properties with basic and advanced criteria.
  */
 export function FilterModal({ onApply }: FilterModalProps) {
-  const [priceRange, setPriceRange] = useState([100000, 5000000])
-  const [beds, setBeds] = useState<string[]>([])
-  const [propertyTypes, setPropertyTypes] = useState<string[]>([])
+  const { 
+    state, 
+    setPriceRange: setCtxPriceRange, 
+    setBeds: setCtxBeds, 
+    setPropertyTypes: setCtxPropertyTypes, 
+    setAdvancedFilters: setCtxAdvancedFilters,
+    resetFilters 
+  } = useFilter()
+
+  const [priceRange, setPriceRange] = useState(state.priceRange)
+  const [beds, setBeds] = useState<string[]>(state.beds)
+  const [propertyTypes, setPropertyTypes] = useState<string[]>(state.propertyTypes)
+  const [advancedFilters, setAdvancedFilters] = useState<AdvancedFilters>(state.advancedFilters)
   const [isOpen, setIsOpen] = useState(false)
+
+  // Sync with context when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      setPriceRange(state.priceRange)
+      setBeds(state.beds)
+      setPropertyTypes(state.propertyTypes)
+      setAdvancedFilters(state.advancedFilters)
+    }
+  }, [isOpen, state])
 
   const propertyTypeOptions = ['House', 'Apartment', 'Villa', 'Penthouse']
   const bedOptions = ['1', '2', '3', '4', '5+']
+  const amenityOptions = ['Pool', 'Gym', 'Parking', 'Garden', 'Security', 'Wi-Fi']
+  const ageOptions = [
+    { label: 'Any', value: undefined },
+    { label: 'New Construction', value: 'new' },
+    { label: 'Under 5 years', value: '5' },
+    { label: 'Under 10 years', value: '10' },
+    { label: '20+ years', value: '20+' }
+  ]
 
   const toggleOption = (list: string[], setList: (v: string[]) => void, option: string) => {
     if (list.includes(option)) {
@@ -54,18 +84,23 @@ export function FilterModal({ onApply }: FilterModalProps) {
   }
 
   const handleApply = () => {
+    setCtxPriceRange(priceRange)
+    setCtxBeds(beds)
+    setCtxPropertyTypes(propertyTypes)
+    setCtxAdvancedFilters(advancedFilters)
+    
     onApply?.({
       priceRange,
       propertyTypes,
       beds,
+      advancedFilters,
     })
     setIsOpen(false)
   }
 
   const handleReset = () => {
-    setPriceRange([100000, 5000000])
-    setBeds([])
-    setPropertyTypes([])
+    resetFilters()
+    setIsOpen(false)
   }
 
   return (
@@ -82,7 +117,7 @@ export function FilterModal({ onApply }: FilterModalProps) {
           </Button>
         }
       />
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Filter Properties</DialogTitle>
           <DialogDescription>
@@ -153,9 +188,95 @@ export function FilterModal({ onApply }: FilterModalProps) {
               ))}
             </div>
           </div>
+
+          <Separator />
+
+          {/* Advanced Filters Heading */}
+          <h3 className="text-lg font-bold tracking-tight">Advanced Filters</h3>
+
+          {/* School Rating */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <Label className="text-base font-semibold">School Rating</Label>
+              <span className="text-sm text-muted-foreground font-medium">
+                Min: {advancedFilters.schools || 'Any'}
+              </span>
+            </div>
+            <Slider
+              defaultValue={[0]}
+              value={[advancedFilters.schools || 0]}
+              max={10}
+              step={1}
+              onValueChange={(val) => setAdvancedFilters(prev => ({ ...prev, schools: val[0] }))}
+              className="py-2"
+            />
+          </div>
+
+          {/* Transit Score */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <Label className="text-base font-semibold">Transit Score</Label>
+              <span className="text-sm text-muted-foreground font-medium">
+                Min: {advancedFilters.transitScore || 'Any'}
+              </span>
+            </div>
+            <Slider
+              defaultValue={[0]}
+              value={[advancedFilters.transitScore || 0]}
+              max={100}
+              step={10}
+              onValueChange={(val) => setAdvancedFilters(prev => ({ ...prev, transitScore: val[0] }))}
+              className="py-2"
+            />
+          </div>
+
+          {/* Amenities */}
+          <div className="space-y-4">
+            <Label className="text-base font-semibold">Amenities</Label>
+            <div className="grid grid-cols-2 gap-4">
+              {amenityOptions.map((amenity) => (
+                <div key={amenity} className="flex items-center space-x-2">
+                  <Checkbox 
+                    id={`amenity-${amenity}`} 
+                    checked={advancedFilters.amenities.includes(amenity)}
+                    onCheckedChange={() => {
+                      const newAmenities = advancedFilters.amenities.includes(amenity)
+                        ? advancedFilters.amenities.filter(a => a !== amenity)
+                        : [...advancedFilters.amenities, amenity]
+                      setAdvancedFilters(prev => ({ ...prev, amenities: newAmenities }))
+                    }}
+                  />
+                  <label
+                    htmlFor={`amenity-${amenity}`}
+                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                  >
+                    {amenity}
+                  </label>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Building Age */}
+          <div className="space-y-4">
+            <Label className="text-base font-semibold">Building Age</Label>
+            <div className="flex flex-wrap gap-2">
+              {ageOptions.map((option) => (
+                <Button
+                  key={option.label}
+                  variant={advancedFilters.buildingAge === option.value ? 'default' : 'outline'}
+                  size="sm"
+                  className="rounded-full px-4"
+                  onClick={() => setAdvancedFilters(prev => ({ ...prev, buildingAge: option.value }))}
+                >
+                  {option.label}
+                </Button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <DialogFooter className="gap-2">
+        <DialogFooter className="gap-2 sm:justify-between sticky bottom-0 bg-background pt-4 border-t">
           <Button variant="outline" className="rounded-full" onClick={handleReset}>
             Reset
           </Button>
