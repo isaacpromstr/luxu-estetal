@@ -26,7 +26,7 @@ This plan outlines the steps to integrate and functionalize the property search 
 - [x] Task: Enhance `useProperties` Hook (6059257)
     - Modify `useProperties` to accept `FilterState`.
     - Implement client-side filtering logic for all criteria.
-- [ ] Task: Update PropertyListing Component
+- [x] Task: Update PropertyListing Component (3a98213)
     - Consume `FilterContext` and pass state to `useProperties`.
     - Ensure 'Buy/Rent' tabs work in conjunction with other filters.
 - [ ] Task: Write Integration Tests
