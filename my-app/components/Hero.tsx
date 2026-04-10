@@ -1,13 +1,47 @@
 'use client'
 
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { Search, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { FilterModal } from './FilterModal'
+import { useFilter } from '@/lib/filter-context'
 
 export function Hero() {
+  const { state, setQuery, setPropertyTypes } = useFilter()
+  const [localQuery, setLocalQuery] = useState(state.searchQuery)
   const categories = ['All', 'House', 'Apartment', 'Villa', 'Penthouse']
+
+  // Update local query when context changes (e.g. on reset)
+  useEffect(() => {
+    setLocalQuery(state.searchQuery)
+  }, [state.searchQuery])
+
+  // Debounce search query update
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (localQuery !== state.searchQuery) {
+        setQuery(localQuery)
+      }
+    }, 500)
+
+    return () => clearTimeout(timer)
+  }, [localQuery, setQuery, state.searchQuery])
+
+  const handleCategoryClick = (category: string) => {
+    if (category === 'All') {
+      setPropertyTypes([])
+    } else {
+      setPropertyTypes([category])
+    }
+  }
+
+  const isCategoryActive = (category: string) => {
+    if (category === 'All') {
+      return state.propertyTypes.length === 0
+    }
+    return state.propertyTypes.includes(category)
+  }
 
   return (
     <section className="flex flex-col items-center justify-center py-20 px-6 text-center space-y-10">
@@ -26,6 +60,8 @@ export function Hero() {
             type="text" 
             placeholder="Search by city, neighborhood, or address..." 
             className="w-full h-14 pl-12 pr-32 rounded-full border-muted bg-background text-base shadow-sm focus-visible:ring-primary focus-visible:border-primary"
+            value={localQuery}
+            onChange={(e) => setLocalQuery(e.target.value)}
           />
           <div className="absolute inset-y-1.5 right-1.5 flex items-center">
             <Button size="lg" className="h-11 px-8 rounded-full bg-primary hover:bg-primary/90 text-white font-medium">
@@ -39,10 +75,11 @@ export function Hero() {
           {categories.map((category) => (
             <Button
               key={category}
-              variant={category === 'All' ? 'default' : 'outline'}
+              variant={isCategoryActive(category) ? 'default' : 'outline'}
               size="sm"
+              onClick={() => handleCategoryClick(category)}
               className={`rounded-full px-6 h-9 font-medium transition-all ${
-                category === 'All' ? 'bg-zinc-900 text-white hover:bg-zinc-800 border-none' : 'text-muted-foreground border-zinc-200 hover:border-primary hover:text-primary'
+                isCategoryActive(category) ? 'bg-zinc-900 text-white hover:bg-zinc-800 border-none' : 'text-muted-foreground border-zinc-200 hover:border-primary hover:text-primary'
               }`}
             >
               {category}
