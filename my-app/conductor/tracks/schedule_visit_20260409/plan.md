@@ -1,0 +1,37 @@
+# Implementation Plan: Schedule a Viewing
+
+## Phase 1: Database Schema & API Setup
+- [ ] **Task: Define and Create the `viewings` Table in Supabase**
+    - [ ] Write a migration script for the `viewings` table.
+    - [ ] Columns: `id` (uuid), `property_id` (uuid), `user_id` (uuid), `scheduled_date` (date), `scheduled_time` (time), `message` (text), `status` (text, default: 'PENDING'), `created_at` (timestamp).
+    - [ ] Set up Row Level Security (RLS) policies to allow users to insert their own viewings and view their own.
+- [ ] **Task: Create API Helper for Creating Viewings**
+    - [ ] Create a new API function in `lib/api.ts` to insert a viewing into the `viewings` table.
+    - [ ] Write unit tests in `__tests__/lib/api.test.ts` (or similar) to verify the insert functionality.
+- [ ] **Task: Conductor - User Manual Verification 'Phase 1: Database Schema & API Setup' (Protocol in workflow.md)**
+
+## Phase 2: User Interface Implementation
+- [ ] **Task: Create the Viewing Page Structure**
+    - [ ] Create a new page `app/property/[id]/schedule/page.tsx`.
+    - [ ] Implement the layout based on `prd/resources/schedule_visit_screen/code.html`.
+    - [ ] Write a simple test to ensure the page renders.
+- [ ] **Task: Implement Date & Time Selection Components**
+    - [ ] Integrate a calendar component (e.g., from `shadcn/ui`) for date selection.
+    - [ ] Create a time slot selection grid.
+    - [ ] Add the message text area.
+    - [ ] Write tests for the interactive components.
+- [ ] **Task: Add Navigation to the Schedule Page**
+    - [ ] Add a "Schedule a Viewing" button to the Property Details page (`app/property/[id]/page.tsx`).
+    - [ ] Write tests to ensure the button navigates to the correct URL.
+- [ ] **Task: Conductor - User Manual Verification 'Phase 2: User Interface Implementation' (Protocol in workflow.md)**
+
+## Phase 3: Business Logic & Integration
+- [ ] **Task: Implement Form Submission and Persistence**
+    - [ ] Handle the form submission by calling the API helper from Phase 1.
+    - [ ] Implement validation (e.g., ensure date/time are selected) using `zod`.
+    - [ ] Write tests for the form submission and validation logic.
+- [ ] **Task: Implement Redirection to Dashboard**
+    - [ ] After a successful booking, redirect the user to `/dashboard` (or where they can see their viewings).
+    - [ ] Show a success toast or alert.
+    - [ ] Write a test to verify the redirect.
+- [ ] **Task: Conductor - User Manual Verification 'Phase 3: Business Logic & Integration' (Protocol in workflow.md)**

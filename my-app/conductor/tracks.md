@@ -12,3 +12,8 @@
 
 - [x] **Track: Implement Favorites List Screen (Saved Homes)**
 *Link: [./tracks/favorites_list_20260408/](./tracks/favorites_list_20260408/)*
+
+---
+
+- [ ] **Track: Implement 'Schedule a Viewing' feature for properties**
+*Link: [./tracks/schedule_visit_20260409/](./tracks/schedule_visit_20260409/)*
