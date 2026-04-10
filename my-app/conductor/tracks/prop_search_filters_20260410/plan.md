@@ -3,7 +3,7 @@
 This plan outlines the steps to integrate and functionalize the property search filters on the home page.
 
 ## Phase 1: Shared Filter State (React Context)
-- [ ] Task: Define Filter Types and Context
+- [x] Task: Define Filter Types and Context (9b23279)
     - Create `lib/filter-context.tsx` with `FilterState`, `FilterActions`, and `FilterProvider`.
     - Include state for `searchQuery`, `category`, `priceRange`, `beds`, `propertyTypes`, and `advancedFilters`.
 - [ ] Task: Provide Context in Root Layout or Page
