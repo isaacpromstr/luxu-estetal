@@ -33,5 +33,5 @@ This plan outlines the steps to integrate and functionalize the property search 
     - Verify that changing a filter in the Modal updates the rendered list in `PropertyListing`.
 
 ## Phase 4: Final Verification & Checkpointing
-- [ ] Task: Conductor - User Manual Verification 'Functional Property Search Filters' (Protocol in workflow.md)
+- [~] Task: Conductor - User Manual Verification 'Functional Property Search Filters' (Protocol in workflow.md)
 - [ ] Task: Final Checkpoint and Verification Report
