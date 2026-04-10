@@ -3,6 +3,8 @@ import { useFavorites } from '@/hooks/useFavorites'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import * as api from '@/lib/api'
 import { supabase } from '@/lib/supabase'
+import { FavoritesProvider } from '@/lib/FavoritesContext'
+import React from 'react'
 
 // Mock API and Supabase
 vi.mock('@/lib/api', () => ({
@@ -23,11 +25,15 @@ vi.mock('@/lib/supabase', () => ({
 }))
 
 describe('useFavorites hook', () => {
-  const mockUserId = 'user-123'
+  const mockUserId = '123e4567-e89b-12d3-a456-426614174001'
   const mockProperties = [
-    { id: '1', title: 'Prop 1', isFavorite: true },
-    { id: '2', title: 'Prop 2', isFavorite: true },
+    { id: '123e4567-e89b-12d3-a456-426614174002', title: 'Prop 1', isFavorite: true },
+    { id: '123e4567-e89b-12d3-a456-426614174003', title: 'Prop 2', isFavorite: true },
   ]
+
+  const wrapper = ({ children }: { children: React.ReactNode }) => (
+    <FavoritesProvider>{children}</FavoritesProvider>
+  )
 
   beforeEach(() => {
     vi.clearAllMocks()
@@ -40,7 +46,7 @@ describe('useFavorites hook', () => {
   it('should fetch favorites on mount', async () => {
     vi.mocked(api.fetchFavorites).mockResolvedValue(mockProperties as any)
 
-    const { result } = renderHook(() => useFavorites())
+    const { result } = renderHook(() => useFavorites(), { wrapper })
 
     // Initial state
     expect(result.current.loading).toBe(true)
@@ -60,40 +66,41 @@ describe('useFavorites hook', () => {
     vi.mocked(api.addFavorite).mockResolvedValue(undefined)
     vi.mocked(api.removeFavorite).mockResolvedValue(undefined)
 
-    const { result } = renderHook(() => useFavorites())
+    const { result } = renderHook(() => useFavorites(), { wrapper })
 
     await act(async () => {
       await new Promise(resolve => setTimeout(resolve, 0))
     })
 
+    const propId1 = mockProperties[0].id
     // Test removing favorite
     await act(async () => {
-      await result.current.toggleFavorite('1')
+      await result.current.toggleFavorite(propId1)
     })
 
-    expect(api.removeFavorite).toHaveBeenCalledWith(mockUserId, '1')
+    expect(api.removeFavorite).toHaveBeenCalledWith(mockUserId, propId1)
     expect(result.current.favorites).toHaveLength(1)
-    expect(result.current.isFavorite('1')).toBe(false)
+    expect(result.current.isFavorite(propId1)).toBe(false)
 
     // Test adding favorite
+    const validUuid = '123e4567-e89b-12d3-a456-426614174000'
     await act(async () => {
-      await result.current.toggleFavorite('3')
+      await result.current.toggleFavorite(validUuid)
     })
 
-    expect(api.addFavorite).toHaveBeenCalledWith(mockUserId, '3')
-    // Note: In real implementation, we might want to re-fetch or optimistically update
+    expect(api.addFavorite).toHaveBeenCalledWith(mockUserId, validUuid)
   })
 
   it('should check if a property is favorite', async () => {
     vi.mocked(api.fetchFavorites).mockResolvedValue(mockProperties as any)
-    const { result } = renderHook(() => useFavorites())
+    const { result } = renderHook(() => useFavorites(), { wrapper })
 
     await act(async () => {
       await new Promise(resolve => setTimeout(resolve, 0))
     })
 
-    expect(result.current.isFavorite('1')).toBe(true)
-    expect(result.current.isFavorite('3')).toBe(false)
+    expect(result.current.isFavorite(mockProperties[0].id)).toBe(true)
+    expect(result.current.isFavorite('non-existent')).toBe(false)
   })
 
   it('should update favorites when auth state changes', async () => {
@@ -105,7 +112,7 @@ describe('useFavorites hook', () => {
 
     vi.mocked(api.fetchFavorites).mockResolvedValue(mockProperties as any)
 
-    const { result } = renderHook(() => useFavorites())
+    const { result } = renderHook(() => useFavorites(), { wrapper })
 
     // Wait for initial load
     await act(async () => {
@@ -124,7 +131,7 @@ describe('useFavorites hook', () => {
     // Trigger auth change to signed in
     vi.mocked(api.fetchFavorites).mockResolvedValue([mockProperties[0]] as any)
     await act(async () => {
-      authCallback('SIGNED_IN', { user: { id: 'new-user' } })
+      authCallback('SIGNED_IN', { user: { id: 'new-user' } } as any)
     })
 
     // Wait for fetch
@@ -133,5 +140,38 @@ describe('useFavorites hook', () => {
     })
     expect(api.fetchFavorites).toHaveBeenCalledWith('new-user')
     expect(result.current.favorites).toHaveLength(1)
+  })
+
+  it('should refresh favorites when refresh is called', async () => {
+    vi.mocked(api.fetchFavorites).mockResolvedValue(mockProperties as any)
+    const { result } = renderHook(() => useFavorites(), { wrapper })
+
+    // Wait for initial load
+    await act(async () => {
+      await new Promise(resolve => setTimeout(resolve, 0))
+    })
+
+    await act(async () => {
+      await result.current.refresh()
+    })
+
+    expect(api.fetchFavorites).toHaveBeenCalledTimes(2) // Mount + Refresh
+  })
+
+  it('should not toggle if UUID is invalid', async () => {
+    const { result } = renderHook(() => useFavorites(), { wrapper })
+    
+    // Mock window.alert
+    const alertMock = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    
+    await act(async () => {
+      await result.current.toggleFavorite('invalid-uuid')
+    })
+
+    expect(api.addFavorite).not.toHaveBeenCalled()
+    expect(api.removeFavorite).not.toHaveBeenCalled()
+    expect(alertMock).toHaveBeenCalled()
+    
+    alertMock.mockRestore()
   })
 })

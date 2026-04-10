@@ -8,9 +8,9 @@ import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { Property } from '@/lib/types'
 import { Session } from '@supabase/supabase-js'
-import { fetchFavorites } from '@/lib/api'
 import { PropertyCard } from '@/components/PropertyCard'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useFavorites } from '@/hooks/useFavorites'
 
 /**
  * Saved Homes Page
@@ -18,29 +18,20 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
  */
 export default function SavedHomesPage() {
   const [session, setSession] = useState<Session | null>(null)
-  const [favorites, setFavorites] = useState<Property[]>([])
+  const { favorites, loading: favoritesLoading } = useFavorites()
   const [loading, setLoading] = useState(true)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [activeFilter, setActiveFilter] = useState<'All' | 'Buy' | 'Rent'>('All')
   const [sortBy, setSortBy] = useState<'newest' | 'price_asc' | 'price_desc'>('newest')
 
   useEffect(() => {
-    async function loadData() {
+    async function getSession() {
       const { data: { session: currentSession } } = await supabase.auth.getSession()
       setSession(currentSession)
-      
-      if (currentSession) {
-        try {
-          const props = await fetchFavorites(currentSession.user.id)
-          setFavorites(props)
-        } catch (error) {
-          console.error('Error fetching favorites:', error)
-        }
-      }
       setLoading(false)
     }
 
-    loadData()
+    getSession()
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session)
@@ -66,14 +57,13 @@ export default function SavedHomesPage() {
     } else if (sortBy === 'price_desc') {
       result.sort((a, b) => b.price - a.price)
     } else if (sortBy === 'newest') {
-      // Assuming createdAt is ISO string, sort by it descending
       result.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     }
 
     return result
   }, [favorites, activeFilter, sortBy])
 
-  if (loading) {
+  if (loading || favoritesLoading) {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />

@@ -101,23 +101,65 @@ export function Navbar() {
 
       {/* Navigation Links - Centered */}
       <div className="hidden md:flex items-center gap-10">
-        <Link href="/" className="text-[15px] font-semibold text-foreground border-b-2 border-primary pb-1">
+        <Link 
+          href="/" 
+          className={`text-[15px] pb-1 border-b-2 transition-colors ${
+            pathname === '/' 
+              ? 'font-semibold text-foreground border-primary' 
+              : 'font-medium text-muted-foreground hover:text-foreground border-transparent'
+          }`}
+        >
           Buy
         </Link>
-        <Link href="/rent" className="text-[15px] font-medium text-muted-foreground hover:text-foreground transition-colors pb-1 border-b-2 border-transparent">
+        <Link 
+          href="/rent" 
+          className={`text-[15px] pb-1 border-b-2 transition-colors ${
+            pathname === '/rent' 
+              ? 'font-semibold text-foreground border-primary' 
+              : 'font-medium text-muted-foreground hover:text-foreground border-transparent'
+          }`}
+        >
           Rent
         </Link>
-        <Link href="/sell" className="text-[15px] font-medium text-muted-foreground hover:text-foreground transition-colors pb-1 border-b-2 border-transparent">
+        <Link 
+          href="/sell" 
+          className={`text-[15px] pb-1 border-b-2 transition-colors ${
+            pathname === '/sell' 
+              ? 'font-semibold text-foreground border-primary' 
+              : 'font-medium text-muted-foreground hover:text-foreground border-transparent'
+          }`}
+        >
           Sell
         </Link>
-        <Link href="/saved" className="text-[15px] font-medium text-muted-foreground hover:text-foreground transition-colors pb-1 border-b-2 border-transparent">
+        <Link 
+          href="/saved" 
+          className={`text-[15px] pb-1 border-b-2 transition-colors ${
+            pathname === '/saved' 
+              ? 'font-semibold text-foreground border-primary' 
+              : 'font-medium text-muted-foreground hover:text-foreground border-transparent'
+          }`}
+        >
           Saved Homes
         </Link>
-        <Link href="/dashboard/properties" className="text-[15px] font-medium text-muted-foreground hover:text-foreground transition-colors pb-1 border-b-2 border-transparent">
+        <Link 
+          href="/dashboard/properties" 
+          className={`text-[15px] pb-1 border-b-2 transition-colors ${
+            pathname.startsWith('/dashboard/properties') 
+              ? 'font-semibold text-foreground border-primary' 
+              : 'font-medium text-muted-foreground hover:text-foreground border-transparent'
+          }`}
+        >
           My Properties
         </Link>
         {isOwner && (
-          <Link href="/dashboard/users" className="text-[15px] font-bold text-orange-600 hover:text-orange-700 transition-colors pb-1 border-b-2 border-transparent flex items-center gap-1">
+          <Link 
+            href="/dashboard/users" 
+            className={`text-[15px] pb-1 border-b-2 transition-colors flex items-center gap-1 ${
+              pathname === '/dashboard/users' 
+                ? 'font-bold text-orange-600 border-orange-600' 
+                : 'font-bold text-orange-600 hover:text-orange-700 border-transparent'
+            }`}
+          >
             <Shield className="size-4" />
             Users
           </Link>
