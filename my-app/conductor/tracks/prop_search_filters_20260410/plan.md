@@ -23,7 +23,7 @@ This plan outlines the steps to integrate and functionalize the property search 
     - Verify UI interactions trigger context updates. (Covered in Tasks 1 & 2)
 
 ## Phase 3: Filtering Logic & Integration
-- [ ] Task: Enhance `useProperties` Hook
+- [x] Task: Enhance `useProperties` Hook (6059257)
     - Modify `useProperties` to accept `FilterState`.
     - Implement client-side filtering logic for all criteria.
 - [ ] Task: Update PropertyListing Component
