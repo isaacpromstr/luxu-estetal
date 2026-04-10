@@ -17,3 +17,8 @@
 
 - [x] **Track: Implement 'Schedule a Viewing' feature for properties**
 *Link: [./tracks/schedule_visit_20260409/](./tracks/schedule_visit_20260409/)*
+
+---
+
+- [ ] **Track: Functional Property Search Filters**
+*Link: [./tracks/prop_search_filters_20260410/](./tracks/prop_search_filters_20260410/)*
