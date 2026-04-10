@@ -21,7 +21,7 @@
 3.  **[x] Task: Conductor - User Manual Verification 'Favorites Interaction' (Protocol in workflow.md)** [1566a99]
 
 
-## Phase 3: Saved Homes Page Development
+## Phase 3: Saved Homes Page Development [checkpoint: 42b0d47]
 1.  **[x] Task: Page Layout & Routing** [be52d69]
     - [ ] Create `app/saved/page.tsx` with authentication protection.
     - [ ] Implement the header and empty state according to PRD designs.
@@ -29,7 +29,7 @@
     - [ ] Add toggle for Grid vs List view.
     - [ ] Implement filtering (Buy/Rent) and sorting.
     - [ ] Map favorite data to property listings.
-3.  **[~] Task: Conductor - User Manual Verification 'Saved Homes UI' (Protocol in workflow.md)**
+3.  **[x] Task: Conductor - User Manual Verification 'Saved Homes UI' (Protocol in workflow.md)** [42b0d47]
 
 ## Phase 4: Integration & Polish
 1.  **[ ] Task: Navigation Updates**
