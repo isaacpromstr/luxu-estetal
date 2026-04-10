@@ -15,5 +15,5 @@
 
 ---
 
-- [~] **Track: Implement 'Schedule a Viewing' feature for properties**
+- [x] **Track: Implement 'Schedule a Viewing' feature for properties**
 *Link: [./tracks/schedule_visit_20260409/](./tracks/schedule_visit_20260409/)*
