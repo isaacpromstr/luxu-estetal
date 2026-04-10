@@ -67,6 +67,8 @@ export interface Property {
   isFavorite?: boolean;
   createdAt: string;
   ownerId?: string;
+  schools?: number; // min rating
+  transitScore?: number; // min score
 }
 
 export type ViewingStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED';

@@ -60,6 +60,8 @@ export const mockProperties: Property[] = [
     isNew: true,
     isFavorite: false,
     createdAt: new Date().toISOString(),
+    schools: 9,
+    transitScore: 85,
   },
   {
     id: '550e8400-e29b-41d4-a716-446655440002',
@@ -99,6 +101,8 @@ export const mockProperties: Property[] = [
     badges: ['NEW ARRIVAL'],
     isFavorite: false,
     createdAt: new Date().toISOString(),
+    schools: 9,
+    transitScore: 85,
   },
   ...Array.from({ length: 6 }).map((_, i) => {
     const propertyType = (['House', 'Apartment', 'Villa', 'Penthouse'][(i % 4)]) as any;
