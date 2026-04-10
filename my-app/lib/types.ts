@@ -68,3 +68,18 @@ export interface Property {
   createdAt: string;
   ownerId?: string;
 }
+
+export type ViewingStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED';
+
+export interface Viewing {
+  id: string;
+  propertyId: string;
+  userId: string;
+  scheduledDate: string;
+  scheduledTime: string;
+  message?: string;
+  status: ViewingStatus;
+  createdAt: string;
+  updatedAt: string;
+  property?: Property; // Optional populated property data
+}

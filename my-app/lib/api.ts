@@ -247,6 +247,74 @@ export async function removeFavorite(userId: string, propertyId: string): Promis
 }
 
 /**
+ * Creates a new viewing/visit request.
+ */
+export async function createViewing(viewingData: {
+  propertyId: string;
+  userId: string;
+  scheduledDate: string;
+  scheduledTime: string;
+  message?: string;
+}): Promise<Viewing> {
+  const dbData = {
+    property_id: viewingData.propertyId,
+    user_id: viewingData.userId,
+    scheduled_date: viewingData.scheduledDate,
+    scheduled_time: viewingData.scheduledTime,
+    message: viewingData.message,
+  }
+
+  const { data, error } = await supabase
+    .from('viewings')
+    .insert([dbData])
+    .select()
+    .single()
+
+  if (error) {
+    console.error('Error creating viewing:', error)
+    throw error
+  }
+
+  return mapDbToViewing(data)
+}
+
+/**
+ * Fetches all viewings for a specific user.
+ */
+export async function fetchUserViewings(userId: string): Promise<Viewing[]> {
+  const { data, error } = await supabase
+    .from('viewings')
+    .select('*, property:properties(*)')
+    .eq('user_id', userId)
+    .order('scheduled_date', { ascending: true })
+
+  if (error) {
+    console.error('Error fetching user viewings:', error)
+    throw error
+  }
+
+  return (data || []).map(mapDbToViewing)
+}
+
+/**
+ * Helper to map database record to Viewing type.
+ */
+function mapDbToViewing(data: any): Viewing {
+  return {
+    id: data.id,
+    propertyId: data.property_id,
+    userId: data.user_id,
+    scheduledDate: data.scheduled_date,
+    scheduledTime: data.scheduled_time,
+    message: data.message,
+    status: data.status,
+    createdAt: data.created_at,
+    updatedAt: data.updated_at,
+    property: data.property ? mapDbToProperty(data.property) : undefined,
+  }
+}
+
+/**
  * Helper to check if a string is a valid UUID.
  */
 function isUUID(id: string): boolean {
