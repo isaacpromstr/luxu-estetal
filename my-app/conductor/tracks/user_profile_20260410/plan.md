@@ -24,7 +24,7 @@
     - [x] Implement profile page UI.
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Profile UI & Editing' (Protocol in workflow.md) c15aaee
 
-## Phase 3: Favorites & Settings Integration (TDD)
+## Phase 3: Favorites & Settings Integration (TDD) [checkpoint: a5d302a]
 - [x] Task: Integrate `FavoritePropertiesList` into the profile page. 517768c
     - [x] Write tests for favorites integration.
     - [x] Implement UI for listing saved properties.
@@ -34,4 +34,4 @@
 - [x] Task: Add navigation links to the profile screen in `Navbar` and `Dashboard`. 8e6519f
     - [x] Write tests for navigation links.
     - [x] Implement links.
-- [ ] Task: Conductor - User Manual Verification 'Phase 3: Favorites & Settings Integration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 3: Favorites & Settings Integration' (Protocol in workflow.md) a5d302a
