@@ -19,9 +19,9 @@
 - [x] Task: Implement Avatar Upload functionality. 2e2d006
     - [x] Write tests for avatar upload (file validation, Supabase storage integration).
     - [x] Implement upload logic and UI.
-- [ ] Task: Create the main `/profile` page.
-    - [ ] Write tests for profile page (layout, authenticated access).
-    - [ ] Implement profile page UI.
+- [x] Task: Create the main `/profile` page. 685274d
+    - [x] Write tests for profile page (layout, authenticated access).
+    - [x] Implement profile page UI.
 - [ ] Task: Conductor - User Manual Verification 'Phase 2: Profile UI & Editing' (Protocol in workflow.md)
 
 ## Phase 3: Favorites & Settings Integration (TDD)

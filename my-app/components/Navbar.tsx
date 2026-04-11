@@ -182,14 +182,16 @@ export function Navbar() {
           <>
             {session ? (
               <div className="flex items-center gap-4">
-                <Button variant="ghost" size="icon" className="rounded-full ring-1 ring-zinc-200 p-0.5 hover:bg-muted" aria-label="Profile">
-                  <Avatar className="size-9">
-                    <AvatarImage src={session.user.user_metadata.avatar_url} alt={session.user.user_metadata.full_name || 'User'} />
-                    <AvatarFallback className="bg-orange-100 text-orange-800">
-                      <User className="size-5" />
-                    </AvatarFallback>
-                  </Avatar>
-                </Button>
+                <Link href="/profile">
+                  <Button variant="ghost" size="icon" className="rounded-full ring-1 ring-zinc-200 p-0.5 hover:bg-muted" aria-label="Profile">
+                    <Avatar className="size-9">
+                      <AvatarImage src={session.user.user_metadata.avatar_url} alt={session.user.user_metadata.full_name || 'User'} />
+                      <AvatarFallback className="bg-orange-100 text-orange-800">
+                        <User className="size-5" />
+                      </AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </Link>
                 <Button variant="outline" size="sm" className="rounded-full" onClick={handleLogout} aria-label="Logout">
                   Logout
                 </Button>
