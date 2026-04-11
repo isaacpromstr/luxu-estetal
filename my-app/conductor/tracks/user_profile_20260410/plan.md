@@ -28,9 +28,9 @@
 - [x] Task: Integrate `FavoritePropertiesList` into the profile page. 517768c
     - [x] Write tests for favorites integration.
     - [x] Implement UI for listing saved properties.
-- [ ] Task: Implement Account Settings section (Password, Notifications).
-    - [ ] Write tests for settings UI and integration.
-    - [ ] Implement settings UI.
+- [x] Task: Implement Account Settings section (Password, Notifications). 5c2e496
+    - [x] Write tests for settings UI and integration.
+    - [x] Implement settings UI.
 - [ ] Task: Add navigation links to the profile screen in `Navbar` and `Dashboard`.
     - [ ] Write tests for navigation links.
     - [ ] Implement links.
