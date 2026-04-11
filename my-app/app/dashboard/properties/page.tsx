@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Plus, Loader2 } from 'lucide-react'
+import { Plus, Loader2, User } from 'lucide-react'
 import { Navbar } from '@/components/Navbar'
 import { ManagementPropertyCard } from '@/components/ManagementPropertyCard'
 import { fetchPropertiesByOwner } from '@/lib/api'
@@ -90,10 +90,18 @@ export default function DashboardPropertiesPage() {
             <h1 className="text-3xl font-bold tracking-tight">Mis Propiedades</h1>
             <p className="text-muted-foreground mt-1">Gestiona y haz seguimiento de tus anuncios de propiedades</p>
           </div>
-          <Button render={<Link href="/dashboard/properties/add" />} nativeButton={false} className="rounded-full gap-2">
-            <Plus className="size-4" />
-            Anunciar Propiedad
-          </Button>
+          <div className="flex items-center gap-3">
+            <Link href="/profile">
+              <Button variant="outline" className="rounded-full gap-2">
+                <User className="size-4" />
+                Ver Perfil
+              </Button>
+            </Link>
+            <Button render={<Link href="/dashboard/properties/add" />} nativeButton={false} className="rounded-full gap-2">
+              <Plus className="size-4" />
+              Anunciar Propiedad
+            </Button>
+          </div>
         </div>
 
         {properties.length === 0 ? (
