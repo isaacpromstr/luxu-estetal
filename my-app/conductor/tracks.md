@@ -25,5 +25,5 @@
 
 ---
 
-- [ ] **Track: User Profile screen for managing personal info, avatar, and favorites.**
+- [x] **Track: User Profile screen for managing personal info, avatar, and favorites.**
 *Link: [./tracks/user_profile_20260410/](./tracks/user_profile_20260410/)*
