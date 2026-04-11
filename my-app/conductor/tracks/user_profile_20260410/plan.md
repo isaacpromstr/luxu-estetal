@@ -1,13 +1,13 @@
 # Implementation Plan: User Profile Screen (user_profile_20260410)
 
-## Phase 1: Foundation & Profile Data (TDD)
+## Phase 1: Foundation & Profile Data (TDD) [checkpoint: 97d62be]
 - [x] Task: Create `ProfileContext` for managing user profile state and metadata. 4fb1b10
     - [x] Write tests for `ProfileContext` (initial state, loading, updates).
     - [x] Implement `ProfileContext` using Supabase auth metadata.
 - [x] Task: Create `useProfile` hook for easy access to profile data. 4fb1b10
     - [x] Write tests for `useProfile` hook.
     - [x] Implement `useProfile` hook.
-- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Profile Data' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Profile Data' (Protocol in workflow.md) 97d62be
 
 ## Phase 2: Profile UI & Editing (TDD)
 - [ ] Task: Create `ProfileHeader` component (Avatar, Name, Bio display).
