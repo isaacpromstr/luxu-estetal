@@ -31,7 +31,7 @@
 - [x] Task: Implement Account Settings section (Password, Notifications). 5c2e496
     - [x] Write tests for settings UI and integration.
     - [x] Implement settings UI.
-- [ ] Task: Add navigation links to the profile screen in `Navbar` and `Dashboard`.
-    - [ ] Write tests for navigation links.
-    - [ ] Implement links.
+- [x] Task: Add navigation links to the profile screen in `Navbar` and `Dashboard`. 8e6519f
+    - [x] Write tests for navigation links.
+    - [x] Implement links.
 - [ ] Task: Conductor - User Manual Verification 'Phase 3: Favorites & Settings Integration' (Protocol in workflow.md)
