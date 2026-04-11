@@ -9,7 +9,7 @@
     - [x] Implement `useProfile` hook.
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Profile Data' (Protocol in workflow.md) 97d62be
 
-## Phase 2: Profile UI & Editing (TDD)
+## Phase 2: Profile UI & Editing (TDD) [checkpoint: c15aaee]
 - [x] Task: Create `ProfileHeader` component (Avatar, Name, Bio display). 0f82057
     - [x] Write tests for `ProfileHeader` (props, rendering).
     - [x] Implement `ProfileHeader`.
@@ -22,7 +22,7 @@
 - [x] Task: Create the main `/profile` page. 685274d
     - [x] Write tests for profile page (layout, authenticated access).
     - [x] Implement profile page UI.
-- [ ] Task: Conductor - User Manual Verification 'Phase 2: Profile UI & Editing' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Phase 2: Profile UI & Editing' (Protocol in workflow.md) c15aaee
 
 ## Phase 3: Favorites & Settings Integration (TDD)
 - [ ] Task: Integrate `FavoritePropertiesList` into the profile page.
