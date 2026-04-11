@@ -26,6 +26,10 @@ vi.mock('../../../components/FavoritePropertiesList', () => ({
   FavoritePropertiesList: () => <div data-testid="favorite-properties-list">FavoritePropertiesList</div>
 }))
 
+vi.mock('../../../components/AccountSettings', () => ({
+  AccountSettings: () => <div data-testid="account-settings">AccountSettings</div>
+}))
+
 vi.mock('next/navigation', () => ({
   useRouter: vi.fn(() => ({
     push: vi.fn(),

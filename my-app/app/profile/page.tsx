@@ -6,6 +6,7 @@ import { Navbar } from '@/components/Navbar'
 import { ProfileHeader } from '@/components/ProfileHeader'
 import { ProfileEditForm } from '@/components/ProfileEditForm'
 import { FavoritePropertiesList } from '@/components/FavoritePropertiesList'
+import { AccountSettings } from '@/components/AccountSettings'
 import { useProfile } from '@/lib/ProfileContext'
 import { Loader2, Heart } from 'lucide-react'
 
@@ -59,22 +60,8 @@ export default function ProfilePage() {
           
           <div className="space-y-8">
             <section className="sticky top-24">
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-border mb-8">
-                <h2 className="text-lg font-bold text-foreground mb-4">Account Overview</h2>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center py-2 border-b border-border/50">
-                    <span className="text-muted-foreground text-sm">Status</span>
-                    <span className="text-green-600 text-sm font-semibold flex items-center gap-1.5">
-                      <span className="size-2 bg-green-600 rounded-full" />
-                      Active
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-border/50">
-                    <span className="text-muted-foreground text-sm">Member Since</span>
-                    <span className="text-foreground text-sm font-medium">April 2026</span>
-                  </div>
-                </div>
-              </div>
+              <h2 className="text-xl font-bold text-foreground mb-6">Settings</h2>
+              <AccountSettings />
             </section>
           </div>
         </div>
