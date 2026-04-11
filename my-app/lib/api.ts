@@ -3,6 +3,33 @@ import { Property, UserProfile, UserRole, UserStatus } from './types'
 import { supabase } from './supabase'
 
 /**
+ * Uploads a user avatar to Supabase Storage and returns its public URL.
+ */
+export async function uploadAvatar(userId: string, file: File): Promise<string> {
+  const fileExt = file.name.split('.').pop()
+  const fileName = `${userId}-${Date.now()}.${fileExt}`
+  const filePath = `avatars/${fileName}`
+
+  const { data, error } = await supabase.storage
+    .from('avatars')
+    .upload(filePath, file, {
+      upsert: true,
+      contentType: file.type,
+    })
+
+  if (error) {
+    console.error('Error uploading avatar:', error)
+    throw error
+  }
+
+  const { data: { publicUrl } } = supabase.storage
+    .from('avatars')
+    .getPublicUrl(filePath)
+
+  return publicUrl
+}
+
+/**
  * Fetches all user profiles with optional search query.
  */
 export async function fetchUserProfiles(searchQuery?: string): Promise<UserProfile[]> {
