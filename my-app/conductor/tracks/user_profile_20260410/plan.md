@@ -4,9 +4,9 @@
 - [x] Task: Create `ProfileContext` for managing user profile state and metadata. 4fb1b10
     - [x] Write tests for `ProfileContext` (initial state, loading, updates).
     - [x] Implement `ProfileContext` using Supabase auth metadata.
-- [ ] Task: Create `useProfile` hook for easy access to profile data.
-    - [ ] Write tests for `useProfile` hook.
-    - [ ] Implement `useProfile` hook.
+- [x] Task: Create `useProfile` hook for easy access to profile data. 4fb1b10
+    - [x] Write tests for `useProfile` hook.
+    - [x] Implement `useProfile` hook.
 - [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Profile Data' (Protocol in workflow.md)
 
 ## Phase 2: Profile UI & Editing (TDD)
