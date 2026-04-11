@@ -25,13 +25,13 @@
     - [x] Write tests to ensure the button navigates to the correct URL.
 - [x] **Task: Conductor - User Manual Verification 'Phase 2: User Interface Implementation' (Protocol in workflow.md)** b7696cd
 
-## Phase 3: Business Logic & Integration
-- [x] **Task: Implement Form Submission and Persistence** 41f2e1a
+## Phase 3: Business Logic & Integration [checkpoint: 379cf44]
+- [x] **Task: Implement Form Submission and Persistence** 379cf44
     - [x] Handle the form submission by calling the API helper from Phase 1.
     - [x] Implement validation (e.g., ensure date/time are selected) using `zod`.
     - [x] Write tests for the form submission and validation logic.
-- [x] **Task: Implement Redirection to Dashboard** 41f2e1a
+- [x] **Task: Implement Redirection to Dashboard** 379cf44
     - [x] After a successful booking, redirect the user to `/dashboard` (or where they can see their viewings).
     - [x] Show a success toast or alert.
     - [x] Write a test to verify the redirect.
-- [~] **Task: Conductor - User Manual Verification 'Phase 3: Business Logic & Integration' (Protocol in workflow.md)**
+- [x] **Task: Conductor - User Manual Verification 'Phase 3: Business Logic & Integration' (Protocol in workflow.md)** 379cf44

@@ -22,3 +22,8 @@
 
 - [x] **Track: Functional Property Search Filters**
 *Link: [./tracks/prop_search_filters_20260410/](./tracks/prop_search_filters_20260410/)*
+
+---
+
+- [ ] **Track: User Profile screen for managing personal info, avatar, and favorites.**
+*Link: [./tracks/user_profile_20260410/](./tracks/user_profile_20260410/)*

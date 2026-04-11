@@ -1,0 +1,37 @@
+# Implementation Plan: User Profile Screen (user_profile_20260410)
+
+## Phase 1: Foundation & Profile Data (TDD)
+- [ ] Task: Create `ProfileContext` for managing user profile state and metadata.
+    - [ ] Write tests for `ProfileContext` (initial state, loading, updates).
+    - [ ] Implement `ProfileContext` using Supabase auth metadata.
+- [ ] Task: Create `useProfile` hook for easy access to profile data.
+    - [ ] Write tests for `useProfile` hook.
+    - [ ] Implement `useProfile` hook.
+- [ ] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Profile Data' (Protocol in workflow.md)
+
+## Phase 2: Profile UI & Editing (TDD)
+- [ ] Task: Create `ProfileHeader` component (Avatar, Name, Bio display).
+    - [ ] Write tests for `ProfileHeader` (props, rendering).
+    - [ ] Implement `ProfileHeader`.
+- [ ] Task: Create `ProfileEditForm` component.
+    - [ ] Write tests for `ProfileEditForm` (validation, submission).
+    - [ ] Implement `ProfileEditForm` (Name, Email, Bio fields).
+- [ ] Task: Implement Avatar Upload functionality.
+    - [ ] Write tests for avatar upload (file validation, Supabase storage integration).
+    - [ ] Implement upload logic and UI.
+- [ ] Task: Create the main `/profile` page.
+    - [ ] Write tests for profile page (layout, authenticated access).
+    - [ ] Implement profile page UI.
+- [ ] Task: Conductor - User Manual Verification 'Phase 2: Profile UI & Editing' (Protocol in workflow.md)
+
+## Phase 3: Favorites & Settings Integration (TDD)
+- [ ] Task: Integrate `FavoritePropertiesList` into the profile page.
+    - [ ] Write tests for favorites integration.
+    - [ ] Implement UI for listing saved properties.
+- [ ] Task: Implement Account Settings section (Password, Notifications).
+    - [ ] Write tests for settings UI and integration.
+    - [ ] Implement settings UI.
+- [ ] Task: Add navigation links to the profile screen in `Navbar` and `Dashboard`.
+    - [ ] Write tests for navigation links.
+    - [ ] Implement links.
+- [ ] Task: Conductor - User Manual Verification 'Phase 3: Favorites & Settings Integration' (Protocol in workflow.md)
