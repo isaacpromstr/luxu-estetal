@@ -10,9 +10,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 1: Foundation & Profile Data' (Protocol in workflow.md) 97d62be
 
 ## Phase 2: Profile UI & Editing (TDD)
-- [ ] Task: Create `ProfileHeader` component (Avatar, Name, Bio display).
-    - [ ] Write tests for `ProfileHeader` (props, rendering).
-    - [ ] Implement `ProfileHeader`.
+- [x] Task: Create `ProfileHeader` component (Avatar, Name, Bio display). 0f82057
+    - [x] Write tests for `ProfileHeader` (props, rendering).
+    - [x] Implement `ProfileHeader`.
 - [ ] Task: Create `ProfileEditForm` component.
     - [ ] Write tests for `ProfileEditForm` (validation, submission).
     - [ ] Implement `ProfileEditForm` (Name, Email, Bio fields).
