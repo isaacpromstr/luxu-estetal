@@ -25,9 +25,9 @@
 - [x] Task: Conductor - User Manual Verification 'Phase 2: Profile UI & Editing' (Protocol in workflow.md) c15aaee
 
 ## Phase 3: Favorites & Settings Integration (TDD)
-- [ ] Task: Integrate `FavoritePropertiesList` into the profile page.
-    - [ ] Write tests for favorites integration.
-    - [ ] Implement UI for listing saved properties.
+- [x] Task: Integrate `FavoritePropertiesList` into the profile page. 517768c
+    - [x] Write tests for favorites integration.
+    - [x] Implement UI for listing saved properties.
 - [ ] Task: Implement Account Settings section (Password, Notifications).
     - [ ] Write tests for settings UI and integration.
     - [ ] Implement settings UI.
