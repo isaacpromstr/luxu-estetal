@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 import { FavoritesProvider } from "@/lib/FavoritesContext";
+import { ProfileProvider } from "@/lib/ProfileContext";
 
 export default function RootLayout({
   children,
@@ -29,9 +30,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <FavoritesProvider>
-          {children}
-        </FavoritesProvider>
+        <ProfileProvider>
+          <FavoritesProvider>
+            {children}
+          </FavoritesProvider>
+        </ProfileProvider>
       </body>
     </html>
   );
