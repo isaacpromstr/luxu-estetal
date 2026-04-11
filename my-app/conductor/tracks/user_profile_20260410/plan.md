@@ -16,9 +16,9 @@
 - [x] Task: Create `ProfileEditForm` component. 7624c2b
     - [x] Write tests for `ProfileEditForm` (validation, submission).
     - [x] Implement `ProfileEditForm` (Name, Email, Bio fields).
-- [ ] Task: Implement Avatar Upload functionality.
-    - [ ] Write tests for avatar upload (file validation, Supabase storage integration).
-    - [ ] Implement upload logic and UI.
+- [x] Task: Implement Avatar Upload functionality. 2e2d006
+    - [x] Write tests for avatar upload (file validation, Supabase storage integration).
+    - [x] Implement upload logic and UI.
 - [ ] Task: Create the main `/profile` page.
     - [ ] Write tests for profile page (layout, authenticated access).
     - [ ] Implement profile page UI.
