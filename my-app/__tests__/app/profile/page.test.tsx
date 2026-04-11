@@ -22,6 +22,10 @@ vi.mock('../../../components/ProfileEditForm', () => ({
   ProfileEditForm: () => <div data-testid="profile-edit-form">ProfileEditForm</div>
 }))
 
+vi.mock('../../../components/FavoritePropertiesList', () => ({
+  FavoritePropertiesList: () => <div data-testid="favorite-properties-list">FavoritePropertiesList</div>
+}))
+
 vi.mock('next/navigation', () => ({
   useRouter: vi.fn(() => ({
     push: vi.fn(),
