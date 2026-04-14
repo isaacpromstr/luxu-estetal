@@ -24,51 +24,59 @@ export function Navbar() {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       setSession(session)
       
-      if (session) {
-        const profiles = await fetchUserProfiles(session.user.id)
-        if (profiles.length > 0) {
-          if (profiles[0].status === 'suspended' && pathname !== '/suspended') {
-            router.push('/suspended')
-          }
+      try {
+        if (session) {
+          const profiles = await fetchUserProfiles(session.user.id)
+          if (profiles.length > 0) {
+            if (profiles[0].status === 'suspended' && pathname !== '/suspended') {
+              router.push('/suspended')
+            }
 
-          // REAL-TIME: Listen for changes to THIS user's profile
-          profileSubscription = supabase
-            .channel(`profile:${session.user.id}`)
-            .on(
-              'postgres_changes',
-              {
-                event: 'UPDATE',
-                schema: 'public',
-                table: 'profiles',
-                filter: `id=eq.${session.user.id}`
-              },
-              (payload) => {
-                if (payload.new.status === 'suspended' && pathname !== '/suspended') {
-                  router.push('/suspended')
+            // REAL-TIME: Listen for changes to THIS user's profile
+            profileSubscription = supabase
+              .channel(`profile:${session.user.id}`)
+              .on(
+                'postgres_changes',
+                {
+                  event: 'UPDATE',
+                  schema: 'public',
+                  table: 'profiles',
+                  filter: `id=eq.${session.user.id}`
+                },
+                (payload) => {
+                  if (payload.new.status === 'suspended' && pathname !== '/suspended') {
+                    router.push('/suspended')
+                  }
                 }
-              }
-            )
-            .subscribe()
+              )
+              .subscribe()
+          }
         }
+      } catch (error) {
+        console.error('Error in Navbar profile check:', error)
+      } finally {
+        setLoading(false)
       }
-      
-      setLoading(false)
     })
 
     // Listen for auth changes
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
       setSession(session)
       
-      // Cleanup old subscription on sign out
-      if (event === 'SIGNED_OUT' && profileSubscription) {
-        supabase.removeChannel(profileSubscription)
-      }
-
-      if (session && pathname !== '/suspended') {
-        const profiles = await fetchUserProfiles(session.user.id)
-        if (profiles.length > 0 && profiles[0].status === 'suspended') {
-          router.push('/suspended')
+      try {
+        // Cleanup old subscription on sign out
+        if (event === 'SIGNED_OUT' && profileSubscription) {
+          supabase.removeChannel(profileSubscription)
         }
+
+        if (session && pathname !== '/suspended') {
+          const profiles = await fetchUserProfiles(session.user.id)
+          if (profiles.length > 0 && profiles[0].status === 'suspended') {
+            router.push('/suspended')
+          }
+        }
+      } catch (error) {
+        console.error('Error in Navbar auth change handler:', error)
       }
     })
 

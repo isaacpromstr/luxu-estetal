@@ -100,6 +100,13 @@ export function FilterModal({ onApply }: FilterModalProps) {
 
   const handleReset = () => {
     resetFilters()
+    // Explicitly reset local state to match initial filters
+    setPriceRange([100000, 5000000])
+    setBeds([])
+    setPropertyTypes([])
+    setAdvancedFilters({
+      amenities: [],
+    })
     setIsOpen(false)
   }
 

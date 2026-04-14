@@ -9,16 +9,17 @@ import { FavoritePropertiesList } from '@/components/FavoritePropertiesList'
 import { AccountSettings } from '@/components/AccountSettings'
 import { useProfile } from '@/lib/ProfileContext'
 import { Loader2, Heart } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 export default function ProfilePage() {
   const router = useRouter()
-  const { profile, loading, updateProfile } = useProfile()
+  const { profile, loading, error, updateProfile } = useProfile()
 
   useEffect(() => {
-    if (!loading && !profile) {
+    if (!loading && !profile && !error) {
       router.push('/login')
     }
-  }, [profile, loading, router])
+  }, [profile, loading, error, router])
 
   if (loading) {
     return (
@@ -26,6 +27,20 @@ export default function ProfilePage() {
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="size-12 animate-spin text-primary" />
           <p className="text-muted-foreground font-medium">Loading profile...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-muted/30">
+        <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md text-center">
+          <p className="text-destructive font-bold text-lg mb-4">Error loading profile</p>
+          <p className="text-muted-foreground mb-6">{error.message}</p>
+          <Button onClick={() => window.location.reload()} className="rounded-full">
+            Retry
+          </Button>
         </div>
       </div>
     )

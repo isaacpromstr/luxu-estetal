@@ -1,15 +1,25 @@
 import { render, screen, fireEvent, act } from '@testing-library/react'
 import { FilterModal } from '@/components/FilterModal'
+import { FilterProvider } from '@/lib/filter-context'
 import { describe, it, expect, vi } from 'vitest'
+import React from 'react'
 
 describe('FilterModal', () => {
   it('renders the filters trigger button', () => {
-    render(<FilterModal onApply={vi.fn()} />)
+    render(
+      <FilterProvider>
+        <FilterModal onApply={vi.fn()} />
+      </FilterProvider>
+    )
     expect(screen.getByRole('button', { name: /filters/i })).toBeDefined()
   })
 
   it('opens the dialog when filters trigger is clicked', async () => {
-    render(<FilterModal onApply={vi.fn()} />)
+    render(
+      <FilterProvider>
+        <FilterModal onApply={vi.fn()} />
+      </FilterProvider>
+    )
     const trigger = screen.getByRole('button', { name: /filters/i })
     await act(async () => {
       fireEvent.click(trigger)
@@ -18,7 +28,11 @@ describe('FilterModal', () => {
   })
 
   it('allows selecting property types', async () => {
-    render(<FilterModal onApply={vi.fn()} />)
+    render(
+      <FilterProvider>
+        <FilterModal onApply={vi.fn()} />
+      </FilterProvider>
+    )
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /filters/i }))
     })
@@ -31,7 +45,11 @@ describe('FilterModal', () => {
   })
 
   it('allows selecting bedroom options', async () => {
-    render(<FilterModal onApply={vi.fn()} />)
+    render(
+      <FilterProvider>
+        <FilterModal onApply={vi.fn()} />
+      </FilterProvider>
+    )
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /filters/i }))
     })
@@ -45,7 +63,11 @@ describe('FilterModal', () => {
 
   it('calls onApply with correct values when apply button is clicked', async () => {
     const onApply = vi.fn()
-    render(<FilterModal onApply={onApply} />)
+    render(
+      <FilterProvider>
+        <FilterModal onApply={onApply} />
+      </FilterProvider>
+    )
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /filters/i }))
     })
@@ -68,7 +90,11 @@ describe('FilterModal', () => {
 
   it('resets filters when reset button is clicked', async () => {
     const onApply = vi.fn()
-    render(<FilterModal onApply={onApply} />)
+    render(
+      <FilterProvider>
+        <FilterModal onApply={onApply} />
+      </FilterProvider>
+    )
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /filters/i }))
     })
